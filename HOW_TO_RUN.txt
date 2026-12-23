@@ -1,0 +1,51 @@
+EXPORTLEAD - HOW TO RUN
+=======================
+
+You need Python 3.10 or newer on your computer.
+Check: open a terminal and run:  python --version
+
+STEP 1. Unzip ExportLead.zip. Open the new ExportLead folder.
+
+STEP 2. Install the one extra package used for Excel files.
+        In a terminal, in the ExportLead folder, run:
+
+        pip install openpyxl
+
+        The app works without it. Excel (.xlsx) upload and the Excel
+        reports need it.
+
+STEP 3. Start the app. Pick one way:
+
+        Windows: double-click start_exportlead.bat
+        Any system: run  python -m app  in the ExportLead folder
+
+        To open the browser at the same time, run:
+        python -m app --open
+
+        If port 8765 is busy, use another port:
+        python -m app --port 8766
+
+STEP 4. Open http://127.0.0.1:8765 in your browser.
+
+STEP 5. To stop the app, close the terminal window or press Ctrl+C.
+
+NOTES
+- The app runs only on this computer (127.0.0.1). Nobody else can open it.
+- Your data stays on this computer:
+  data/pipeline.json         saved pipeline
+  data/generated_leads.json  saved live lead lists
+  data/tdb.db                uploaded TDB data
+  data/tdb_uploads/          temporary upload files
+  data/ai_settings.json      AI base URL, model and key (if you save one)
+- The AI analyst is optional. Open "AI settings" in the TDB data view.
+  Enter your own API key, base URL and model. Or use local Ollama.
+- No API key is needed for the rest of the app.
+- To refresh market data online, run:  python -m agent.run all --refresh
+- More detail is in README.md.
+
+TROUBLESHOOTING
+- "python is not recognized": install Python from python.org and tick
+  "Add Python to PATH" during setup.
+- The browser page does not load: check that the terminal window is
+  still open and shows no error.
+- "Address already in use": start again with --port 8766.

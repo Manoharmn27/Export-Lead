@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Runtime and private data (stay on your computer)
+data/tdb.db
+data/tdb.db-*
+data/tdb_uploads/
+data/ai_settings.json
+data/generated_leads.json
+data/pipeline.json
+data/cache/contacts.json
+
+# Tool folders
+.freebuff/
+.cloud-attachments/
+
+# Build output
+ExportLead.zip
