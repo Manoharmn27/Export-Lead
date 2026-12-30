@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a co-founder in NL or DE</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Finding a co-founder in the Netherlands or Germany</h1>
+<p><strong>PROPOSAL</strong> · research date 14 Dec 2026 · Manohar MN · Invictus-Core</p>
+<h2>The answer in one page</h2>
+<p>Yes. Both routes you named are real, and they give different people.</p>
+<ol><li><strong>People who import into NL or DE.</strong> They know the rejection problem from the invoice side. You find them in trade associations, importer member lists and LinkedIn. Most are not looking for a co-founder. A few are, or they know someone.</li><li><strong>People solving a similar problem.</strong> They build traceability, EUDR compliance or supplier-data tools. Some are in Amsterdam, Wageningen, Berlin, Hamburg and Osnabrück. They understand the work and can judge your build in ten minutes.</li></ol>
+<p>Use both. Talk to importers to test the problem. Talk to builders to test the method. A co-founder comes from the second group more often than from the first.</p>
+<p>Third route, and it costs the least: <strong>the co-founder matching events and boards</strong>. They put you in a room with people who already decided to start something. Your sample app is the proof you bring. Most people there have only a slide.</p>
+<p><strong>My recommendation, in order:</strong></p>
+<ol><li>Post on <code>findyourcofounder.nl</code> and YC Co-Founder Matching this week. Free.</li><li>Go to one YES!Delft "Meet your co-founder" evening. Free, Delft or Rotterdam.</li><li>Write to five people from the ESA and KNSV member lists. Ask for a 20-minute talk about rejected consignments, not for a job.</li><li>Apply to StartLife (Wageningen) once you have a second person. It asks for two founders, so the search comes before the application.</li><li>Keep Antler and the Berlin programmes as the paid, full-time option.</li></ol>
+<hr>
+<h2>1. Know which co-founder you need</h2>
+<p>You have the architecture and a working app. You do not have a route to buyers. That points to one profile.</p>
+<table><thead><tr><th>Profile</th><th>What they add</th><th>Where they are</th><th>How to read them</th></tr></thead><tbody><tr><td><strong>Trade operator</strong> (recommended)</td><td>Buyers, suppliers, border know-how, lab contacts, credibility with NRG and importers</td><td>Spice and ingredient trading houses in Rotterdam, Amsterdam, Hamburg</td><td>10+ years in spices or botanicals; knows what a rejected container costs</td></tr><tr><td><strong>Technical builder</strong></td><td>Second engineer, sensor or camera work, scale</td><td>NL/DE software and hardware founders</td><td>Ships code; can read your verifier</td></tr><tr><td><strong>Regulatory / quality lead</strong></td><td>EU law, RASFF, audits, lab method</td><td>Labs, associations, ex-NVWA or ex-BVL people</td><td>Knows what an authority will accept</td></tr></tbody></table>
+<p>Do not look for all three. Pick one, and say which one in every message.</p>
+<hr>
+<h2>2. Co-founder matching: platforms and events</h2>
+<h3>Free, do these first</h3>
+<table><thead><tr><th>Channel</th><th>Link</th><th>Where</th><th>How it works</th><th>Note for you</th></tr></thead><tbody><tr><td><strong>YC Co-Founder Matching</strong></td><td>https://www.ycombinator.com/cofounder-matching</td><td>Global, filter by NL/DE</td><td>Profile, YC review, suggested matches, both sides accept</td><td>Interest tags include Agriculture/Agtech and Hardware. Most profiles are not engineers, so a domain founder is normal there</td></tr><tr><td><strong>findyourcofounder.nl</strong></td><td>https://findyourcofounder.nl</td><td>NL, 100+ cities</td><td>No algorithm. Read a profile, message the person</td><td>About 400 founders listed. Free. Fastest way to be visible this week</td></tr><tr><td><strong>YES!Delft "Meet your co-founder"</strong></td><td>https://yesdelft.com/services/meet-your-co-founder</td><td>Delft / Rotterdam</td><td>Free application, curation, half-day live matching</td><td>Strong on hardware and deep tech. Sessions run about every six weeks</td></tr><tr><td><strong>Gründerplattform co-founder tool</strong></td><td>https://gruenderplattform.de/unternehmen-gruenden/co-founder</td><td>Germany</td><td>12-question profile, suggested matches</td><td>Run by KfW and the economics ministry. Free. Big pool, weak curation</td></tr><tr><td><strong>Founded Co-Founder Community</strong></td><td>https://www.founded.in/en/voor-founders/co-founder-community</td><td>Groningen, Drenthe, Friesland</td><td>Skills and personality assessment, then self-selection</td><td>Free in a pilot. Partners include Rabobank. Most agri-adjacent NL option</td></tr><tr><td><strong>SIBB Startup Co-Founder Matching</strong></td><td>https://sibb.de</td><td>Berlin, CIC</td><td>€10 ticket. TribeSquare questionnaire makes 1:1 matches, then pitches</td><td>Cheap test of the Berlin room</td></tr></tbody></table>
+<h3>German boards where founders post today</h3>
+<table><thead><tr><th>Board</th><th>Link</th><th>Cost</th><th>Why it matters</th></tr></thead><tbody><tr><td><strong>Munich Startup pinboards</strong></td><td>https://sce-karriere.munich-startup.de/gesucht-und-gefunden/co-founder-gesucht</td><td>Free</td><td>Live ads include hardware co-founder searches</td></tr><tr><td><strong>Startup City Hamburg</strong></td><td>https://startupcity.hamburg/jobs-cofounder</td><td>Free</td><td>Food startups post here. Hamburg is a spice trading city</td></tr><tr><td><strong>Startup Port Meet&amp;Match</strong></td><td>https://startupport.de/en/co-founder-meetmatch</td><td>Free</td><td>Profile matching plus events. Made for university spinouts</td></tr><tr><td><strong>match'em Berlin</strong></td><td>https://matchem.science-startups.berlin/</td><td>Free</td><td>FU, HU, TU Berlin and Charité network</td></tr><tr><td><strong>Founderio</strong></td><td>https://founderio.com/teammatching</td><td>Free tier</td><td>DACH matching, filter by industry and city</td></tr><tr><td><strong>co-founder.net</strong></td><td>https://co-founder.net/mitgruender-finden</td><td>Free to read</td><td>About 50 German startups listed, 27 want a technical partner</td></tr><tr><td><strong>cofound.to</strong></td><td>https://cofound.to/en</td><td>Free to start</td><td>Germany only, role-based ads</td></tr></tbody></table>
+<h3>Paid and full-time</h3>
+<table><thead><tr><th>Programme</th><th>Link</th><th>What it costs you</th><th>Fit</th></tr></thead><tbody><tr><td><strong>Antler Continental Europe</strong></td><td>https://www.antler.co/continental-europe</td><td>Full-time, Berlin for the early phase, then a cohort in Amsterdam or Munich</td><td>Has a separate track for solo founders who want a partner. Generalist, not agri. Invests at the start</td></tr><tr><td><strong>Founder Institute, Amsterdam and Berlin</strong></td><td>https://fi.co</td><td>Fee, run mostly online</td><td>Structure and mentors. No promise of a match</td></tr><tr><td><strong>Entrepreneur First</strong></td><td>https://joinef.com</td><td>Relocation to London</td><td>Not in NL or DE. Skip unless you want London</td></tr></tbody></table>
+<hr>
+<h2>3. People who import into the Netherlands and Germany</h2>
+<p>This is your problem market. Use it for interviews first, partner search second.</p>
+<h3>Member lists you can read today</h3>
+<table><thead><tr><th>Body</th><th>Link</th><th>What you get</th></tr></thead><tbody><tr><td><strong>Koninklijke Nederlandse Specerijenvereniging (KNSV)</strong></td><td>https://www.specerijenvereniging.nl/leden</td><td>Public list of Dutch spice firms</td></tr><tr><td><strong>European Spice Association (ESA)</strong></td><td>https://www.esa-spices.org/index.php/members/list-of-members</td><td>Dutch and German members, over 300 companies in the network</td></tr><tr><td><strong>Fachverband der Gewürzindustrie</strong></td><td>https://www.gewuerzindustrie.de/gewuerz-mitglieder</td><td>German processors, with contact details</td></tr><tr><td><strong>DKGV, German herbs and spices traders</strong></td><td>https://wga-hh.de/en/members/dkgv-german-association-of-traders-in-herbs-and-spices</td><td>Trader association. No public member list found</td></tr></tbody></table>
+<h3>Named companies with turmeric or curcumin trade</h3>
+<p><strong>Netherlands</strong></p>
+<ul><li><strong>Nedspice</strong>, Rotterdam — https://www.nedspice.com/product/turmeric</li><li><strong>Catz International</strong>, Rotterdam — https://www.catz.nl/product/spices</li><li><strong>BCFoods Europe</strong>, Purmerend — https://www.bcfoodseurope.com/</li><li><strong>Verstegen Spices &amp; Sauces</strong>, Rotterdam — https://verstegen.nl/</li><li><strong>Koninklijke Euroma</strong>, Zwolle — https://www.euroma.com/</li><li><strong>AVS Spice Brokers</strong>, Rotterdam — https://avsspice.com/</li><li><strong>Tradin Organic</strong>, Amsterdam — https://www.tradinorganic.com/organic-products/all/organic-turmeric</li></ul>
+<p><strong>Germany</strong></p>
+<ul><li><strong>Fuchs Gruppe</strong> (includes Ostmann), Dissen — https://fuchsgruppe.com/</li><li><strong>Husarich</strong>, Hamburg — https://www.husarich.de/</li><li><strong>K.-W. Pfannenschmidt</strong>, Hamburg — https://www.pfannenschmidt.de/</li><li><strong>Atlantic Chemicals Trading</strong>, Hamburg — https://act.de/</li><li><strong>BM Ingredients Europe</strong>, Karben — https://www.bmieurope.de/</li><li><strong>Mira Naturels Europe</strong>, Dreieich — https://miranaturalseurope.de/</li></ul>
+<p>Size claims: I did not find a public ranking of turmeric import volumes by company. Treat any order of this list as alphabetic, not as a ranking.</p>
+<h3>The evidence to open the talk with</h3>
+<ul><li><strong>RASFF 2021.3379</strong>: ethylene oxide in organic curcuma, notified by Belgium, 28 June 2021 — https://webgate.ec.europa.eu/rasff-window/screen/notification/484903</li><li><strong>RASFF 2023.8775</strong>: ethylene oxide in Indian masala powder, Dutch border rejection, December 2023 — https://webgate.ec.europa.eu/rasff-window/screen/notification/652830</li><li><strong>EU coordinated control plan, herbs and spices 2019–2021</strong>: 11% of tested turmeric samples were classed as suspicious of adulteration — https://food.ec.europa.eu/food-safety/eu-agri-food-fraud-network/eu-coordinated-actions/herbs-and-spices-2019-2021_en</li><li><strong>EU Food Fraud Network</strong> — https://food.ec.europa.eu/food-safety/eu-agri-food-fraud-network_en</li></ul>
+<p>These are the facts that make an importer listen. Quote them with the source and the date. Do not turn them into a sales number.</p>
+<hr>
+<h2>4. People solving a similar problem</h2>
+<p>Treat them as peers, not as leads. Some may become a partner. Some may become a critic who improves your design.</p>
+<table><thead><tr><th>Company</th><th>City</th><th>Work</th><th>Founders</th></tr></thead><tbody><tr><td><strong>Open Food Chain</strong></td><td>Amsterdam</td><td>Turns traceability records and certificates into a scannable product passport</td><td>Marieke de Ruyter de Wildt — https://www.openfoodchain.com/about</td></tr><tr><td><strong>Meridia</strong></td><td>Amsterdam</td><td>Field-data checks for agri supply chains, risk assessment</td><td>Thomas Vaassen, Simon Ulvund — https://www.meridia.land/team</td></tr><tr><td><strong>CIED</strong></td><td>Netherlands</td><td>Farm-to-fork traceability with supplier and certificate data</td><td>Akash Mathew, Sudeesh Narayanan, Anto Varghese — https://www.cied.eu/about-us</td></tr><tr><td><strong>OURZ</strong></td><td>Germany</td><td>Batch due diligence, supplier mapping, EUDR workflows</td><td>Antoni Hauptmann — https://ourz.world/about</td></tr><tr><td><strong>Polygon One</strong></td><td>Düsseldorf</td><td>EUDR compliance software, plot checks, TRACES submissions</td><td>Niklas Glienke, Alexander Rütjes, Yannik Hampe — https://polygon-one.com/en/about</td></tr><tr><td><strong>Tracifier</strong></td><td>Hamburg</td><td>Supply-chain traceability with certificate checks</td><td>Jako Kordi — https://tracifier.com/</td></tr><tr><td><strong>Fairfood / Trace</strong></td><td>Netherlands</td><td>Farm-gate to consumer records, part of Solidaridad since Aug 2026</td><td>https://fairfood.org/our-work/trace</td></tr><tr><td><strong>Florigen</strong></td><td>Netherlands</td><td>Botanical ingredients with analytical validation</td><td>Rudi Dieleman, Juriën Koster — https://florigen.nl/who-we-are</td></tr></tbody></table>
+<p>The gap: I found no NL or DE startup that sells spice authenticity inside a batch-level record. Labs sell tests. Software firms sell records. Your build joins the two at the bag. That is the sentence to use with them.</p>
+<hr>
+<h2>5. Hubs, programmes and money</h2>
+<table><thead><tr><th>Channel</th><th>Link</th><th>What it gives</th><th>Catch</th></tr></thead><tbody><tr><td><strong>StartLife</strong>, Wageningen</td><td>https://startlife.nl/accelerate</td><td>Zero-equity agrifood accelerator, strong network</td><td>Asks for at least two founders, so come with a partner</td></tr><tr><td><strong>F&amp;A Next</strong></td><td>https://www.fanext.com/</td><td>Food and agri investor summit, Wageningen, 19–20 May 2027</td><td>Event, not a matcher</td></tr><tr><td><strong>Foodvalley</strong></td><td>https://foodvalley.nl/en/for-startup-scale-up-or-sme</td><td>Cluster access, programmes, peers</td><td>Broad, you must apply yourself</td></tr><tr><td><strong>JUMP / AgriFood Capital</strong></td><td>https://www.agrifoodcapital.nl/projecten/jump</td><td>Regional coaching, Noord-Brabant</td><td>Regional</td></tr><tr><td><strong>Seedhouse</strong>, Osnabrück</td><td>https://www.seedhouse.de/en/about-us</td><td>Accelerator and startup school</td><td>German, regional</td></tr><tr><td><strong>Digital Hub AgriFood</strong>, Osnabrück and Hannover</td><td>https://www.de-hub.de/en/the-hubs/the-new-digital-hubs</td><td>Links startups to industry and research</td><td>Network, not money</td></tr><tr><td><strong>EIT Food Accelerator Network</strong></td><td>https://www.eitfood.eu/entrepreneurship/accelerate-food-accelerator-network</td><td>Hubs in Wageningen and Munich</td><td>2026 call closed. Watch for the next round</td></tr><tr><td><strong>EIT Food Seedbed Venture Catalyst</strong></td><td>https://eitfood.eu/entrepreneurship/launch-seedbed-venture-catalyst</td><td>Venture building before you incorporate</td><td>Read the eligibility first</td></tr><tr><td><strong>AGROBOOST open call</strong></td><td>https://agro-boost.eu/open-call</td><td>Grant and mentoring for agri tech</td><td>Needs a legal entity. Deadline was 25 Jan 2027</td></tr></tbody></table>
+<h3>Trade fairs where buyers and founders mix</h3>
+<ul><li><strong>BIOFACH</strong>, Nuremberg, 10–13 February 2026 — https://www.biofach.de/en</li><li><strong>PLMA World of Private Label</strong>, Amsterdam, 19–20 May 2026 — https://www.plma.com/</li><li><strong>Fi Europe</strong>, Frankfurt, 17–19 November 2026 — https://www.figlobal.com/fieurope/</li><li><strong>BIOFACH 2027</strong>, Nuremberg, 16–19 February 2027</li><li><strong>Anuga FoodTec</strong>, Cologne, 23–26 February 2027 — https://www.anugafoodtec.com/</li><li><strong>F&amp;A Next</strong>, Wageningen, 19–20 May 2027</li><li><strong>Anuga</strong>, Cologne, 9–13 October 2027 — https://www.anuga.com/</li></ul>
+<p>One day at Fi Europe in Frankfurt gives you more spice buyers in one hall than a month of email. Go with the phone, the app and the two-page brief.</p>
+<hr>
+<h2>6. Copy-paste search strings</h2>
+<p>Run these inside LinkedIn. Run the shorter version if a long one returns nothing.</p>
+<h3>Importers and quality people</h3>
+<pre><code>(spice OR kruiden OR Gewürze OR botanicals OR Kräuter) (import OR sourcing OR Einkauf OR quality) (Netherlands OR Nederland OR Germany OR Deutschland)</code></pre>
+<pre><code>(spice OR spices OR botanicals) (founder OR eigenaar OR Geschäftsführer OR managing director OR procurement) (Rotterdam OR Amsterdam OR Hamburg OR Bremen)</code></pre>
+<h3>People talking about the problem</h3>
+<pre><code>("ethylene oxide" OR Ethylenoxid OR "ethyleenoxide") (spices OR Gewürze OR kruiden OR herbs OR turmeric OR kurkuma)</code></pre>
+<pre><code>("border rejection" OR "consignment detained" OR "rejected consignment" OR Grenzzurückweisung) (spices OR Gewürze OR kruiden)</code></pre>
+<h3>Co-founder posts</h3>
+<pre><code>("co-founder gezocht" OR "medeoprichter gezocht") (Nederland OR Amsterdam OR Rotterdam)</code></pre>
+<pre><code>("Mitgründer gesucht" OR "Co-Founder gesucht") (Deutschland OR Berlin OR Hamburg OR München)</code></pre>
+<pre><code>("co-founder wanted" OR "looking for a co-founder") (Netherlands OR Germany) (food OR agrifood OR traceability OR compliance)</code></pre>
+<h3>Google, for the same people on public pages</h3>
+<pre><code>site:linkedin.com/posts ("ethylene oxide" OR Ethylenoxid) (spices OR Gewürze OR kruiden OR turmeric) (Netherlands OR Germany)</code></pre>
+<pre><code>site:linkedin.com/posts ("Mitgründer gesucht" OR "co-founder gezocht") (food OR traceability OR Rückverfolgbarkeit)</code></pre>
+<p>Use <strong>KVK</strong> (https://www.kvk.nl/en/search) and the German <strong>Handelsregister</strong> (https://www.handelsregister.de) to check a company before you write to it. Neither gives you a clean list of spice importers, so start from the association lists.</p>
+<hr>
+<h2>7. Communities and press</h2>
+<p><strong>Communities</strong></p>
+<ul><li>Kitchen Republic, Dutch food founders — https://kitchenrepublic.nl/en/community</li><li>EIT Food FoodHIVE, Europe-wide — https://www.eitfoodhive.eu/</li><li>crowdfoods, food startup association — https://www.crowdfoods.com/</li><li>Food Startup Inkubator Weihenstephan, has a co-founder noticeboard — https://fsiws.com/fsiws-community</li><li>Growth Alliance, German agrifood — https://growthalliance.de/</li><li>UnternehmerTUM AgriFood, Munich — https://www.unternehmertum.de/angebot/agrifood</li><li>Silicon Allee Slack, Berlin — https://www.siliconallee.com/slack</li><li>Startup Berlin, about 9,000 members — https://startupberlin.co/</li><li>Reddit: r/StartupsNL, r/startupgermany, r/deutschestartups, r/agtech</li></ul>
+<p><strong>Press, when you have a pilot to report</strong></p>
+<ul><li>Emerce, NL — https://www.emerce.nl/wire-bericht-aanmelden</li><li>MT/Sprout, NL — https://mtsprout.nl/</li><li>Gründerszene, DE — redaktion@gruenderszene.de</li><li>OMR, DE — redaktion@omr.com</li><li>Tech.eu, Europe, startup pitch form — https://tech.eu/startup-form/</li></ul>
+<hr>
+<h2>8. Plan for 30 days</h2>
+<p><strong>Week 1 — be findable, start talks</strong></p>
+<ul><li>Write one profile text. Put it on findyourcofounder.nl and YC matching.</li><li>Book the next YES!Delft evening.</li><li>Send five interview requests from the KNSV and ESA lists.</li></ul>
+<p><strong>Week 2 — test the problem</strong></p>
+<ul><li>Hold three 20-minute calls with importers. Ask what a held container costs them.</li><li>Write down their words. Use their words in the next message.</li><li>Write to three companies from section 4. Ask for a peer talk, not a job.</li></ul>
+<p><strong>Week 3 — go where the room is</strong></p>
+<ul><li>One German board posting, and one Berlin or Hamburg event.</li><li>Ask each contact: "Who else should I talk to?" Ask for one name.</li></ul>
+<p><strong>Week 4 — decide</strong></p>
+<ul><li>Count the talks. If importers describe the rejection problem in their own words, the problem is real.</li><li>Pick the person you would work with for a year. Offer a trial: one pilot, 60 days, clear roles, written down.</li><li>Only then apply to StartLife with two founders.</li></ul>
+<hr>
+<h2>9. Messages you can send</h2>
+<p><strong>To an importer, for a talk</strong></p>
+<blockquote>Subject: one question about rejected consignments  Dear [name],  I build a sample record system for spice lots. A sampler photographs the sealed jar, signs the record on a phone, and a laptop checks it. The record then points to the bags that were sampled.  I read the EU alert on ethylene oxide in curcuma. I want to know how a hold works from your side. Can we talk for 20 minutes? I will not sell anything.  Manohar MN, Bengaluru</blockquote>
+<p><strong>To a builder in section 4</strong></p>
+<blockquote>Hello [name], I saw [company] works on [topic]. I built a small working copy of a sample record: phone signs at the bag, laptop gate checks the record, one hash per sample. It runs on one laptop and one phone today. I would value 20 minutes of your view on where it breaks. I am not asking for money.</blockquote>
+<p><strong>To a matching event or board</strong></p>
+<blockquote>Solo founder, Bengaluru, spices. I built a working sample-record app for a spice lot and I am looking for a partner with trade or regulatory experience in NL or DE. I bring the build and the method. I need the route to buyers and the border knowledge. English and Hindi; I will learn Dutch or German.</blockquote>
+<p><strong>What not to write.</strong> Do not call the build safe, certified or approved. Do not claim a rejection rate or a percentage. Do not say a lab or authority accepts it. Say what runs today, and say what is a proposal.</p>
+<hr>
+<h2>10. Limits of this research</h2>
+<ul><li>I did not verify a company-by-company ranking of turmeric imports. The company lists are examples with public evidence, not a market map.</li><li>Several contact names came from company pages. Check the person still works there before you write.</li><li>Co-founder matching works by volume and by luck. Expect many talks and few fits.</li><li>Antler needs full-time commitment and travel. StartLife needs two founders. EIT Food rounds close on fixed dates. Read every eligibility page yourself.</li><li>I found no public NL or DE Slack or Discord for spice trade. Do not trust unverified invite lists.</li><li>Every link was checked on 14 Dec 2026. Pages change. Check again before you send.</li></ul>
+<hr>
+<p><strong>Footer.</strong> Invictus-Core · Manohar MN · Bengaluru, India. This file is internal. It is not a certificate, and no authority has accepted the method.</p>
+</div>
+</body>
+</html>

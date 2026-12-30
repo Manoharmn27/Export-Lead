@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invictus-Core — Review of the Newcomer Explainer v1.0</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>INVICTUS-CORE — REVIEW OF THE NEWCOMER EXPLAINER</h1>
+<p><strong>Subject:</strong> <code>Invictus-Core — Explained for Someone New</code> (12 pp, based on Master v1.0 and the Response to the External Review, 30 Nov 2026) <strong>Reviewer:</strong> AEGIS · <strong>Date:</strong> 30 November 2026 · <strong>Status:</strong> internal review, not for outbound use <strong>Method:</strong> every figure recomputed from the document's own inputs; every regulatory sentence checked against the consolidated text of Implementing Regulation (EU) 2019/1793 (as at 30 June 2026) and the Spices Board advisory of 18 Dec 2025 for Great Britain; cross-checked against <code>docs/INVICTUS_FULLSTACK_ARCHITECTURE_v1.md</code> and <code>AEGIS.md</code>.</p>
+<p><strong>No currency amounts.</strong> Every monetary value in the subject document is an <code>ASSUMPTION</code>: no measured cost, no invoice and no willingness-to-pay test stands behind any of them. None is therefore repeated here. Each is referred to by name — <em>anchor price</em>, <em>cargo value</em>, <em>fee</em>, <em>cost to serve</em>, <em>sampling cost</em>, <em>hold cost</em>, <em>rejection loss</em> — and the audit is stated as relations and ratios. A ratio computed from an assumption is still a hypothesis: the percentages below tell you <strong>which way</strong> a claim fails, not how much money is at stake.</p>
+<p><strong>Tags:</strong> <code>CODEX</code> decided · <code>PROPOSAL</code> designed, not ratified · <code>ASSUMPTION</code> model input · <code>UNVERIFIED-REGULATORY</code> reasoned, not fetched · <strong><code>CONFIRMED</code></strong> checked against primary source this session.</p>
+<hr>
+<h2>0. Verdict in one page</h2>
+<table><thead><tr><th>Judgement</th><th>Finding</th></tr></thead><tbody><tr><td>As a description of what we sell</td><td><strong>Holds.</strong> The best-written version of the position to date. §3's "we do not tell you whether your product is compliant" is the sentence to keep.</td></tr><tr><td>As arithmetic</td><td><strong>Three defects.</strong> The published ceiling is the borrowed anchor multiplied out, and it disagrees with our own price list by about a fifth; the contribution floor is negative once sampling is counted, not positive; and the volume tiers cannot coexist with absorbed sampling.</td></tr><tr><td>As regulatory statement</td><td><strong>One material error</strong> ("independent sampling is now mandatory"), <strong>one narrow miss</strong> (the consignment-identification-code requirement already closes part of the gap we claim to close), <strong>one operational omission</strong> (in the UK lane the certificate is issued on the Spices Board's own cleared report).</td></tr><tr><td>As an economic argument</td><td><strong>Unproven and, as written, unfavourable.</strong> Against the hold cost the document quotes, at the rejection rate it states, the fee is 2.7–7.2× the expected loss it prevents.</td></tr><tr><td>As an outbound artefact</td><td><strong>Not shippable.</strong> Banned vocabulary present, one soft first-claim, one absolute that a reader can falsify with a telephone call, and no liability, insurance or entity facts — which is the first thing a serious reader asks.</td></tr><tr><td>What it does best</td><td>§9. Publishing the unknowns is the strongest credibility asset in the document, and it is the part a competitor will never copy.</td></tr></tbody></table>
+<hr>
+<h2>1. Arithmetic audit</h2>
+<p>Recomputed from the document's own inputs: an 18 t container, a per-tonne anchor, a per-consignment fee, a cost to serve, and a sampling-plus-courier range. All five are <code>ASSUMPTION</code>. What can be checked without knowing their values is the <strong>structure</strong> of the arithmetic, and that is what this table does.</p>
+<table><thead><tr><th>#</th><th>What the document claims</th><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td>Cargo value = 18 × per-tonne price</td><td>unit multiplication</td><td>✅</td></tr><tr><td>2</td><td>Fee ≈ 0.6% of cargo</td><td>fee ÷ (18 × per-tonne price)</td><td>✅ at container size only</td></tr><tr><td>3</td><td>A 5 t consignment pays 2.2%</td><td>same fee ÷ (5 × per-tonne price)</td><td>✅</td></tr><tr><td>4</td><td>17,350 t ≈ 964 containers</td><td>964 × 18</td><td>✅</td></tr><tr><td>5</td><td>Published ceiling = the full turmeric share</td><td>ceiling ÷ tonnage</td><td>⚠️ returns the anchor <strong>to the unit</strong> — see 1.1</td></tr><tr><td>6</td><td>Contribution "about −5 to +100" across the sampling range</td><td>fee − cost to serve − sampling</td><td>❌ floor ignores the top of the range; contribution is negative at the low end</td></tr><tr><td>7</td><td>Contribution "0–31%"</td><td>as above, as a share of the fee</td><td>❌ should read <strong>−9% to +31%</strong></td></tr><tr><td>8</td><td>Ceiling corrected from the earlier figure</td><td>ratio of the two</td><td>✅ "about 20%" is right</td></tr><tr><td>9</td><td>Review: 21 findings</td><td>11 + 5 + 2 + 3</td><td>✅</td></tr><tr><td>10</td><td>46 decisions in the register</td><td>matches the 46 decisions in the governance register</td><td>✅</td></tr><tr><td>11</td><td>Two-year SOM at list price</td><td>SOM ÷ fee = <strong>~1,333 verdicts</strong> against <strong>964 containers</strong> in the entire market</td><td>❌ needs extension revenue stated as arithmetic, not narrative</td></tr></tbody></table>
+<h3>1.1 The ceiling is the anchor restated, not a market measurement</h3>
+<p>Divide the published ceiling by the tonnage and the answer is the borrowed per-tonne figure <strong>exactly</strong> — the same figure the document itself flags as unmeasured. Per container that anchor yields a fee about <strong>20% above</strong> the one on our own price list.</p>
+<p>So the ceiling is not an independent estimate that happens to be large. It is the anchor multiplied out, and it disagrees with the price list by the same order of error the external review already forced us to correct once.</p>
+<p><strong>Fix:</strong> state both bases and never one — <em>"at list price, 100% of the turmeric market is the entire container universe; on the per-tonne anchor it is about a fifth more, and the anchor is unmeasured."</em> Keeping one number hides a 20% disagreement between two of our own figures, which is exactly the criticism §9 invites.</p>
+<h3>1.2 The volume tiers cannot live with absorbed sampling</h3>
+<table><thead><tr><th>Tier</th><th>Fee, indexed to the standard tier</th><th>Left after cost to serve</th><th>After sampling</th></tr></thead><tbody><tr><td>Standard</td><td>1.00</td><td>~72% of the fee</td><td>negative at the low end, positive at the high end</td></tr><tr><td>50+/yr</td><td>~0.66</td><td>~58%</td><td><strong>negative across the whole range</strong></td></tr><tr><td>200+/yr</td><td>~0.50</td><td>~44%</td><td><strong>negative across the whole range</strong></td></tr></tbody></table>
+<p>The document presents pass-through versus absorbed as an open choice. It is not open at the volume tiers: <strong>at both discount tiers the absorbed sampling range exceeds everything left of the fee.</strong> Say so, and the choice collapses to pass-through with one exception (pilot consignments), which is a decision, not a debate.</p>
+<h3>1.3 The economic engine — the number the sales argument avoids</h3>
+<p>The document uses a per-container hold cost in one section and a 3% rejection rate in another, and never multiplies them.</p>
+<table><thead><tr><th>Loss per event</th><th>Expected loss at 3%</th><th>Price as a share of it</th></tr></thead><tbody><tr><td>hold only, low end</td><td>a fraction of the fee</td><td>price is <strong>7.2×</strong> the risk</td></tr><tr><td>hold only, high end</td><td>a small multiple of the fee</td><td>price is <strong>2.7×</strong> the risk</td></tr><tr><td>cargo rejected</td><td>many times the fee</td><td>price is <strong>~20%</strong> of the risk</td></tr></tbody></table>
+<p>Break-even probability at list price is about <strong>22%</strong> against the low-end hold and about <strong>0.6%</strong> against a rejected container.</p>
+<p><strong>Conclusion:</strong> the product is only rational for the exporter if the thing being avoided is a <strong>rejected or destroyed consignment</strong>, not a delayed one. Every sentence that sells against the hold cost undermines the price by an order of magnitude. The explainer should sell against the loss of the cargo and the buyer, and should stop quoting the hold cost as the headline pain.</p>
+<p><strong>Also note:</strong> 20% of consignments are physically checked and the rejection rate is 3% of <em>submissions</em> — so among checked consignments the rejection rate is <strong>15%</strong>. If that is the real conditional figure, the numbers change materially and the document should say which denominator it is using.</p>
+<hr>
+<h2>2. Regulatory audit</h2>
+<table><thead><tr><th>Claim in the explainer</th><th>Status</th><th>Evidence</th><th>What must change</th></tr></thead><tbody><tr><td>Turmeric from India into the EU needs an official certificate plus an accredited analytical report per consignment</td><td><code>CONFIRMED</code></td><td>2019/1793 Art. 10–11: Annex II goods require an official certificate (Annex IV model) and sampling/analysis results from an ISO/IEC 17025 laboratory</td><td>Keep; add the article reference</td></tr><tr><td>20% of consignments get identity and physical checks</td><td><code>CONFIRMED</code></td><td>Turmeric, Annex II, 20%, hazards: pesticide residues <strong>and</strong> ethylene oxide</td><td>Keep; name both hazards</td></tr><tr><td>UK regime in force 1 Jan 2026 covering pesticide residues and ethylene oxide</td><td><code>CONFIRMED</code> (directionally)</td><td>Spices Board advisory, 18 Dec 2025: 0910 spices moved from GB Schedule 1 to Schedule 2; analytical report for PRs and EtO; GB check frequency raised to 20%</td><td>Keep; cite the advisory, not "a similar regime"</td></tr><tr><td>Rules changed three times in 2026</td><td><code>UNVERIFIED-REGULATORY</code></td><td>At least one confirmed: Implementing Regulation (EU) 2026/1206 split the single Indian dried-spices entry by commodity and CN code</td><td>Either count them with citations or write "changed again in 2026"</td></tr><tr><td><strong>"Independent sampling is now mandatory"</strong></td><td>❌ <strong>NOT SUPPORTED</strong></td><td>The Regulation requires <em>results of sampling and analysis by an accredited laboratory</em>. It does not require a third-party sampler appointed separately from the lab. Sampling adequacy is governed by the sampling method (Directive 2002/63 practice), not by the sampler's corporate independence</td><td><strong>Rewrite.</strong> See 2.1 — this is the load-bearing sentence for the margin argument</td></tr><tr><td>"Nobody can prove the report was not recycled from another shipment"</td><td>⚠️ <strong>OVERSTATED</strong></td><td>Art. 10(4) requires the sampling and analysis results to <strong>bear the consignment identification code</strong>; Art. 11(2)(b) requires the certificate to bear the same code</td><td><strong>Narrow the claim.</strong> See 2.2</td></tr></tbody></table>
+<h3>2.1 The sentence to delete</h3>
+<blockquote>"Independent sampling is now mandatory, which changes the margin."</blockquote>
+<p>Two things are true and one is not. True: sampling and analysis by an accredited lab is required, and the certificate is issued against a cleared report. Not true: that <em>we</em> must appoint an independent sampler, or that a sampler separate from the testing lab is a legal condition.</p>
+<p>This matters commercially, not pedantically. The whole margin story is "sampling is now compulsory, so it must be priced". If a reader who knows the file checks that sentence — and the reader who matters does — the rest of the document loses authority, and the sampling line looks like a cost we invented to justify a price.</p>
+<p><strong>Replacement:</strong> <em>"Sampling and analysis by an accredited laboratory is a condition of entry. An independent sampler, appointed by us and not by the exporter, is our own rule, not a statutory one — and the page says so."</em></p>
+<p>That version is stronger. It shows we know the difference between the law and our policy, which is the exact discipline the verdict pages claim.</p>
+<h3>2.2 The UK lane makes the certificate issuer and the lab the same body</h3>
+<p>Under the Spices Board's own process the Official Certificate for Great Britain is issued <strong>on the basis of a cleared analytical report issued by the Spices Board</strong>. In that lane, the "circular evidence" the explainer is built on — a lab sampling what the same lab tests — is created by the state, and is not fixable by adding a sampler to our bundle.</p>
+<p>Consequences the document must absorb:</p>
+<ul><li>The issuer allow-list must contain a state body, not only private labs, and the "independent of the testing lab" rule in the architecture's sampler allow-list cannot be applied literally in the UK lane.</li><li>What our sampler adds there is <strong>a record the state does not produce</strong> — increments, mass, seal, custody — not an independence the regime lacks. That is a real, saleable, narrower thing.</li><li>The EU lane differs: the certificate is issued by the Indian competent authority against an accredited lab report, so separate sampling is meaningful.</li></ul>
+<h3>2.3 What the regulation already does for us, and what it leaves</h3>
+<p><code>CONFIRMED</code>: the consignment identification code must appear on both the analytical results and the certificate. So "the report was issued for some consignment" is already enforced on paper.</p>
+<p>The residual, defensible gap is narrower and better:</p>
+<ol><li>The code is an <strong>assertion on a form</strong>, checkable only by contacting the issuer.</li><li>Nothing records <strong>how the sample was drawn</strong> — increments, mass, container, seal — so a compliant-looking report can rest on an unrepresentative sample.</li><li>Nothing binds the <strong>rule version in force on that date</strong> to the decision, so a clean result cannot be shown to have been judged against the limits that applied.</li></ol>
+<p>Selling (2) and (3) is credible. Selling "nobody can prove these documents are genuine" is not, because the regulation has already moved partway and the reader can check.</p>
+<hr>
+<h2>3. Positioning audit</h2>
+<h3>3.1 PASS and FAIL undo the sentence the document is built on</h3>
+<p>§3 says we do not tell you whether your product is compliant. §3.1 then sells a verdict of <strong>PASS</strong> or <strong>FAIL</strong> against statutory limits. A pass/fail against a legal limit <em>is</em> a compliance statement, whatever the disclosure string says; the string is read after the label, and the label is what travels in an email.</p>
+<p>The document already admits the same problem for the word <em>adjudicate</em> ("may read as an accredited conformity-assessment activity"). The label is a bigger exposure than the word, because PASS/FAIL is what a bank, an insurer and a buyer will quote.</p>
+<p><code>PROPOSAL</code>, cheapest fix that keeps the product intact:</p>
+<table><thead><tr><th>Today</th><th>Proposed</th><th>What it says</th></tr></thead><tbody><tr><td><code>PASS</code></td><td><code>SUFFICIENT</code></td><td>The evidence supports the claim, for the analytes tested</td></tr><tr><td><code>HOLD</code></td><td><code>INSUFFICIENT</code></td><td>Evidence is missing, inadmissible or out of scope — a remedy exists</td></tr><tr><td><code>FAIL</code></td><td>keep <code>FAIL</code> <strong>only</strong> as a computed comparison field, not as a verdict label</td><td><code>limit_exceeded: {analyte, limit, measured, margin}</code></td></tr><tr><td><code>BLOCKED</code></td><td><code>CLOSED</code></td><td>No verdict is possible and none will be issued</td></tr></tbody></table>
+<p>Do this before counsel reviews "adjudicate", because it is the same question and one review should answer both.</p>
+<h3>3.2 The free-importer funnel is adversely selected</h3>
+<p>§5: the exporter pays, the bundle carries a free link, therefore "acquiring importers costs us close to nothing".</p>
+<p>The exporter decides whether the link is shared. An exporter holding a HOLD does not share it. So the importer only ever sees favourable bundles — and a buyer who learns that every bundle he receives is favourable learns <strong>nothing from the bundle</strong>. The free channel is a distribution mechanism, not an assurance mechanism, and at zero cost it also produces zero signal.</p>
+<p><strong>Fix, and it is a product change, not a copy change:</strong> make the token resolve to the <strong>lot's verdict history</strong> (count and dates of verdicts, with the unfavourable ones shown as "insufficient evidence, remedied on &lt;date&gt;"), not only the bundle that was shared. Otherwise the buyer's rational inference is that we are a marketing channel for the exporter, which is the exact capture risk §7 exists to answer.</p>
+<h3>3.3 "Compliance as a service" in the glossary</h3>
+<p><code>CaaS — Compliance as a service</code>. The one product we say we do not sell is named as the product, in the glossary, in the document's own words. Replace with <em>per-verdict evidence review</em> and let the acronym die.</p>
+<h3>3.4 The public verify page publishes the processor's identity</h3>
+<p>The explainer promises a page "free to anyone, with no login". The architecture requires <code>Subject</code> to carry <strong>origin and processor</strong>. A processor is a legal name. So the token — printed on shipping documents and shared with buyers — resolves to an unauthenticated page that names a party, in a system whose fourth invariant is that counterparty identity never leaves Zone L.</p>
+<p>This is a <code>P0</code>-class conflict between P4 and the partition, and it is in the document as a selling point.</p>
+<p><strong>Fix:</strong> the public page shows origin <strong>region</strong>, CN code, quantity band, rule hash and effective date, verdict, evidence count, timestamp. Processor and exporter identity appear only inside an authenticated scope the exporter authorises. Nothing else changes.</p>
+<h3>3.5 Absolute that a reader can falsify in one call</h3>
+<blockquote>"Nobody downstream can easily prove that those documents are genuine."</blockquote>
+<p>A buyer can telephone the lab. Say instead: <em>"cannot be checked cheaply, at distance, and years later, without contacting the issuer."</em> Same point, survives a sceptic.</p>
+<hr>
+<h2>4. Consistency with the architecture baseline</h2>
+<table><thead><tr><th>Explainer says</th><th>Architecture v1.0 says</th><th>Resolution</th></tr></thead><tbody><tr><td>"Independent sampling: an approved third-party sampler draws and seals every lot sample. We never seal our own."</td><td>§14: <em>does the sampler sit inside our bundle or beside it</em> is <strong>the one open question</strong>, and it changes the claim string</td><td>The explainer has silently decided it. Either ratify "inside" now, or write "an independent sampler is named for each lot and the seal matches" — the weaker, true version</td></tr><tr><td>"Independent sampling is now mandatory"</td><td>P1 treats sampling as our policy, enforced by the sampling plan in the rule pack</td><td>Explain elsewhere in the same document; never call a policy a statute</td></tr><tr><td>"A public verification page attached to the cargo, free to anyone"</td><td><code>Subject.processor</code> is a required field; Zone L holds legal names</td><td>See 3.4 — the page needs a field allow-list</td></tr><tr><td>"No refund if the result is a HOLD"</td><td>Neutrality rests on the fee not depending on the outcome</td><td>Right principle, wrong absolute: refund the fee when the HOLD is attributable to our own error, and say so. Otherwise the neutrality claim and the refund clause read as one-sided</td></tr><tr><td>"Published hold rates by exporter group, with denominators shown"</td><td>Zone C has no counterparty names</td><td>With pilot volumes a per-group rate identifies one exporter. Add a minimum denominator and publish the threshold</td></tr><tr><td>"The report is real and was issued by an accredited lab" is one of four unprovable things</td><td>P2 checks accreditation ref and scope, and the issuer allow-list</td><td>Consistent — but the explainer should say <em>we</em> check it, not that it is unprovable</td></tr></tbody></table>
+<hr>
+<h2>5. Vocabulary and copy</h2>
+<table><thead><tr><th>Occurrence</th><th>Location</th><th>Problem</th><th>Replacement</th></tr></thead><tbody><tr><td>"end-to-end"</td><td>§3, inside a negation</td><td>The ban applies to outbound artefacts including negations — it puts the word in full-text search and in the reader's head</td><td>"traceability"</td></tr><tr><td>"numbers guaranteed identical"</td><td>§4 step 2</td><td><code>guaranteed</code> is forbidden; the guarantee is also untrue as written — the diff test is what makes it true</td><td>"numerics preserved byte-identical, enforced by a diff that blocks the lot if any token changes"</td></tr><tr><td>"We state the small number before anyone else does"</td><td>§5</td><td>A first-claim wearing a humility costume</td><td>"We publish the small number next to the large one."</td></tr><tr><td>"approved third-party sampler"</td><td>§7</td><td><code>approved</code> reads as accreditation</td><td>"allow-listed sampler"</td></tr><tr><td>"Compliance as a service (CaaS)"</td><td>Glossary</td><td>Names the product we disclaim</td><td>"per-verdict evidence review"</td></tr><tr><td>"per consignment per consignment"</td><td>Price table, unit column</td><td>Duplicated</td><td>"per consignment"</td></tr><tr><td>"12 Indian competitors" surveyed</td><td>§8</td><td>Seven Indian firms are named plus "and others"; the 12 is uncheckable</td><td>"seven Indian firms named below, and others reviewed but not named"</td></tr><tr><td><code>safe</code>, <code>certified</code>, <code>blockchain</code></td><td>various</td><td>All inside negations, acceptable — but a scanner will count them</td><td>Keep, and add a scanner allow-list so the ban check stays at zero for real hits</td></tr></tbody></table>
+<p><strong>Layout:</strong> the scope table in §3 breaks across pages 3–4 with the header row orphaned from two of its three rows. A three-row table with no header above two rows reads as a different table.</p>
+<hr>
+<h2>6. What a serious reader will ask and the document does not answer</h2>
+<table><thead><tr><th>Question</th><th>Why it decides the purchase</th><th>Where it belongs</th></tr></thead><tbody><tr><td><strong>Who is the legal person, in which jurisdiction, with what registration?</strong></td><td>An exporter is being asked to buy a judgement from a company he cannot identify</td><td>§1 or §8</td></tr><tr><td><strong>What is the liability cap, and who insures a wrong PASS?</strong></td><td>A per-verdict fee set against the value of a full container, plus consequential loss, is an uninsurable asymmetry until it is capped. The document calls insurance "a condition of credibility" and then never mentions it again</td><td>§5 or §7 — the premium is a cost of sale and belongs in the unit economics</td></tr><tr><td><strong>What happens if a PASS is later shown wrong?</strong></td><td>The recall path (DISPUTED → RECALL) exists in the architecture and is absent here</td><td>§7</td></tr><tr><td><strong>What is the ISO/IEC 17029 scope, and what changes at year 2?</strong></td><td>The accreditation is the difference between a decision and an opinion, by the document's own words</td><td>§7 — one column: now / after accreditation</td></tr><tr><td><strong>If we close, who holds the archive?</strong></td><td>Level 3 replay needs the archive; the bundle alone gives Levels 1–2</td><td>§7 or §9</td></tr><tr><td><strong>Data protection, retention, deletion</strong></td><td>The importer is a data subject in an EU-facing process</td><td>§7</td></tr><tr><td><strong>Currency and FX, and which figure is a price and which is a cost</strong></td><td>Fee quoted in one currency, cargo in another, costs in a third — and none of the three is measured</td><td>price table footnote</td></tr></tbody></table>
+<p>Two of these — the liability cap and the entity — are not documentation gaps. They are prerequisites for the first invoice.</p>
+<hr>
+<h2>7. Ranked fix list</h2>
+<table><thead><tr><th>#</th><th>Fix</th><th>Effort</th><th>Consequence of skipping</th></tr></thead><tbody><tr><td>1</td><td>Delete "independent sampling is now mandatory"; restate it as our policy</td><td>2 lines</td><td>The document's most checkable claim is wrong, and it is the sentence the margin rests on</td></tr><tr><td>2</td><td>Rebase the value argument on cargo rejection, not on the hold cost</td><td>1 paragraph</td><td>The price looks 3–7× the risk it prevents, to any reader who multiplies</td></tr><tr><td>3</td><td>Publish both ceiling bases (list-price extraction and the unmeasured anchor)</td><td>2 lines</td><td>Repeats the 20% overstatement the external review already corrected</td></tr><tr><td>4</td><td>Correct the contribution range to −9% to +31% of fee</td><td>1 line</td><td>A wrong floor in the only honest table in the document</td></tr><tr><td>5</td><td>Close the sampling-choice question at the volume tiers (pass-through)</td><td>1 line</td><td>Volume customers are sold at a loss</td></tr><tr><td>6</td><td>Field allow-list on the public verify page</td><td>design</td><td>A <code>P0</code> partition breach sold as a feature</td></tr><tr><td>7</td><td>Narrow the four unprovable things to the three the regulation leaves open</td><td>1 paragraph</td><td>Overclaim in the opening that a buyer can check</td></tr><tr><td>8</td><td>Add entity, liability cap, wrong-PASS path, insurance</td><td>1 page</td><td>The reader concludes the company has not thought about being wrong</td></tr><tr><td>9</td><td>Publish the verdict history behind the token, not just the shared bundle</td><td>product</td><td>The free channel carries no signal</td></tr><tr><td>10</td><td>Vocabulary pass: end-to-end, guaranteed, "before anyone else", CaaS, approved sampler</td><td>10 minutes</td><td>Outbound artefact breaches its own ban list</td></tr></tbody></table>
+<hr>
+<h2>8. What to keep, without editing</h2>
+<ul><li>§3's claim sentence, and the "we do not test, certify or trace" paragraph. This is the clearest articulation of the position in any document we hold.</li><li>The scope table (SAMPLE / LOT / PROCESS·SYSTEM) with the failure each prevents. Three rows, total clarity, no adjectives.</li><li>The statutory-versus-policy split on every reason code, including the worked example ("a three-bag sample cannot release an eighteen-tonne lot" is our policy, not a law). This is the single most credible thing in the document.</li><li>§9 in full. Publishing the unknowns before anyone asks is worth more than any claim in §6.</li><li>The refusal to blend trading margin and recurring revenue into one ARR figure.</li><li>"The importer arrives for free" as a distribution idea — it needs §9's defect fixed, not deletion.</li></ul>
+<hr>
+<h2>9. The one thing to change before this goes to any stranger</h2>
+<p><strong>The problem statement.</strong></p>
+<p>Today: <em>"Nobody downstream can easily prove that those documents are genuine, current, not recycled from another shipment, and actually describe this specific cargo."</em></p>
+<p>That sentence is checkable, and the regulation has already answered two of its four clauses: the certificate and the analysis must both bear the consignment identification code, and both are issued against an accredited report. A reader who knows Article 10 will read the opening paragraph as a company that has not read the file — and will then discount the four things that are genuinely hard.</p>
+<p><strong>Replacement:</strong></p>
+<blockquote>When a consignment crosses a border it carries a certificate and a laboratory report. Both must be issued against a consignment code, and both are. What none of them records is how the sample was drawn, which rule version was in force on the date of the decision, and whether the evidence offered is sufficient for the claim being made about <em>this</em> lot rather than a clean sample of it. That record is what we sell, and we make it checkable years later, offline, without our servers.</blockquote>
+<p>Same product, defensible line by line, and it makes the sampling record — the part we actually own — the centre of the argument rather than a cost line looking for a justification.</p>
+<hr>
+<h2>10. One-page summary</h2>
+<ul><li>The position is right, the arithmetic has three structural defects, and one regulatory claim is false as written.</li><li>"Independent sampling is now mandatory" — delete. Sampling and accredited analysis is the requirement; an independent sampler is our rule.</li><li>The published ceiling is the borrowed anchor multiplied out. At list price the entire market is smaller than the ceiling implies, by about a fifth. Print both bases.</li><li>Contribution is negative at the low end of the sampling range, not −5; absorbed sampling makes every volume tier a loss.</li><li>Against the hold cost the document itself quotes, the fee is 2.7–7.2× the expected loss. Sell against the cargo, not the delay.</li><li>None of these amounts is measured. The document should say so once, plainly, and stop printing them as though they were prices.</li><li>PASS/FAIL reintroduces the compliance judgement the document disclaims. Rename before counsel sees "adjudicate".</li><li>The public verify page currently names the processor. Add a field allow-list.</li><li>The free-importer channel is adversely selected while the exporter controls sharing. Publish verdict history behind the token.</li><li>Missing and prerequisite to invoicing: the entity, the liability cap, the wrong-PASS path, the insurance premium.</li><li>Keep §9 exactly as written. It is the reason a serious reader keeps reading.</li></ul>
+</div>
+</body>
+</html>

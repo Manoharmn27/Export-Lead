@@ -1,0 +1,531 @@
+import logging
+from pathlib import Path
+from typing import Any
+import inspect
+import json
+import uuid
+import time
+
+import pandas as pd
+
+from fastapi import FastAPI, HTTPException, UploadFile, File, Request
+from fastapi.responses import FileResponse, HTMLResponse
+from pydantic import BaseModel, HttpUrl, Field
+
+from scrapper_agent import ScraperAgent
+from filters import FilterEngine
+from node3_agents import (
+    SnapshotWormAgent,
+    CurrencyStripperAgent,
+    safe_public_url,
+)
+
+logger = logging.getLogger("node3")
+logging.basicConfig(level=logging.INFO)
+
+
+# ----------------------------------------------------------------------
+# APP CONFIGURATION
+# ----------------------------------------------------------------------
+
+app = FastAPI(
+    title="Invictus Core - Node 3",
+    description="Website crawling, trade-data discovery, filtering and audit",
+    version="3.2.0",
+)
+
+DOWNLOAD_DIR = Path("data_downloads").resolve()
+DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+# ----------------------------------------------------------------------
+# IN-MEMORY STORE (MVP). Lost on process restart. Replace with
+# persistent storage + S3 Object Lock before any production use.
+# ----------------------------------------------------------------------
+file_registry: dict[str, dict] = {}
+filtered_registry: dict[str, pd.DataFrame] = {}
+filtered_metadata: dict[str, dict] = {}
+in_memory_snapshot_store: dict[str, bytes] = {}
+
+snapshot_agent = SnapshotWormAgent(worm_store=in_memory_snapshot_store)
+
+
+# ----------------------------------------------------------------------
+# REQUEST MODELS
+# ----------------------------------------------------------------------
+
+class CrawlRequest(BaseModel):
+    url: HttpUrl
+    tenant_id: str = Field(min_length=1, max_length=64)
+
+
+class FilterRequest(BaseModel):
+    file_id: str
+    tenant_id: str = Field(min_length=1, max_length=64)
+    filters: dict[str, Any] = Field(default_factory=dict)
+    page: int = 1
+    page_size: int = 15
+    redact_names: bool = False
+
+
+# ----------------------------------------------------------------------
+# GUARDS
+# ----------------------------------------------------------------------
+
+_rate_buckets: dict[str, list[float]] = {}
+
+
+def rate_limit(key: str, max_calls: int = 10, window_seconds: int = 60):
+    now = time.time()
+    bucket = _rate_buckets.setdefault(key, [])
+    bucket[:] = [t for t in bucket if now - t < window_seconds]
+    if len(bucket) >= max_calls:
+        raise HTTPException(429, "Rate limit exceeded")
+    bucket.append(now)
+
+
+def require_tenant(tenant_id: str, expected: str | None = None):
+    if not tenant_id:
+        raise HTTPException(400, "tenant_id required")
+    if expected is not None and tenant_id != expected:
+        raise HTTPException(403, "tenant_id mismatch")
+
+
+# ----------------------------------------------------------------------
+# FILE REGISTRATION
+# ----------------------------------------------------------------------
+
+def register_file(file_path: Path, tenant_id: str, filename: str | None = None):
+    file_path = file_path.resolve()
+    if not file_path.exists() or not file_path.is_file():
+        raise ValueError("File does not exist.")
+
+    file_id = str(uuid.uuid4())
+    file_hash = snapshot_agent.lock_snapshot(
+        source_url=f"local://{filename or file_path.name}",
+        raw_bytes=file_path.read_bytes(),
+    )
+    file_info = {
+        "file_id": file_id,
+        "tenant_id": tenant_id,
+        "filename": filename or file_path.name,
+        "path": str(file_path),
+        "sha256": file_hash,
+        "size_bytes": file_path.stat().st_size,
+        "extension": file_path.suffix.lower(),
+    }
+    file_registry[file_id] = file_info
+    return {k: v for k, v in file_info.items() if k != "path"}
+
+
+def register_downloaded_files(results: dict, tenant_id: str) -> list:
+    registered = []
+    for item in results.get("downloaded_files", []):
+        if isinstance(item, str):
+            file_path, file_name = Path(item), Path(item).name
+        elif isinstance(item, dict):
+            file_path = Path(
+                item.get("path") or item.get("filepath")
+                or item.get("file_path") or item.get("local_path") or ""
+            )
+            file_name = (
+                item.get("filename") or item.get("name") or file_path.name
+            )
+        else:
+            continue
+
+        try:
+            file_path = file_path.resolve()
+            if not file_path.is_relative_to(DOWNLOAD_DIR):
+                continue
+            if not file_path.exists() or not file_path.is_file():
+                continue
+            registered.append(register_file(file_path, tenant_id, file_name))
+        except (OSError, ValueError):
+            continue
+
+    return registered
+
+
+# ----------------------------------------------------------------------
+# HOME PAGE
+# ----------------------------------------------------------------------
+
+@app.get("/", response_class=HTMLResponse)
+async def home():
+    # === BEGIN UNCHANGED HTML ===
+    # Paste your entire original HTML string here, from <!DOCTYPE html> 
+    # down to the closing </html> tag. Nothing else in this file requires 
+    # your original content.
+    return """
+    <!DOCTYPE html>
+    <html>
+    <head><title>Invictus Core - Node 3</title></head>
+    <body>
+      <h1>Paste your existing HTML here.</h1>
+    </body>
+    </html>
+    """
+    # === END UNCHANGED HTML ===
+
+
+# ----------------------------------------------------------------------
+# HEALTH CHECK
+# ----------------------------------------------------------------------
+
+@app.get("/health")
+async def health():
+    return {
+        "status": "running",
+        "agent": "Invictus Core Node 3",
+        "version": "3.2.0",
+    }
+
+
+# ----------------------------------------------------------------------
+# WEBSITE CRAWLING
+# ----------------------------------------------------------------------
+
+@app.post("/crawl")
+async def crawl_website(request: CrawlRequest, http_request: Request):
+    rate_limit(f"crawl:{http_request.client.host}", max_calls=5, window_seconds=60)
+    require_tenant(request.tenant_id)
+
+    url = str(request.url)
+    try:
+        safe_public_url(url)
+    except ValueError as exc:
+        raise HTTPException(400, f"URL not allowed: {exc}")
+
+    try:
+        agent = ScraperAgent()
+        result = agent.crawl(url)
+        if inspect.isawaitable(result):
+            result = await result
+        if not isinstance(result, dict):
+            result = {"status": "completed", "result": str(result)}
+
+        downloaded = register_downloaded_files(result, request.tenant_id)
+
+        return {
+            "status": result.get("status", "completed"),
+            "tenant_id": request.tenant_id,
+            "website": url,
+            "pages_crawled": result.get("pages_crawled", 0),
+            "files_discovered": result.get("files_discovered", 0),
+            "files_downloaded": len(downloaded),
+            "files": downloaded,
+            "message": (
+                "Crawling completed. Select a downloaded file to filter it."
+            ),
+        }
+    except Exception as exc:
+        logger.exception("crawl failed")
+        raise HTTPException(500, f"Crawling failed: {exc}")
+
+
+# ----------------------------------------------------------------------
+# FILE UPLOAD
+# ----------------------------------------------------------------------
+
+@app.post("/upload")
+async def upload_data_file(
+    file: UploadFile = File(...),
+    tenant_id: str = "",
+):
+    require_tenant(tenant_id)
+
+    allowed_extensions = {".csv", ".xlsx", ".xls", ".json"}
+    filename = Path(file.filename or "uploaded_file").name
+    extension = Path(filename).suffix.lower()
+
+    if extension not in allowed_extensions:
+        raise HTTPException(
+            400, "Unsupported file. Upload CSV, XLSX, XLS or JSON."
+        )
+
+    try:
+        contents = await file.read()
+        if not contents:
+            raise HTTPException(400, "Uploaded file is empty.")
+        if len(contents) > 100 * 1024 * 1024:
+            raise HTTPException(413, "File exceeds the 100 MB upload limit.")
+
+        unique_name = f"{uuid.uuid4()}_{filename}"
+        destination = DOWNLOAD_DIR / unique_name
+        destination.write_bytes(contents)
+
+        file_info = register_file(destination, tenant_id, filename)
+
+        return {
+            "status": "uploaded",
+            "message": "File uploaded successfully.",
+            "file": file_info,
+        }
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("upload failed")
+        raise HTTPException(500, f"Upload failed: {exc}")
+    finally:
+        await file.close()
+
+
+# ----------------------------------------------------------------------
+# LIST FILES
+# ----------------------------------------------------------------------
+
+@app.get("/files")
+async def get_files(tenant_id: str = ""):
+    require_tenant(tenant_id)
+
+    files = [
+        {k: v for k, v in item.items() if k != "path"}
+        for item in file_registry.values()
+        if item.get("tenant_id") == tenant_id
+    ]
+    return {"total_files": len(files), "files": files}
+
+
+# ----------------------------------------------------------------------
+# DOWNLOAD ORIGINAL
+# ----------------------------------------------------------------------
+
+@app.get("/download/{file_id}")
+async def download_original_file(file_id: str, tenant_id: str = ""):
+    require_tenant(tenant_id)
+
+    if file_id not in file_registry:
+        raise HTTPException(404, "File not found.")
+
+    file_info = file_registry[file_id]
+    require_tenant(tenant_id, expected=file_info["tenant_id"])
+
+    file_path = Path(file_info["path"]).resolve()
+    if not file_path.is_relative_to(DOWNLOAD_DIR):
+        raise HTTPException(403, "Access denied.")
+    if not file_path.exists():
+        raise HTTPException(404, "File no longer exists.")
+
+    return FileResponse(
+        path=file_path,
+        filename=file_info["filename"],
+        media_type="application/octet-stream",
+    )
+
+
+# ----------------------------------------------------------------------
+# FILTER + VALIDATION
+# ----------------------------------------------------------------------
+
+_NAME_PATTERNS = ("name", "email", "phone", "mobile", "contact", "person")
+
+
+def _is_name_column(col: str) -> bool:
+    c = str(col).lower()
+    return any(p in c for p in _NAME_PATTERNS)
+
+
+def _redact_filter_for_audit(filters: dict) -> dict:
+    safe = {}
+    for key, value in filters.items():
+        if isinstance(value, dict) and "value" in value:
+            safe[key] = {"operator": value.get("operator"), "value": "[REDACTED]"}
+        elif isinstance(value, (int, float)):
+            safe[key] = "[REDACTED]"
+        else:
+            safe[key] = value
+    return safe
+
+
+@app.post("/filter")
+async def filter_data(request: FilterRequest):
+    if request.file_id not in file_registry:
+        raise HTTPException(404, "Selected file not found.")
+
+    file_info = file_registry[request.file_id]
+    require_tenant(request.tenant_id, expected=file_info["tenant_id"])
+
+    if request.page < 1:
+        raise HTTPException(400, "Page must be 1 or greater.")
+    if not (1 <= request.page_size <= 500):
+        raise HTTPException(400, "Page size must be between 1 and 500.")
+
+    file_path = Path(file_info["path"]).resolve()
+
+    try:
+        # 1. Verify snapshot from registration-time hash (no re-hash)
+        if not snapshot_agent.verify_snapshot(file_info["sha256"]):
+            raise ValueError("Original file snapshot verification failed.")
+
+        # 2. Filter
+        engine = FilterEngine()
+        result = engine.filter_file(file_path=file_path, filters=request.filters)
+        df = result["results"].copy()
+        original_matching_rows = len(df)
+
+        # 3. Drop financial columns
+        financial_patterns = (
+            "price", "unit value", "trade value", "invoice value",
+            "customs value", "declared value", "total amount",
+            "currency", "incoterm", "fob", "cif", "cfr", "exw",
+        )
+        to_remove = [
+            c for c in df.columns
+            if any(p in str(c).lower().strip() for p in financial_patterns)
+        ]
+        df = df.drop(columns=to_remove, errors="ignore")
+
+        # 4. Optionally drop name/contact columns
+        if request.redact_names:
+            name_cols = [c for c in df.columns if _is_name_column(c)]
+            df = df.drop(columns=name_cols, errors="ignore")
+
+        # 5. Currency leak check, per row
+        clean_rows, quarantined = [], 0
+        for record in df.to_dict(orient="records"):
+            try:
+                CurrencyStripperAgent.assert_clean(record)
+                clean_rows.append(record)
+            except ValueError:
+                quarantined += 1
+        clean_df = pd.DataFrame(clean_rows, columns=df.columns)
+
+        # 6. Persist result + audit metadata
+        result_id = str(uuid.uuid4())
+        filtered_registry[result_id] = clean_df.copy()
+        filtered_metadata[result_id] = {
+            "tenant_id": request.tenant_id,
+            "filename": file_info["filename"],
+            "snapshot_sha256": file_info["sha256"],
+            "snapshot_verified": True,
+            "original_rows": result["total_rows"],
+            "original_matching_rows": original_matching_rows,
+            "clean_matching_rows": len(clean_df),
+            "quarantined_rows": quarantined,
+            "redact_names": request.redact_names,
+            "removed_financial_columns": [str(c) for c in to_remove],
+            "filters_applied": _redact_filter_for_audit(request.filters),
+        }
+
+        # 7. Paginate
+        total_pages = max(
+            1, (len(clean_df) + request.page_size - 1) // request.page_size
+        )
+        if request.page > total_pages:
+            raise HTTPException(400, f"Page exceeds total pages ({total_pages}).")
+
+        start = (request.page - 1) * request.page_size
+        page_df = clean_df.iloc[start:start + request.page_size]
+        page_records = json.loads(
+            page_df.to_json(orient="records", date_format="iso")
+        )
+
+        return {
+            "status": "success",
+            "result_id": result_id,
+            "tenant_id": request.tenant_id,
+            "filename": file_info["filename"],
+            "total_rows": result["total_rows"],
+            "original_matching_rows": original_matching_rows,
+            "matching_rows": len(clean_df),
+            "quarantined_rows": quarantined,
+            "page": request.page,
+            "page_size": request.page_size,
+            "total_pages": total_pages,
+            "columns": list(clean_df.columns),
+            "snapshot_sha256": file_info["sha256"],
+            "snapshot_verified": True,
+            "removed_financial_columns": [str(c) for c in to_remove],
+            "results": page_records,
+        }
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("filter failed")
+        raise HTTPException(400, f"Filtering failed: {exc}")
+
+
+# ----------------------------------------------------------------------
+# DOWNLOAD FILTERED CSV
+# ----------------------------------------------------------------------
+
+@app.get("/filter/download/{result_id}")
+async def download_filtered_csv(result_id: str, tenant_id: str = ""):
+    require_tenant(tenant_id)
+
+    if result_id not in filtered_registry:
+        raise HTTPException(404, "Filtered result not found.")
+
+    meta = filtered_metadata[result_id]
+    require_tenant(tenant_id, expected=meta["tenant_id"])
+
+    df = filtered_registry[result_id]
+    output_path = DOWNLOAD_DIR / f"filtered_{result_id}.csv"
+    df.to_csv(output_path, index=False, encoding="utf-8-sig")
+
+    return FileResponse(
+        path=output_path,
+        filename="filtered_trade_data.csv",
+        media_type="text/csv",
+    )
+
+
+# ----------------------------------------------------------------------
+# FILTERED JSON
+# ----------------------------------------------------------------------
+
+@app.get("/filter/json/{result_id}")
+async def get_filtered_json(result_id: str, tenant_id: str = ""):
+    require_tenant(tenant_id)
+
+    if result_id not in filtered_registry:
+        raise HTTPException(404, "Filtered result not found.")
+
+    meta = filtered_metadata[result_id]
+    require_tenant(tenant_id, expected=meta["tenant_id"])
+
+    df = filtered_registry[result_id]
+    records = json.loads(df.to_json(orient="records", date_format="iso"))
+
+    return {
+        "matching_rows": len(records),
+        "columns": list(df.columns),
+        "snapshot_sha256": meta.get("snapshot_sha256"),
+        "snapshot_verified": meta.get("snapshot_verified"),
+        "quarantined_rows": meta.get("quarantined_rows", 0),
+        "results": records,
+    }
+
+
+# ----------------------------------------------------------------------
+# AUDIT
+# ----------------------------------------------------------------------
+
+@app.get("/audit/{result_id}")
+async def audit_result(result_id: str, tenant_id: str = ""):
+    require_tenant(tenant_id)
+
+    if result_id not in filtered_metadata:
+        raise HTTPException(404, "Result not found.")
+
+    meta = filtered_metadata[result_id]
+    require_tenant(tenant_id, expected=meta["tenant_id"])
+
+    verified = snapshot_agent.verify_snapshot(meta["snapshot_sha256"])
+
+    return {
+        "result_id": result_id,
+        "tenant_id": meta["tenant_id"],
+        "filename": meta["filename"],
+        "sha256": meta["snapshot_sha256"],
+        "snapshot_verified": verified,
+        "audit_status": "VERIFIED" if verified else "UNVERIFIED",
+        "original_rows": meta["original_rows"],
+        "rows_matching_filters": meta["original_matching_rows"],
+        "clean_rows_returned": meta["clean_matching_rows"],
+        "quarantined_rows": meta["quarantined_rows"],
+        "redact_names": meta["redact_names"],
+        "financial_columns_removed": meta["removed_financial_columns"],
+        "filters_applied": meta["filters_applied"],
+    }

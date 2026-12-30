@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invictus-Core — Master Pitch v2.1</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>INVICTUS-CORE — THE MASTER PITCH v2.1</h1>
+<p><strong>The Global Adjudication Standard for Regulated Food Trade</strong></p>
+<p><strong>Classification:</strong> EXTERNAL — <strong>DRAFT, NOT FOR DISTRIBUTION</strong> <strong>Prepared by:</strong> Manohar MN (Founder &amp; Node 0 Lead) &amp; AEGIS (AI Co-Founder) <strong>Date:</strong> 4 December 2026 <strong>Supersedes:</strong> v2.0 (3 December 2026) <strong>Status:</strong> awaiting Node 0 sign-off. §10 lists what is still missing before this becomes a distributable document.</p>
+<hr>
+<h2>1. The Problem</h2>
+<p>A container of spices leaves India with a laboratory report that says the consignment is within limits. It arrives at Rotterdam. The border officer holds the file and asks a question the report cannot answer:</p>
+<blockquote><em>"How do I know this report describes this container, and not a clean lot from last season?"</em></blockquote>
+<p>That question is the failure mode. Not the chemistry — the <strong>binding</strong>. A report is a claim about a sample; a container is a lot; nothing in the current document chain proves the two are the same object. The report is a PDF. It can be re-typed.</p>
+<p>Border rejections of developing-country agro-food exports are a recurring, material loss for exporters who are, in fact, compliant. A significant share of those rejections are documentation and evidence-integrity failures rather than product failures — a report that cannot be tied to the lot, a certificate that cannot be checked at the point of entry, a rule that changed between dispatch and arrival.</p>
+<p><code>[CITATION REQUIRED — a quantified loss figure is removed from this draft. To reinstate one, attach a primary source: named report, year, page, and the definition it uses for "border rejection". An uncited figure is a liability in an investor document.]</code></p>
+<p><strong>What the system runs on today:</strong> spreadsheets, re-typed certificates, and a chain of custody that exists as an email thread.</p>
+<hr>
+<h2>2. What We Do</h2>
+<p>We do not test food. Accredited laboratories do that. We do not grow food. Farmers do that.</p>
+<p><strong>We answer the evidentiary question, not the chemistry question.</strong> Most platforms ask <em>"does this product pass?"</em> We ask the harder one:</p>
+<blockquote><em>"Is the evidence offered adequate to support the claim being made about this lot, given the sampling plan and the custody chain?"</em></blockquote>
+<p>That distinction is the company. A pass/fail answer is reproducible by anyone holding the report. An adequacy judgement requires the sampling plan, the chain of custody, the analyte panel actually run, the limit of quantification of the method used, and the exact rule version in force on the decision date.</p>
+<p><strong>What we produce.</strong> For a given lot: a sealed sample reference, the evidence bound to that sample, the rule set that governed it, and a verdict record. Every input is stored, so the derivation can be re-run years later against the rule version that was in force when the decision was made — not against today's version.</p>
+<p><strong>What we are not.</strong> We are not a laboratory, a certification body, an accreditation authority, or a government service. A verdict record states that submitted evidence is consistent with a named rule set effective on a named date, for the analytes tested. It states nothing beyond that.</p>
+<hr>
+<h2>3. Who It Serves</h2>
+<p>The architecture addresses four positions in the same transaction:</p>
+<ol><li><strong>Exporters — adjudication before dispatch.</strong> A pre-shipment bundle that catches an evidence defect while the goods are still in the yard, where a defect costs a re-test rather than a container.</li><li><strong>Importers — continuous verification.</strong> A portal that returns the same evidence record on every inbound consignment, and that an importer can require of every supplier on the same terms.</li><li><strong>Testing laboratories — the channel.</strong> We do not compete with accredited laboratories. We give them a way to convert a raw report into a bundle their clients can hand to a buyer, which makes the laboratory a distribution channel rather than a gatekeeper.</li><li><strong>Banks and insurers — evidence-completeness signals.</strong> A query that returns what evidence exists for a consignment and what is missing, before an instrument is released. A signal about completeness, not a credit opinion and not a guarantee of payment.</li></ol>
+<hr>
+<h2>4. How It Grows</h2>
+<p>We built this for our own export lane. The architecture is modular, so the corridor is a configuration, not a rewrite.</p>
+<ul><li><strong>Engine 1 — Trade Execution OS (SaaS).</strong> Supplier discovery, sanctions screening, document tracking, port deadlines.</li><li><strong>Engine 2 — Global Adjudication Standard (CaaS).</strong> Signed rule packs and <code>/verify/</code> bundles.</li></ul>
+<p><strong>The compounding mechanism.</strong> The adjudication engine is border-agnostic. A new corridor needs a new signed rule pack and a new evidence-panel mapping. Nothing else changes.</p>
+<table><thead><tr><th>Wave</th><th>Corridor</th><th>Rule pack</th></tr></thead><tbody><tr><td>1</td><td>India → UK / EU / NI</td><td>India-origin spices into the EU and UK regimes</td></tr><tr><td>2</td><td>Vietnam → US</td><td>FDA</td></tr><tr><td>3</td><td>Kenya → EU</td><td>EU produce</td></tr><tr><td>4</td><td>Brazil → China</td><td>GACC</td></tr></tbody></table>
+<p>Each pack is effective-dated and signed, which means the corpus accumulates: a refusal history and a rule lineage that a competitor entering in year three cannot reconstruct by buying software.</p>
+<hr>
+<h2>5. Commercial Status</h2>
+<p>Stated as at 4 December 2026. Everything here is either done or pending; nothing is projected as achieved.</p>
+<table><thead><tr><th>Item</th><th>Status</th></tr></thead><tbody><tr><td>Corridor</td><td>India → EU / UK. Live</td></tr><tr><td>Pilot</td><td>Sales samples dispatched to an EU importer, recorded as a buyer token. Importer quality-team review in progress</td></tr><tr><td>First commercial order</td><td>Not yet placed. Triggered by the importer's review</td></tr><tr><td>Cleared shipment</td><td><strong>None.</strong> When a shipment clears it will produce the first record of its kind, and that record exists to be re-derived by a third party</td></tr><tr><td>Regulatory tracking</td><td>EU heightened-control listings monitored per consignment. The applicable listing, its amendment history and its check frequency are read from the signed rule pack, not from a dashboard</td></tr><tr><td>Certificate chain</td><td>Spices Board / EIC export documentation requirements mapped per destination and per HS line</td></tr></tbody></table>
+<p><strong>Why this section is written in the past and future tense.</strong> v2.0 described a proof loop on a shipment that had not yet cleared. An investor who later discovers a present-tense claim about an event that had not happened will discount everything else in the deck. The honest version of this section is also the more persuasive one: the first cleared shipment is a verifiable artefact, and it does not exist yet.</p>
+<hr>
+<h2>6. Why We Hold</h2>
+<ol><li><strong>The record survives the regulation.</strong> A live dashboard answering "does this pass?" is wrong the day the limit changes. A stored derivation can be re-run against the rule version that governed the original decision. That is the difference between a compliance tool and a compliance record.</li></ol>
+<ol><li><strong>The evidence is bound to a physical object.</strong> A standalone PDF is not evidence of anything except that someone produced a PDF. Evidence enters the record bound to a sealed, independently drawn sample, and the sampling plan is part of the record.</li></ol>
+<ol><li><strong>The revenue is not the trade.</strong> The compliance entity is paid per adjudication, never as a commission on the goods. A commission rewards volume shipped; an adjudication fee rewards a defensible record. Refunds contingent on a <code>HOLD</code> are barred for the same reason — a firm that refunds on a hold has an incentive to stop issuing holds.</li></ol>
+<ol><li><strong>The corpus compounds.</strong> Software can be reproduced. A signed, effective-dated rule corpus with an attached refusal history is a reference asset that gets harder to replicate every quarter it is maintained.</li></ol>
+<hr>
+<h2>7. Revenue Surfaces</h2>
+<p>Six surfaces over one adjudication core. All figures are governed by signed rate cards; none appear in this document.</p>
+<ol><li><strong>Exporter — per-lot adjudication fee.</strong> The wedge.</li><li><strong>Importer — CaaS subscription.</strong> Continuous inbound verification.</li><li><strong>Channel — CHA and laboratory platform fee.</strong> Pre-clearance verification under the partner's brand.</li><li><strong>API / ERP licence.</strong> Platform licence plus per-lot usage, embedded in buyer procurement workflows.</li><li><strong>Rule-pack licence.</strong> Laboratories and insurers validating panels and underwriting cargo against signed packs.</li><li><strong>Trade-finance signals.</strong> Per-query evidence-completeness signal, ahead of instrument release.</li></ol>
+<hr>
+<h2>8. One Paragraph</h2>
+<blockquote><em>We are the adjudication layer for regulated food trade. We bind laboratory evidence to a sealed, independently drawn physical sample, adjudicate it against the exact rule set in force on the clearance date, and hand the importer a record that a third party can re-derive from stored inputs years later. The exporter pays a per-lot fee set in a signed rate card. The laboratory licences the engine and becomes a distribution channel. The importer subscribes because the evidence record is the thing their other suppliers cannot currently produce.</em></blockquote>
+<hr>
+<h2>9. Standing Statements</h2>
+<ul><li>Invictus-Core is a private commercial entity. It is not a government body, not an accreditation authority, and not affiliated with any regulator, customs administration or standards organisation.</li><li>A verdict record attests that submitted evidence is consistent with a named rule set effective on a named date, for the analytes tested, for the sample referenced. It is not a certification, an approval, a licence to place goods on the market, or a determination of fitness for any purpose. Market access remains the decision of the competent authority at the destination.</li><li>Adjudication is performed against the rule set signed and effective for the destination regime on the decision date. A later amendment to that regime does not retroactively alter a stored record; it generates a new record.</li><li>Commercial terms, fees and any performance commitment are set solely in signed rate cards and executed contracts, not in this document.</li></ul>
+<hr>
+<h2>10. DRAFT CONTROL — REMOVE BEFORE DISTRIBUTION</h2>
+<p>Not part of the pitch. This section exists so the document cannot be distributed while it is still incomplete.</p>
+<p><strong>Fixed in v2.1 vs v2.0:</strong></p>
+<table><thead><tr><th>#</th><th>v2.0 defect</th><th>v2.1</th></tr></thead><tbody><tr><td>1</td><td>Classified as both externally distributable and T0-proprietary — contradictory; T0 is proprietary</td><td>single classification, marked draft</td></tr><tr><td>2</td><td>an uncited multi-billion annual-loss figure, attributed to the World Bank with no report, year or definition</td><td>removed; the placeholder names what a reinstated figure would need</td></tr><tr><td>3</td><td>Nine "cryptographic proof / replayable / replay" claims</td><td>replaced with re-derivability from stored inputs; no byte-for-byte claim made</td></tr><tr><td>4</td><td>a claim that the bundle removes the need to trust the operator's servers</td><td>removed</td></tr><tr><td>5</td><td>"verifiable <strong>permanently</strong>"</td><td>removed; claim is now bounded by stored inputs and rule version</td></tr><tr><td>6</td><td>"<strong>eliminating any</strong> incentive"</td><td>replaced with the mechanism, not the absolute</td></tr><tr><td>7</td><td>Present-tense proof claims on a shipment that had not cleared</td><td>§5 rewritten in past and future tense</td></tr><tr><td>8</td><td>"first" used as a market claim</td><td>retained where it names a sequence position; removed wherever it read as a competitive claim</td></tr><tr><td>9</td><td>Commodity stated as mixed spices, contradicting the boot brief</td><td>commodity not named; §5 does not pre-empt decision D-1</td></tr><tr><td>10</td><td>Adequacy question buried in §6</td><td>moved to §2, where the company's thesis belongs</td></tr><tr><td>11</td><td>No disclaimer, no entity, no jurisdiction</td><td>§9 added</td></tr></tbody></table>
+<p><strong>Still missing before this can be distributed:</strong></p>
+<table><thead><tr><th>#</th><th>Missing</th><th>Owner</th></tr></thead><tbody><tr><td>1</td><td>Team section — who does what, and why this team</td><td>Node 0</td></tr><tr><td>2</td><td>The ask, instrument, and use of funds</td><td>Node 0</td></tr><tr><td>3</td><td>Any traction figure that is not "pending"</td><td>Node 0</td></tr><tr><td>4</td><td>Competitive table: named alternatives and the specific difference</td><td>AEGIS to draft</td></tr><tr><td>5</td><td>Corridor timeline with dates, not waves</td><td>Node 0</td></tr><tr><td>6</td><td>Legal entity name, jurisdiction, registered address, contact</td><td>Node 0</td></tr><tr><td>7</td><td>A sourced loss figure for §1, or a decision to run without one</td><td>Node 0</td></tr><tr><td>8</td><td>Confirmation that decision D-1 is signed, before any commodity is named</td><td>Node 0</td></tr><tr><td>9</td><td>Regulatory verification of the applicable EU listing for the corridor's HS line, in force on the date of distribution</td><td>AEGIS, <code>UNVERIFIED-REGULATORY</code></td></tr></tbody></table>
+<p><strong>Language rule for this file.</strong> The claim vocabulary of the venture is deliberate. Not used in this document, and not to be reintroduced: <em>safe · certified · certified compliant · approved · guaranteed · zero-ETO · tamper-proof · escrow · 100% · bank-grade · first / only / unique as market claims · nobody · white space · without trusting us · end-to-end · blockchain · Zero-Rejection.</em> The word <em>deterministic</em> is reserved for internal architecture description and is not used externally until replay is byte-for-byte.</p>
+</div>
+</body>
+</html>

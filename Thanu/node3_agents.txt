@@ -1,0 +1,133 @@
+"""
+Node 3 supporting agents.
+
+SnapshotWormAgent      - immutable snapshot store (in-memory MVP)
+CurrencyStripperAgent  - rejects rows containing price / currency / incoterm
+safe_public_url        - SSRF guard for outbound crawls
+"""
+
+import hashlib
+import html
+import ipaddress
+import re
+import socket
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+
+
+# ----------------------------------------------------------------------
+# Snapshot store
+# ----------------------------------------------------------------------
+
+class SnapshotWormAgent:
+    """
+    Immutable snapshot store.
+
+    THIS IS IN-MEMORY MVP ONLY. It is lost on process restart.
+    Production replacement: S3 Object Lock in Compliance Mode with
+    retention >= 7 years, plus an RFC 3161 timestamp anchor per upload.
+    Do not describe this class as WORM in customer-facing text until
+    the S3 backend is wired.
+    """
+
+    def __init__(self, worm_store: dict | None = None):
+        self._store: dict[str, dict] = worm_store if worm_store is not None else {}
+
+    def lock_snapshot(self, source_url: str, raw_bytes: bytes) -> str:
+        if not isinstance(raw_bytes, (bytes, bytearray)):
+            raise TypeError("raw_bytes must be bytes")
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        if digest in self._store:
+            # WORM semantics: an existing entry is never overwritten.
+            return digest
+        self._store[digest] = {
+            "source_url": source_url,
+            "sha256": digest,
+            "bytes": bytes(raw_bytes),
+            "locked_at_utc": datetime.now(timezone.utc).isoformat(),
+        }
+        return digest
+
+    def verify_snapshot(self, digest: str) -> bool:
+        if not digest or digest not in self._store:
+            return False
+        entry = self._store[digest]
+        return hashlib.sha256(entry["bytes"]).hexdigest() == digest
+
+
+# ----------------------------------------------------------------------
+# Currency / price rejection
+# ----------------------------------------------------------------------
+
+_CURRENCY_PATTERNS = [
+    re.compile(r"\b(?:USD|EUR|GBP|INR|CNY|JPY|AUD|CAD|CHF)\s?\d", re.I),
+    re.compile(r"[$€£₹¥]\s?\d"),
+    re.compile(r"\bRs\.?\s?\d", re.I),
+    re.compile(r"\b(?:FOB|CIF|CFR|EXW|FCA|CPT|CIP|DAP|DPU|DDP)\b", re.I),
+    re.compile(
+        r"\d[\d,.]*\s?(?:USD|EUR|GBP|INR|rupees?|dollars?|euros?|pounds?)\b",
+        re.I,
+    ),
+]
+
+
+class CurrencyStripperAgent:
+    """
+    Rejects any record where any cell contains a price, currency, or incoterm.
+    Called per row; raises ValueError to force quarantine.
+    """
+
+    @staticmethod
+    def assert_clean(record: dict) -> None:
+        for key, value in record.items():
+            if value is None:
+                continue
+            text = str(value)
+            for pattern in _CURRENCY_PATTERNS:
+                if pattern.search(text):
+                    raise ValueError(
+                        f"Currency/price leak in column '{key}': {text[:80]}"
+                    )
+
+
+# ----------------------------------------------------------------------
+# SSRF guard
+# ----------------------------------------------------------------------
+
+_RESERVED_NETWORKS = [
+    ipaddress.ip_network("0.0.0.0/8"),
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("127.0.0.0/8"),
+    ipaddress.ip_network("169.254.0.0/16"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.0.0.0/24"),
+    ipaddress.ip_network("192.168.0.0/16"),
+    ipaddress.ip_network("198.18.0.0/15"),
+    ipaddress.ip_network("224.0.0.0/4"),
+    ipaddress.ip_network("::1/128"),
+    ipaddress.ip_network("fc00::/7"),
+    ipaddress.ip_network("fe80::/10"),
+]
+
+
+def safe_public_url(url: str) -> str:
+    """
+    Return the URL if it is a public HTTP(S) target, else raise ValueError.
+    Use before every outbound crawl request.
+    """
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Scheme not allowed: {parsed.scheme!r}")
+    host = parsed.hostname
+    if not host:
+        raise ValueError("URL has no host")
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except socket.gaierror as exc:
+        raise ValueError(f"DNS resolution failed: {exc}")
+    for _family, _type, _proto, _canon, sockaddr in infos:
+        ip = ipaddress.ip_address(sockaddr[0])
+        for net in _RESERVED_NETWORKS:
+            if ip in net:
+                raise ValueError(f"URL resolves to reserved IP: {ip}")
+    return url

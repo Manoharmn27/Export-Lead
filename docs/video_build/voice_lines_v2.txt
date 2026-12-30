@@ -1,0 +1,10 @@
+# index | start_seconds | spoken line
+# One line per caption. The narrator starts at start_seconds.
+1|1.0|Stage one. A sampler from SGS arrives at the container.
+2|8.0|The plan goes on record before the draw. The sampler, the device and the clock are written down.
+3|15.8|The sampler drives the spear into the sack. Then the sampler fills the jar from the spear.
+4|29.0|The sampler closes the seal and scans the seal id. The id enters the record at that moment, not later.
+5|39.2|At the intake gate, the server builds the origin hash from five attestations. The phone builds nothing.
+6|47.8|Each handoff carries the last hash. A broken seal breaks the chain.
+7|55.8|In the lab, the analyst scans the seal. The seal id must match the certificate.
+8|66.2|One jar stands for many sacks. Say so on the bundle. The rule pack is unsigned.

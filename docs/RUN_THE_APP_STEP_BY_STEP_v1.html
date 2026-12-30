@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the sampler app, step by step</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Run the sampler app, step by step</h1>
+<p><code>RATIFIED-PHASE1</code> · build p3.0 · 14 Dec 2026</p>
+<p>This file tells you how to start the build on your laptop, how to use it on your phone, and how to read the result. Read it once from top to bottom with the phone in your hand.</p>
+<h2>1 · Where each part runs</h2>
+<table><thead><tr><th>Part</th><th>Runs on</th><th>What you do there</th></tr></thead><tbody><tr><td>The gate, the checks, the hashes</td><td>your <strong>laptop</strong></td><td>start one Python command</td></tr><tr><td>The screen you touch</td><td><strong>phone and laptop</strong></td><td>open one web address</td></tr><tr><td>Camera, sample hash, signature</td><td><strong>phone browser</strong></td><td>tap the buttons</td></tr></tbody></table>
+<p>The phone runs no Python. The phone loads a web page from your laptop and that page does its own work inside the browser. The laptop and the phone must be on the same Wi-Fi.</p>
+<h2>2 · Before you start</h2>
+<ol><li>Python is installed on the laptop. Check: open a terminal and type <code>python --version</code>. The answer must start with <code>Python 3</code>.</li><li>Chrome is installed. The browser runs the page. Any current phone browser works.</li><li>The project folder is <code>C:\Manu\Invictus</code>.</li><li>Your phone and the laptop are on the same Wi-Fi network.</li></ol>
+<h2>3 · Step 1, on the laptop: start the gate</h2>
+<ol><li>Open <code>C:\Manu\Invictus</code>.</li><li>Double-click <strong><code>run_gate.cmd</code></strong>.</li><li>A black window opens and stays open. On the first run it writes the signing keys to <code>C:\Manu\Invictus\keys\keyring.json</code>. It then prints a line like this:</li></ol>
+<pre><code>   open this on the laptop and on the phone :
+     http://192.168.1.105:8088/app</code></pre>
+<ol><li>Write that address down. The numbers change when you change Wi-Fi, so read it again each time.</li><li>If Windows asks about the firewall, click <strong>Allow</strong> for <strong>private networks</strong>. If you click Block, the phone cannot reach the laptop.</li></ol>
+<p>Same thing from a terminal, if you like that better:</p>
+<pre><code>cd /c/Manu/Invictus
+python -m app.keyring init --dir keys
+python -m app.api --port 8088 --host 192.168.1.105 --keyring keys/keyring.json</code></pre>
+<p>The first command is for the first run only. It refuses to overwrite your keys, because those keys are the identity of the gate.</p>
+<h2>4 · Step 2, on the laptop: open the page</h2>
+<ol><li>Open Chrome on the laptop.</li><li>Type the printed address: <code>http://192.168.1.105:8088/app</code>.</li><li>You see three tabs: <strong>Sample</strong>, <strong>COA desk</strong>, <strong>Verify</strong>.</li></ol>
+<h2>5 · Step 3, on the phone: pair the phone</h2>
+<ol><li>Connect the phone to the same Wi-Fi as the laptop.</li><li>Open the printed address in the phone browser.</li><li>In card <strong>0 · This phone</strong>, keep the label, then tap <strong>Pair this phone</strong>.</li><li>Wait for the line <code>paired · KEY-DEV-… · device … · key matches</code>.</li></ol>
+<p>Pair once per phone. Pairing gives the phone its own key and the transfer code. The gate keeps only the public half.</p>
+<h2>6 · Step 4: register the lot</h2>
+<ol><li>In card <strong>1 · The lot</strong>, type the lot id, for example <code>LOT-TURM-01</code>.</li><li>Type the supplier name, the quantity in tonnes, the quantity on the order, the number of bags, and the production date.</li><li>Tap <strong>Register this lot</strong>. The line under the button turns to a lot hash.</li></ol>
+<p>Use a new lot id for each new sample. The same lot id twice is refused, because a lot is written once.</p>
+<h2>7 · Step 5: fix the plan</h2>
+<ol><li>In card <strong>2 · The plan</strong>, keep the sampler id and the accreditation ref.</li><li>Set the jar mass and the number of increments per jar.</li><li>Tap <strong>Fix the plan</strong>.</li></ol>
+<p>The plan is fixed before the first bag opens. After this step the three jars are named: buyer, lab, reference. You cannot change the plan later.</p>
+<h2>8 · Step 6: take the sample, with the turmeric in front of you</h2>
+<p>Do this in the order below, and do not open a bag before its seal photo exists.</p>
+<ol><li>Go to card <strong>3 · Take the sample</strong>.</li><li>Start with jar one. Tap <strong>Photograph the closed seal</strong>. The phone camera opens. Take the photo of the <strong>closed</strong> seal, so that the seal number is readable.</li><li>Type the seal number that is printed on that seal.</li><li>Do the same for jar two and jar three.</li><li>If the fields for latitude, longitude and accuracy appear, the page cannot read the location. Type the coordinates from a second device, or leave them and go on. The receipt then says <code>typed by hand</code>.</li><li>Look at <strong>Time on this phone, UTC</strong>. This is the clock that will be used.</li><li>Tap <strong>Seal all three jars and send the hashes</strong>.</li></ol>
+<p>The phone makes the hash of each photo, signs three envelopes with its own key and sends them. The photos stay on the phone. Only the fingerprints leave the phone.</p>
+<h2>9 · Step 7: read the receipt</h2>
+<p>Card <strong>4 · Receipt from the gate</strong> appears. It shows the root hash of the sample, the three seals, the location, the time and the key. The root hash was minted at the gate, not on the phone.</p>
+<ol><li>Read the root hash out into your sample book, or screenshot the card.</li><li>Keep the three photos on the phone until the file is complete.</li></ol>
+<h2>10 · Step 8: the certificate, at the desk</h2>
+<ol><li>Open the <strong>COA desk</strong> tab on the laptop, where the file is easier to type.</li><li>Type the lot id.</li><li>Photograph the certificate, or choose its PDF file.</li><li>Type the seal number printed on the certificate. It must be one of the three seals from the sample steps.</li><li>Type the two values and the two limits, and the clearance date.</li><li>Tap <strong>Send certificate and run the gate</strong>.</li></ol>
+<p>The gate reads the certificate file twice and compares the two reads. Then it runs the later stages and gives one token of sixteen hex characters. The token is also written to <code>C:\Manu\Invictus\out\&lt;token&gt;.json</code>.</p>
+<p>The two limits on this screen are a stand-in. A real pilot takes them from a signed pack. Nothing here is signed for a real lot.</p>
+<h2>11 · Step 9: check the result</h2>
+<ol><li>Open the <strong>Verify</strong> tab.</li><li>Type the token.</li><li>Tap <strong>Check it</strong>.</li></ol>
+<p>You see the claim, the root hash, and the list of checks with the count of failures. A good build shows every check with <code>ok</code> and no failures. The same check runs with no network, from the command line:</p>
+<pre><code>python -m app.verify out/&lt;token&gt;.json</code></pre>
+<p>Exit code 0 means the bundle passes. Exit code 1 means a check failed. Exit code 2 means the file could not be read.</p>
+<h2>12 · Step 10: stop and start again</h2>
+<ol><li>Close the black window, or press <code>Ctrl+C</code> in it. The gate stops.</li><li>Start <code>run_gate.cmd</code> again. The keys stay, because they are in <code>keys\keyring.json</code>.</li><li>The lots in memory are gone after a stop. A bundle that reached the last step stays in <code>out\&lt;token&gt;.json</code> and can still be verified.</li></ol>
+<h2>13 · If something goes wrong</h2>
+<table><thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>The phone shows that the gate cannot be reached</td><td>Phone and laptop are on different networks, or the black window is closed, or the firewall blocked it</td><td>Put both on one Wi-Fi. Start <code>run_gate.cmd</code> again. Allow the firewall on private networks.</td></tr><tr><td>The address does not open on the phone</td><td>The laptop address changed</td><td>Read the new address in the black window</td></tr><tr><td><code>LOT_EXISTS</code></td><td>The lot id was already used</td><td>Use a new lot id, for example <code>LOT-TURM-02</code></td></tr><tr><td><code>PLAN_AUTHOR_MISMATCH</code></td><td>The sampler id on the plan is not the paired phone</td><td>Pair the phone, then type the sampler id that the gate shows</td></tr><tr><td><code>STAGE_OUT_OF_ORDER</code></td><td>A step was skipped</td><td>Do the steps in the order of this file</td></tr><tr><td><code>DEVICE_SIGNATURE_INVALID</code></td><td>The envelope was signed with another key</td><td>Pair this phone again and take the sample again</td></tr><tr><td>No latitude and longitude fields</td><td>The page cannot read the location over plain http</td><td>Type the coordinates, or serve the page over https</td></tr><tr><td>The camera does not open</td><td>The browser asked first</td><td>Choose the camera in the picker. Allow the camera for this page.</td></tr></tbody></table>
+<h2>14 · What this build does not do</h2>
+<p>Write these limits in any report you send. They are true today.</p>
+<ul><li>The pack is a demo pack. A real one needs the three signed packs, which are not minted yet.</li><li>The timestamp anchor is a local key, not a public time authority.</li><li>The certificate bytes reach the gate, but no locked store holds them yet.</li><li>The phone keeps its key in the page storage, not in a phone chip.</li><li>The location typed by hand is recorded as typed text, and it says so.</li><li>The gate signs nothing for a real lot, clears no hold and releases no funds.</li></ul>
+<h2>15 · Appendix: what you may send to NRG, and how</h2>
+<p><code>PROPOSAL</code></p>
+<p>Yes, you can show this to NRG in the Netherlands. Send it as a working local build. Three rules keep the note honest:</p>
+<ol><li>Say that the build runs on one laptop and one phone, with your own sample. Do not say it runs in a supply chain.</li><li>List the limits from section 14, word for word. A reviewer trusts a note with limits more than a note without them.</li><li>Do not use the words safe, certified, approved, guaranteed, tamper-proof, or any percentage. Do not write that a regulator accepts it. Nobody has agreed to that.</li></ol>
+<p>A short note you can send with the PDF of this file and the two screenshots:</p>
+<blockquote><strong>Subject: order rejection at the border, a working copy for your review</strong>  Dear NRG team,  We want to talk about rejected orders. A buyer tests a sample, the result is good, and the order is placed. Months later the goods reach the border, and the lab there finds a residue above the limit, or a certificate that does not describe the bags in front of it. The container is held, sent back or destroyed.  We think the weak point is the link between the goods and the certificate. We built a small working copy of a sample record system that ties the two together, and we would like your review of the method.  What it does: a sampler photographs the closed seal of each jar on a phone. The phone makes a fingerprint of each photo and signs it with a key that belongs to that phone. The gate, on a laptop, mints one root hash for the sample. Later a certificate is read twice and linked to the same seals. The result is one file with a claim, and anyone can re-check that file with no network.  What it does not do: it is not in use, no lot has been signed, and the rule packs and the time stamps are stand-ins in this copy. Section 14 of the attached file lists every limit.  We can show the build in a short call, and we can run it again on a sample of your choice.  [your name], Invictus-Core, Bengaluru</blockquote>
+<p>Before you send, fill in your name and the date, and attach the PDF and two screenshots of the app. Ask NRG which sample type interests them, so the next run uses their case and not ours.</p>
+</div>
+</body>
+</html>

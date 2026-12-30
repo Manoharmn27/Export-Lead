@@ -1,0 +1,37 @@
+Patch 1: Fix Pydantic Syntax & Regex
+
+# 1. Fix country ISO regex (remove literal A-Z)
+country_iso: str = Field(..., pattern="^[A-Z]{2}$")
+
+# 2. Fix SHA-256 regex (missing bracket)
+dom_snapshot_sha256: str = Field(..., pattern="^[a-f0-9]{64}$")
+
+# 3. Add tenant_id (Master Invariant)
+tenant_id: str = Field(..., min_length=1, max_length=64)
+
+
+Patch 2: Fix Email Split & F-String
+
+# In enforce_decision_maker_email:
+prefix = clean.split("@")[0]  # Fixed: was split("["][0]
+
+# In CurrencyStripperAgent.assert_clean:
+raise ValueError(f"COMPARTMENT_LEAK in field {k}: currency/price blocked.") # Fixed f-string syntax
+
+Patch 3: Fix Test 3 (Dissolved Company)
+
+def test_audit_3_dissolved_company_auto_dropped(pipeline):
+    agent, _ = pipeline
+    with pytest.raises(ValueError, match="SECURITY_BLOCK"):
+        agent.process_raw_lead(
+            b"<html>dissolved</html>",
+            _sample_record(company_reg_id="UK00991122"), # Fix: Removed the $4,500 FOB quote, injected the dissolved ID
+        )
+
+Patch 4: Fix Integration Header & Scope
+
+# 1. Match Pareekshith's auth header
+headers={"x-zone-1-token": node3_token} # Fixed: was X-Node-Token
+
+# 2. Lock HS codes to Turmeric only (D-1)
+ALLOWED_HS_CODES = {"091030"} # Removed pepper/gherkin/egg powder

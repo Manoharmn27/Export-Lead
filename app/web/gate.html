@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invictus Gate p3.0 — Complete Adjudication Workbench</title>
+  <link rel="icon" href="/app/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/app/gate.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div>
+        <div class="eyebrow-pill">Invictus Gate • Build p3.0 • Complete v8.1 Architecture</div>
+        <h1>Invictus-Core Cryptographic Adjudication Workbench</h1>
+        <p class="subtitle">
+          Governing Law: <strong>"AI assists, deterministic code verifies, evidence proves, humans release."</strong>
+        </p>
+      </div>
+      <div class="status-cluster">
+        <span class="pill mono" id="pillHealth">GATE: CHECKING</span>
+        <span class="pill mono" id="pillKeys">KEYS: CHECKING</span>
+        <span class="pill mono" id="pillKill">KILL SWITCH: CHECKING</span>
+        <button class="btn danger" id="btnKillToggle" onclick="openKillModal()">Kill Switch</button>
+        <div class="nav-links">
+          <a class="navbtn" href="/app">Mobile Sampler</a>
+          <a class="navbtn" href="/app/pipeline.html">9-Stage Console</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabBtn-workbench" onclick="switchView('workbench')">1. Adjudication Workbench (Stages 01–09)</button>
+      <button class="tab-btn" id="tabBtn-zones" onclick="switchView('zones')">2. Zero-Trust Zones (R / L / C) &amp; Canary Firewall</button>
+      <button class="tab-btn" id="tabBtn-verifier" onclick="switchView('verifier')">3. Offline Bundle Verifier (/verify)</button>
+      <button class="tab-btn" id="tabBtn-ledger" onclick="switchView('ledger')">4. Squad, WORM Custody &amp; Ledger</button>
+    </nav>
+
+    <!-- VIEW 1: ADJUDICATION WORKBENCH -->
+    <section id="view-workbench" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Lot Selection + One-Click Actions -->
+      <div class="card">
+        <div class="toolbar">
+          <div class="btn-row" style="flex:1;min-width:260px;">
+            <label class="field" style="min-width:190px;">
+              Active Lot
+              <select id="lotSelect" onchange="onSelectLot(this.value)"></select>
+            </label>
+            <label class="field" style="min-width:180px;">
+              Lot ID
+              <input id="activeLotId" value="LOT-TURM-001" />
+            </label>
+            <div style="padding-top:15px;" class="btn-row">
+              <button class="btn" onclick="newLotId()">New Lot ID</button>
+              <button class="btn primary" onclick="runCleanNineStages()">Run Clean 9-Stage Flow</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <span class="pill mono" id="pillLifecycle">LIFECYCLE: NEW</span>
+            <span class="pill mono" id="pillVerdict">VERDICT: —</span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);" class="btn-row">
+          <span class="mono" style="font-size:11px;color:var(--muted);">FAIL-CLOSED TRAP DRILLS:</span>
+          <button class="btn warn" onclick="runTrap('device_mint_h0')">C-1: Device Mints H0</button>
+          <button class="btn warn" onclick="runTrap('seal_mismatch')">Seal Mismatch</button>
+          <button class="btn warn" onclick="runTrap('extractor_conflict')">C-4: Extractor Conflict</button>
+          <button class="btn warn" onclick="runTrap('grade_d')">Grade D Lot Scope</button>
+          <button class="btn danger" onclick="runTrap('limit_exceeded')">Chlorpyrifos &gt; MRL (BLOCKED)</button>
+          <button class="btn warn" onclick="runTrap('single_signer')">Single Signer</button>
+          <button class="btn warn" onclick="runTrap('key_collapse')">C-5: Key Collapse</button>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div class="banner" id="actionBanner">
+        Select or create a lot, run any stage individually, or click <strong>Run Clean 9-Stage Flow</strong> to walk all nine stages with SQLite + WORM persistence.
+      </div>
+
+      <!-- 9-Stage Visual Stepper -->
+      <div class="card stepper-scroll">
+        <div class="stepper" id="stepper"></div>
+      </div>
+
+      <!-- Active Stage Form + Live Output -->
+      <div class="workspace-grid">
+        <div class="card" id="stageFormCard"></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="toolbar">
+            <div class="card-title" style="margin:0;">Live Stage Output &amp; Bundle Controls</div>
+            <div class="btn-row">
+              <button class="btn success hidden" id="btnDownloadBundle" onclick="downloadActiveBundle()">Download Bundle JSON</button>
+              <button class="btn primary hidden" id="btnJumpVerify" onclick="verifyActiveToken()">Verify Token</button>
+            </div>
+          </div>
+          <pre class="json-box mono" id="stageOutput">No stage executed yet for this lot.</pre>
+
+          <div id="postReleaseBox" class="hidden" style="padding-top:10px;border-top:1px solid var(--border);">
+            <div class="card-title">Post-Release Deal Settlement (Node 6 • Sayed Abdul Rahman)</div>
+            <div class="btn-row">
+              <button class="btn primary" onclick="transitionLifecycle('SETTLEMENT_READY')">Mark SETTLEMENT_READY</button>
+              <button class="btn success" onclick="transitionLifecycle('SETTLED')">Confirm SETTLED</button>
+              <button class="btn warn" onclick="transitionLifecycle('DISPUTED')">Flag DISPUTED</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ZERO-TRUST ZONES & CANARY FIREWALL -->
+    <section id="view-zones" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="zones-grid">
+        <div class="card" style="border-color:rgba(167,139,250,0.45);">
+          <div class="card-title" style="color:var(--violet);">Zone R • invictus-node0 (Manohar MN + AEGIS)</div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Root KMS Vault (`SUP-...`), 3 Key Classes, H0 Minting, Kill Switch &amp; Release Gate.</p>
+          <pre class="json-box mono" id="zoneRBox">{}</pre>
+        </div>
+        <div class="card" style="border-color:rgba(52,211,153,0.45);">
+          <div class="card-title" style="color:var(--emerald);">Zone L • invictus-left (Pareekshith, Thanushree, Bhavana Blue)</div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Real supplier names, UBOs, sampler envelopes &amp; custody chain. <strong>ZERO pricing/quotes.</strong></p>
+          <pre class="json-box mono" id="zoneLBox">{}</pre>
+        </div>
+        <div class="card" style="border-color:rgba(251,191,36,0.45);">
+          <div class="card-title" style="color:var(--amber);">Zone C • invictus-right (Rakshith, Trisha JM, Sayed, Bhavana Green)</div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Anonymized `SUP-...` tokens, WORM COAs, MRL verdicts, quotes. <strong>ZERO legal PII.</strong></p>
+          <pre class="json-box mono" id="zoneCBox">{}</pre>
+        </div>
+      </div>
+
+      <!-- Canary & Allow-List Redaction Firewall Tester -->
+      <div class="card">
+        <div class="card-title">Allow-List Redaction &amp; Canary Leak Firewall (C-11 Quarantine Drill)</div>
+        <div class="workspace-grid">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="field-grid">
+              <label class="field">
+                Target Zone
+                <select id="fwZone">
+                  <option value="L">Zone L (Forbids Pricing / Currency)</option>
+                  <option value="C">Zone C (Forbids Legal Names / GSTIN / Email)</option>
+                </select>
+              </label>
+              <label class="field">
+                Canary Tokens (comma-separated)
+                <input id="fwCanaries" value="CANARY-SUP-991,CANARY-PRICE-77" />
+              </label>
+            </div>
+            <label class="field">
+              Payload JSON to Inspect
+              <textarea id="fwPayload" rows="6" class="mono">{
+  "supplier_name": "Kaveri Spices Pvt Ltd",
+  "gstin": "29ABCDE1234F1Z5",
+  "price": "USD 2450",
+  "canary_marker": "CANARY-SUP-991"
+}</textarea>
+            </label>
+            <div class="btn-row">
+              <button class="btn primary" onclick="scanFirewall()">Scan &amp; Enforce Boundary</button>
+              <button class="btn" onclick="loadZoneLTest()">Sample: Price Leak -&gt; Zone L</button>
+              <button class="btn" onclick="loadZoneCTest()">Sample: PII Leak -&gt; Zone C</button>
+            </div>
+          </div>
+          <div>
+            <div class="card-title">Firewall Verdict &amp; Redacted Output</div>
+            <pre class="json-box mono" id="fwResult">Run a boundary scan to inspect redaction and C-11 quarantine records.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quarantine Incidents Table -->
+      <div class="card">
+        <div class="toolbar">
+          <div class="card-title" style="margin:0;">C-11 Quarantine Incidents (Scope, Duration &amp; Appeal Path)</div>
+          <button class="btn" onclick="loadIncidents()">Refresh</button>
+        </div>
+        <div style="overflow-x:auto;margin-top:8px;">
+          <table class="tbl">
+            <thead><tr><th>Incident</th><th>Zone</th><th>Status</th><th>Expires UTC</th><th>Violations</th><th>Appeal</th></tr></thead>
+            <tbody id="incidentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: OFFLINE BUNDLE VERIFIER -->
+    <section id="view-verifier" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">Offline Bundle &amp; Token Verifier (Sayed Abdul Rahman • Node 6)</div>
+        <div class="field-grid">
+          <label class="field">
+            Deal Token (16 hex chars)
+            <div class="btn-row">
+              <input id="verifyTokenInput" placeholder="e.g. a1b2c3d4e5f60708" class="mono" style="flex:1;" />
+              <button class="btn primary" onclick="verifyByToken()">Verify Token</button>
+            </div>
+          </label>
+          <label class="field">
+            Or Upload Offline Bundle JSON
+            <input id="verifyFileInput" type="file" accept="application/json" onchange="verifyUploadedFile(this)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card" id="verifyReportCard">
+        <div class="card-title">Cryptographic Replay Report (16+ Deterministic Checks)</div>
+        <div id="verifySummary" class="banner" style="margin-bottom:12px;">Enter a token or upload a bundle JSON file to verify every signature, digest, and verdict replay.</div>
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead><tr><th>Status</th><th>Check</th><th>Details</th></tr></thead>
+            <tbody id="verifyChecksBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SQUAD, WORM CUSTODY & LEDGER -->
+    <section id="view-ledger" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">Invictus-Core v8.1 Squad Ownership (Seven Nodes + Bhavana + AEGIS)</div>
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead><tr><th>Node</th><th>Zone</th><th>Owner</th><th>Mandate</th></tr></thead>
+            <tbody id="squadBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="toolbar">
+            <div class="card-title" style="margin:0;">WORM Object-Lock Store (out/worm/)</div>
+            <button class="btn" onclick="loadLedger()">Refresh</button>
+          </div>
+          <div style="overflow-x:auto;margin-top:8px;">
+            <table class="tbl">
+              <thead><tr><th>Lock ID</th><th>Lot</th><th>SHA-256</th><th>Mode</th><th>Bytes</th></tr></thead>
+              <tbody id="wormBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Append-Only Signed Governance Ledger (Node 2)</div>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead><tr><th>#</th><th>UTC</th><th>Lot</th><th>Event</th><th>Actor</th></tr></thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Kill Switch Modal -->
+  <div id="killModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-title" style="margin:0;color:var(--rose);">Global Kill Switch Control (C-5)</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0;">
+        Anyone may pull the kill switch to immediately block Stage 09 releases and settlement. Clearing requires two distinct named holders and a documented root cause.
+      </p>
+      <div id="killPullForm" style="display:flex;flex-direction:column;gap:8px;">
+        <label class="field">Actor Name <input id="ksActor" value="Manohar MN" /></label>
+        <label class="field">Reason <input id="ksReason" value="Emergency audit halt" /></label>
+        <div class="btn-row">
+          <button class="btn danger" onclick="pullKillSwitch()">Pull Kill Switch</button>
+          <button class="btn" onclick="closeKillModal()">Cancel</button>
+        </div>
+      </div>
+      <div id="killClearForm" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+        <label class="field">Holder 1 <input id="ksHolder1" value="Manohar MN" /></label>
+        <label class="field">Holder 2 (Must be different) <input id="ksHolder2" value="Sayed Abdul Rahman" /></label>
+        <label class="field">Documented Root Cause <input id="ksRootCause" value="Audit completed, controls verified" /></label>
+        <div class="btn-row">
+          <button class="btn success" onclick="clearKillSwitch()">Dual-Clear Kill Switch</button>
+          <button class="btn" onclick="closeKillModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app/sha256.js"></script>
+  <script src="/app/gate.js"></script>
+</body>
+</html>

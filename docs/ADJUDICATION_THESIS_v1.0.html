@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVICTUS-CORE — Adjudication Thesis v1.0</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>ADJUDICATION THESIS v1.0 — nine stages, one claim</h1>
+<p><strong>Status:</strong> <code>PROPOSAL</code> · <code>UNVERIFIED-REGULATORY</code> · internal, Node 0 and squad. <strong>Owner:</strong> Manohar MN (ELITE-MANU), Node 0. <strong>Drafted by:</strong> AEGIS. <strong>Rule source:</strong> <code>docs/INVICTUS_2D_ARCH_v8.1.md</code>, <code>docs/ADJUDICATION_RUNBOOK_v1.md</code>, <code>Adjudication/INVICTUS_LOT_BINDING_SPEC_v1.md</code>. <strong>Film:</strong> <code>docs/INVICTUS_CARTOON_WALKTHROUGH_v2.mp4</code>. <strong>Runnable spine:</strong> <code>app/</code> (this repository). One command reproduces every value in §10. <strong>Circulate with:</strong> <code>governance/OD_REGISTER.md</code> (<code>OD-46</code>).</p>
+<hr>
+<h2>0. The claim</h2>
+<blockquote>A lot is adjudicated when nine records exist in a fixed order, each one hashed into the next, and a stranger can recompute all nine from one file without asking us anything. Follow the nine stages below, refuse to continue when any check fails, and the output is an adjudication: a signed statement that the evidence for one sealed object is consistent with one signed rule set, effective on one authenticated date, for the analytes that were tested.</blockquote>
+<p>That is the whole thesis. The rest of this document says what each stage must contain, gives the formula for every digest, and shows the value the formula produced on a worked example.</p>
+<p>Three things make the claim true, and each is testable:</p>
+<ol><li><strong>Order.</strong> Stage <em>n</em> hashes a field of stage <em>n-1</em>. A later record commits to every earlier one. Move a value and the whole tail changes.</li><li><strong>Refusal.</strong> Each stage has one condition that stops it. A stage never guesses. The default answer is <code>HOLD</code>.</li><li><strong>Replay.</strong> Everything needed to recompute the digests sits inside the bundle. A reader needs the bundle and a published key, and nothing else.</li></ol>
+<p>Adjudication is therefore not a service we run. It is a file we can defend.</p>
+<hr>
+<h2>1. Definitions</h2>
+<table><thead><tr><th>Term</th><th>Meaning here</th></tr></thead><tbody><tr><td><strong>Lot</strong></td><td>One quantity of one commodity, produced at one origin, named once and never renamed.</td></tr><tr><td><strong>Sub-sample</strong></td><td>One jar drawn from the lot for one purpose: <code>LAB</code>, <code>REFERENCE</code>, <code>BUYER</code>.</td></tr><tr><td><strong>Seal</strong></td><td>A numbered, single-use strap through the jar lid. Its number exists before the draw.</td></tr><tr><td><strong>Capture envelope</strong></td><td>The signed record a field device sends for one jar. The device mints nothing.</td></tr><tr><td><strong>Root hash <code>H0</code></strong></td><td>The one digest the gate mints from a lot's envelopes. It names the lot's evidence.</td></tr><tr><td><strong>Custody chain <code>H1..Hn</code></strong></td><td>One digest per handoff. Each link carries the hash before it.</td></tr><tr><td><strong>Rule pack</strong></td><td>A signed table of limits, effective from one date to one date, for one destination.</td></tr><tr><td><strong>Clearance date</strong></td><td>The date the lot is expected to clear customs. It decides which pack applies.</td></tr><tr><td><strong>Verdict</strong></td><td>One of <code>PASS</code>, <code>HOLD</code>, <code>CONFLICT_ESCALATE</code>, <code>BLOCKED</code>. It answers a single question.</td></tr><tr><td><strong>Bundle</strong></td><td>The file that holds the nine records, the digests and two release signatures.</td></tr><tr><td><strong>Adjudication</strong></td><td>The verdict, the bundle and the replay that reproduces it.</td></tr></tbody></table>
+<p>The question a verdict answers:</p>
+<blockquote>Are the analytes in the submitted evidence within the limits of the rule set in force for this destination on this date, for the analytes tested?</blockquote>
+<p>Nothing else. Not the counterparty, not the price, not the buyer's appetite for risk.</p>
+<hr>
+<h2>2. The failure this method removes</h2>
+<p><strong>The golden sample switch.</strong> A supplier holds a lot that fails a residue test. The supplier scoops clean material from a neighbour, posts that pouch to an accredited laboratory, receives a genuine clean report, and ships the failing lot with the clean report attached.</p>
+<p>The report is real. The laboratory is real. The signature is real. The break is in the link between the report and the physical goods.</p>
+<p>Three links can break, and each needs its own defence:</p>
+<table><thead><tr><th>Break</th><th>The question it leaves open</th><th>Defence in this thesis</th></tr></thead><tbody><tr><td><strong>Identity</strong></td><td>Is this report about this lot?</td><td>Stages 1 and 2: one lot name, one plan, one sampler.</td></tr><tr><td><strong>Integrity</strong></td><td>Is this the same sealed object that was drawn?</td><td>Stages 3, 4, 5, 6: seal, root hash, chain, locked original.</td></tr><tr><td><strong>Applicability</strong></td><td>Is this limit the right limit for this date and destination?</td><td>Stages 7, 8, 9: signed pack on an authenticated date, one table, dual release.</td></tr></tbody></table>
+<p>A method that closes two of the three is not a weaker method. It is a method that fails, because a reader cannot tell which part to trust.</p>
+<hr>
+<h2>3. The nine stages</h2>
+<table><thead><tr><th>#</th><th>Stage</th><th>Zone</th><th>Actor</th><th>Record produced</th><th>Digest</th><th>Stops when</th></tr></thead><tbody><tr><td>1</td><td>Lot identity</td><td>C mints</td><td>Node 3 + Node 4</td><td>Lot record</td><td><code>production_record_hash</code></td><td>Quantity has no production basis; the name is reused</td></tr><tr><td>2</td><td>Screen, enrolment, plan</td><td>L</td><td>Node 4</td><td>Screen assertion, device key, plan</td><td><code>plan_hash</code></td><td>Sampler off the list; device not enrolled; plan has no author or basis</td></tr><tr><td>3</td><td>Draw, seal, capture</td><td>L</td><td>Sampler</td><td>One envelope per jar</td><td>Signed envelope</td><td>Bad device signature; two jars on one seal; clock far from the gate</td></tr><tr><td>4</td><td>Gate mints <code>H0</code></td><td>R</td><td>Node 5</td><td>Root record + anchor</td><td><code>H0</code></td><td>A device offers a root hash; a seal set is not a set</td></tr><tr><td>5</td><td>Custody to lab receipt</td><td>L then C</td><td>Node 4 + courier + lab</td><td>Chain links + receipt</td><td><code>H1..H3</code></td><td>Seal changes in transit; time goes backwards; certificate lacks the seal</td></tr><tr><td>6</td><td>Lock and read the certificate</td><td>C</td><td>Node 5</td><td>WORM lock + extraction record</td><td><code>artifact_digest</code>, <code>extraction_hash</code></td><td>Two parsers disagree on a value, unit or state</td></tr><tr><td>7</td><td>Resolve the pack</td><td>C</td><td>Node 2</td><td>Pack hash + date assertion</td><td><code>pack_hash</code></td><td>No pack covers the date; the date has no source digest</td></tr><tr><td>8</td><td>Evaluate</td><td>C</td><td>Node 2 + Node 5</td><td>Verdict + reason codes</td><td><code>verdict_hash</code></td><td>An analyte has no comparator; a unit cannot be converted</td></tr><tr><td>9</td><td>Release and bundle</td><td>R then C</td><td>Node 0 + Deputy</td><td>Bundle + two signatures</td><td><code>bundle_hash</code></td><td>One signature; one key class; kill switch pulled; verdict is not <code>PASS</code></td></tr></tbody></table>
+<p>Stage numbers in this thesis fix the order used by the code in <code>app/engine.py</code>. The mapping to the two source documents:</p>
+<table><thead><tr><th>Thesis</th><th>v8.1 architecture</th><th>Runbook</th></tr></thead><tbody><tr><td>1</td><td>Stage 01 (part)</td><td>S1</td></tr><tr><td>2</td><td>Stage 02 + plan</td><td>S2</td></tr><tr><td>3</td><td>Stage 01</td><td>S3</td></tr><tr><td>4</td><td>Stage 03</td><td>S4</td></tr><tr><td>5</td><td>Stage 04</td><td>S5 + S6</td></tr><tr><td>6</td><td>Stage 05</td><td>S7</td></tr><tr><td>7</td><td>Stage 06</td><td>S8 (selection)</td></tr><tr><td>8</td><td>Stage 07</td><td>S8 (comparison)</td></tr><tr><td>9</td><td>Stage 08 + 09</td><td>S9</td></tr></tbody></table>
+<p>Runbook S8 carries two decisions, and this thesis splits them, because a wrong pack and a wrong comparison need different remedies. A wrong pack needs a new date assertion. A wrong comparison needs a new test.</p>
+<hr>
+<h2>4. Foundations: five formulas and what each one does</h2>
+<p>Every digest in this document comes from four small ideas. Read this section once, and the stage sections become short.</p>
+<h3>4.1 Canonical bytes</h3>
+<p>A hash answers one question: <em>are these two byte strings the same?</em> So the opening job of every stage is to turn a record into <strong>one</strong> byte string, the same on every machine.</p>
+<p>Rules used by <code>app/canon.py</code>:</p>
+<ul><li>UTF-8, no byte-order mark.</li><li>Keys sorted, no spaces, no line breaks: <code>separators=(",", ":")</code>.</li><li>Numbers as strings at a fixed scale: <code>18.000</code>, never <code>18</code> or <code>18.0</code>.</li><li>Times as <code>2026-12-11T08:14:07Z</code>: UTC, seconds, no offset, no microseconds.</li><li>Coordinates as <code>13.08241,80.27054</code>: five decimals.</li></ul>
+<p>Two sites that hold the same record must produce the same bytes. If one writes <code>18</code> and the other writes <code>18.000</code>, the digests differ and the gate reports a conflict. That is the intended behaviour.</p>
+<h3>4.2 Length prefixing, and the collision it prevents</h3>
+<p>Plain concatenation is ambiguous:</p>
+<pre><code>"lot" + "AB" + "seal" + "C"   -&gt;  lotABsealC
+"lot" + "A"  + "seal" + "BC"  -&gt;  lotABsealC      same bytes, different record</code></pre>
+<p>So each field is written with its name and its length:</p>
+<pre><code>field name + 0x00 + 4-byte big-endian length + value bytes</code></pre>
+<pre><code>def lp(name: str, value: str) -&gt; bytes:
+    raw = value.encode("utf-8")
+    return name.encode("utf-8") + b"\x00" + struct.pack("&gt;I", len(raw)) + raw</code></pre>
+<p>A reader now knows where each value stops, so two different records cannot produce the same bytes by accident.</p>
+<p>Every record type also carries a header, for example <code>INVICTUS_LOT_ROOT_v1</code>. The header is hashed with the record, so a version 2 record can never collide with a version 1 record on the same fields.</p>
+<h3>4.3 SHA-256</h3>
+<p><code>sha256</code> takes any bytes and returns 32 bytes, shown as 64 hexadecimal characters. Four properties carry the whole design:</p>
+<ul><li><strong>Fixed size.</strong> A 480-byte record and a 40-byte record both give 32 bytes.</li><li><strong>One way.</strong> The 32 bytes do not lead back to the record.</li><li><strong>Any change shows.</strong> One changed byte gives a different 32 bytes, with no visible pattern.</li><li><strong>Same input, same output.</strong> Two parties that hash the same bytes get the same digest.</li></ul>
+<p>We use <code>sha256</code> to prove that a record did not change. We do <strong>not</strong> use it to hide the record. Nothing in this design is encrypted. The record stays readable in the audit trail; the digest is the check on it.</p>
+<h3>4.4 Ed25519 signatures</h3>
+<p>A digest proves that bytes did not change. A signature proves <strong>who</strong> wrote them. Each signer holds a private key and publishes the public key. Six key classes are kept apart:</p>
+<table><thead><tr><th>Class</th><th>Holder</th><th>Signs</th></tr></thead><tbody><tr><td><code>vault</code></td><td>Node 0</td><td>Key material and secrets</td></tr><tr><td><code>rule</code></td><td>Node 2</td><td>Rule packs</td></tr><tr><td><code>release</code></td><td>Node 0</td><td>The release half of a bundle</td></tr><tr><td><code>deputy</code></td><td>Named Deputy</td><td>The second half of a bundle</td></tr><tr><td><code>device</code></td><td>One enrolled phone</td><td>Capture envelopes</td></tr><tr><td><code>timestamp</code></td><td>Timestamp service</td><td>The root hash anchor</td></tr></tbody></table>
+<p>One person never holds two control classes. A bundle needs one <code>release</code> signature and one <code>deputy</code> signature, and the verifier checks the class, not the name.</p>
+<pre><code>signature = ed25519_sign(private_key, message)     # 64 bytes, hex in the file
+ok        = ed25519_verify(public_key, message, signature)</code></pre>
+<h3>4.5 Set digests and the chain</h3>
+<p>Two digests cover a <em>list</em>, not a record:</p>
+<pre><code>seal_set  = sha256("".join(sorted(seal_ids)).encode("utf-8"))
+photo_set = sha256("".join(sorted(photo_sha256s)).encode("utf-8"))</code></pre>
+<p>Sort the list before hashing, so the arrival order of the jars does not change the digest. The <code>photo_set</code> hashes the <em>digests</em> of the photos, not the image bytes, so the photos stay outside the hash and their digests stay inside.</p>
+<p>Then each handoff links to the one before:</p>
+<pre><code>Hn = sha256(HANDOFF_HEADER + 0x00 + lp("link", n) + lp("actor", a) + lp("at", t)
+            + lp("seal", seal_id) + lp("ref", document) + lp("prev", H(n-1)))</code></pre>
+<p>Three properties come out of the shape of that formula alone:</p>
+<ul><li><strong>Order.</strong> <code>H3</code> contains <code>H2</code>, which contains <code>H1</code>, which contains <code>H0</code>. The links cannot be reordered without changing every later digest.</li><li><strong>Completeness.</strong> A link cannot be dropped. A gap breaks the recomputation at the next link.</li><li><strong>Seal binding.</strong> The seal number sits inside every link. A number that changes between links breaks the chain at that link.</li></ul>
+<h3>4.6 What these formulas cannot do</h3>
+<ul><li>A hash chain proves <strong>order and completeness, not honesty</strong>. A dishonest sampler who seals an honest-looking jar produces a perfect chain.</li><li><code>H0</code> is minted by us. A reader trusts that one act. Every digest after <code>H0</code> can be recomputed by a stranger.</li><li>A signature proves which key signed. It does not prove that the key holder was careful, sober or alone.</li><li>A sample does not prove that every bag of the lot is the same. The bundle prints that limit in plain words, in <code>non_claims</code>.</li></ul>
+<p>Say all four on the methodology page. A reader who finds one of them unstated stops trusting the other three.</p>
+<hr>
+<h2>5. The nine stages in detail</h2>
+<p>Each stage below gives: the purpose, the actor, the physical procedure, the software procedure, the record, the formulas, the worked value, the refusal codes, and the test that proves the refusal works.</p>
+<p>Every worked value comes from <code>python -m app.demo</code>. Run it and compare.</p>
+<h3>Stage 1 — Lot identity</h3>
+<p><strong>Purpose.</strong> Give the lot one name, one quantity and one production basis, so every later record points at the same object.</p>
+<p><strong>Actor.</strong> Node 3 locks the buyer order. Node 4 holds the exporter registry and the identity vault.</p>
+<p><strong>Physical procedure.</strong></p>
+<ol><li>The buyer places an order. The order states a quantity, a commodity and a destination.</li><li>The exporter presents the production record: what was produced, where, when, how many bags.</li><li>The surveyor confirms the bags exist at the stated place.</li></ol>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Read the order and the production record.</li><li>Check that the lot quantity comes from the production record, not from the order. Order quantity and lot quantity differ by wastage, and that difference is exactly what a buyer disputes.</li><li>Build the supplier token from the supplier id and the vault salt.</li><li>Hash the production record.</li><li>Refuse the lot id if it was used before. A minted id is never reused.</li></ol>
+<p><strong>Record.</strong></p>
+<table><thead><tr><th>Field</th><th>Rule</th></tr></thead><tbody><tr><td><code>lot_id</code></td><td>Minted once. Never reused. Never renamed.</td></tr><tr><td><code>supplier_token</code></td><td>Keyed digest. The name stays in Zone L.</td></tr><tr><td><code>supplier_name</code></td><td>Stays in Zone L. Redacted before any export (<code>C-12</code>).</td></tr><tr><td><code>origin</code>, <code>production_date</code></td><td>From the production record.</td></tr><tr><td><code>quantity_mt</code></td><td>Decimal, three places, from the production record.</td></tr><tr><td><code>order_qty_mt</code></td><td>Stored next to it, marked as not the lot quantity.</td></tr><tr><td><code>production_record_hash</code></td><td>Digest of the production record bytes.</td></tr><tr><td><code>buyer_ref</code></td><td>Zone C reference. Carries no price.</td></tr></tbody></table>
+<p><strong>Formulas.</strong></p>
+<pre><code>supplier_token        = "SUP-" + sha256(f"{vault_salt}:{supplier_id}")[:16].upper()
+production_record_hash = sha256(canonical_json(production_record))</code></pre>
+<p>The token is a keyed digest. Without the salt it does not lead back to the name. The same supplier gives the same token, so lots can be grouped across a year without moving a single name across a zone boundary. This is pseudonymisation, not encryption: there is no way to recover the name from the token, by design.</p>
+<p><strong>Worked value.</strong></p>
+<pre><code>supplier_token         SUP-9279CE561785F18F
+production_record_hash f47b396fe529500d3b8f41db7a02e96acd85d79068f231913c7dd0f104918bc2
+quantity_mt            18.000</code></pre>
+<p><strong>Refusal codes.</strong> <code>LOT_ID_REUSED</code> · <code>LOT_QTY_INVALID</code> · <code>NO_PRODUCTION_BASIS</code> · <code>LOT_QTY_NO_BASIS</code>.</p>
+<p><strong>Test.</strong> A lot id already in the register is refused, and no record is written. A quantity that does not match the production record is refused.</p>
+<p><strong>What it proves.</strong> This lot is one object with one quantity and one production document. <strong>What it does not prove.</strong> That the bags hold what the record says.</p>
+<hr>
+<h3>Stage 2 — Screen, enrolment and the written plan</h3>
+<p><strong>Purpose.</strong> Put the sampler, the device and the plan on record <strong>before</strong> the draw, so the result has to match the record instead of the record matching the result.</p>
+<p><strong>Actor.</strong> Node 4.</p>
+<p><strong>Physical procedure.</strong></p>
+<ol><li>Name the sampler. The sampler comes from the allow-list, or from an accredited surveyor under contract.</li><li>Confirm the sampler is not a contact of the supplier and does not work at the laboratory that will test this lot.</li><li>Enrol the phone: one device key, one holder, one screen.</li><li>Write the plan: how many increments, from which bags, at which positions, what mass, composite or split, who authored it, and on what basis.</li></ol>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Look up the sampler on the allow-list as of today.</li><li>Check the independence flags. A supplier contact stops the stage.</li><li>Check the accreditation reference against the list entry.</li><li>Check the device key is enrolled and signed a screen assertion with a stated expiry.</li><li>Check the plan: author, basis, increments, one jar per sub-sample, positive mass, and this lot's id.</li><li>Hash the plan.</li></ol>
+<p><strong>Formulas.</strong></p>
+<pre><code>plan_hash = sha256(canonical_json(plan_document))
+screen_assertion = {"not_after": ISO_8601, "signed_by": "NODE-4"}
+device_key       = Ed25519 public key, enrolled to one sampler</code></pre>
+<p>The plan hash enters <code>H0</code> at stage 4. So the plan cannot change after the draw without breaking the root hash, and the plan itself stays readable in the bundle.</p>
+<p>The plan is <code>POLICY</code>, not statute. A three-jar sample does not hold an eighteen-tonne lot by law. It holds it by our written rule, with a named author. The verdict must print which basis it used (<code>OD-45</code>).</p>
+<p><strong>Worked value.</strong></p>
+<pre><code>plan_id     sample_plan_v3
+increments  15
+jars        3
+plan_hash   c21fec1b482e63beeaa0dac332a5f957f735495aef2d7d2a12eca6b4011df5dc</code></pre>
+<p><strong>Refusal codes.</strong> <code>SAMPLER_NOT_INDEPENDENT</code> · <code>SAMPLER_AT_TESTING_LAB</code> · <code>SAMPLER_NOT_ALLOW_LISTED</code> · <code>ACCRED_REF_MISMATCH</code> · <code>DEVICE_NOT_ENROLLED</code> · <code>SCREEN_ASSERTION_INCOMPLETE</code> · <code>SCREEN_ASSERTION_EXPIRED</code> · <code>PLAN_INCOMPLETE</code> · <code>PLAN_AUTHOR_MISMATCH</code> · <code>PLAN_FOR_OTHER_LOT</code> · <code>PLAN_NO_INCREMENTS</code> · <code>PLAN_JAR_COUNT</code> · <code>PLAN_MASS_INVALID</code>.</p>
+<p><strong>Test.</strong> A plan with no basis line is refused. A sampler marked as a supplier contact is refused before the phone opens the camera.</p>
+<p><strong>What it proves.</strong> The draw followed a plan that existed before the draw, made by a named person who was allowed to make it. <strong>What it does not prove.</strong> That the person followed the plan at every bag.</p>
+<hr>
+<h3>Stage 3 — Draw, seal and signed capture</h3>
+<p><strong>Purpose.</strong> Bind one physical jar to one number, one photograph, one time and one device, in a record the device signs but cannot mint.</p>
+<p><strong>Actor.</strong> The allow-listed sampler, at the container.</p>
+<p><strong>Physical procedure.</strong></p>
+<ol><li>Check the door seal against the plan.</li><li>Count the sacks against the plan.</li><li>Drive the spear into each planned bag. Note the increment number and the position.</li><li>Fill the jar. Write the jar number on the jar.</li><li>Close a numbered seal through the lid, in view of a second person or the camera.</li><li>Photograph the jar, the seal and the number in one frame.</li><li>Scan the seal number. Do not type it.</li><li>Sign and send the envelope.</li></ol>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Take the camera frame. Gallery upload is disabled.</li><li>Compute the photo digest in memory. The photo itself never leaves the phone raw; the digest and the upload are paired.</li><li>Build the envelope. Add <code>captured_at</code> from the device clock.</li><li>Sign the canonical bytes of the envelope with the device key.</li><li>Send. The gate stamps <code>received_at</code> with its own clock.</li><li>The gate checks the signature, the allow-list, the seal set, the photo set, the plan hash and the clock window.</li></ol>
+<p><strong>Formulas.</strong></p>
+<pre><code>message       = ENVELOPE_HEADER + 0x00 + canonical_json(envelope_without_signature)
+signature     = ed25519_sign(device_private_key, message)
+seal_photo_sha256 = sha256(photo_bytes)
+skew_s        = abs(received_at - captured_at)        # gate clock minus device clock</code></pre>
+<p>Clock rule. Both clocks go into the record. Neither is authoritative alone.</p>
+<table><thead><tr><th>Skew</th><th>Action</th></tr></thead><tbody><tr><td>Up to the soft window</td><td>Accept, no flag</td></tr><tr><td>Above the soft window, inside the hard window</td><td>Accept, set <code>CLOCK_FLAGGED</code>, keep both times</td></tr><tr><td>Above the hard window</td><td>Refuse, <code>CLOCK_OUTSIDE_WINDOW</code></td></tr></tbody></table>
+<p>Two set rules ride on this stage:</p>
+<ul><li><strong>One seal, one jar.</strong> A seal number that appears twice is refused.</li><li><strong>One photo, one seal.</strong> A photo digest that appears twice is refused.</li></ul>
+<p><strong>Worked value.</strong></p>
+<pre><code>BUYER      seal SL-9F3C-A71D   skew 31 s   flags ['CLOCK_FLAGGED']
+LAB        seal SL-9F3C-B208   skew 31 s   flags ['CLOCK_FLAGGED']
+REFERENCE  seal SL-9F3C-C55E   skew 31 s   flags ['CLOCK_FLAGGED']
+captured_at 2026-12-11T08:14:07Z
+received_at 2026-12-11T08:14:38Z</code></pre>
+<p>The 31-second skew is above the soft window and inside the hard window. The gate accepts the envelopes and marks them. Both times travel in the bundle, so a reader sees the drift and decides what it means.</p>
+<p><strong>Refusal codes.</strong> <code>DEVICE_SIGNATURE_INVALID</code> · <code>SIGNER_NOT_DEVICE</code> · <code>ENVELOPE_FOR_OTHER_LOT</code> · <code>PLAN_HASH_MISMATCH</code> · <code>SAMPLER_MISMATCH</code> · <code>DEVICE_MISMATCH</code> · <code>SUB_SAMPLE_UNKNOWN</code> · <code>SUB_SAMPLE_COUNT</code> · <code>SUB_SAMPLE_SET</code> · <code>JAR_MASS_MISMATCH</code> · <code>DUPLICATE_SEAL_ID</code> · <code>PHOTO_DIGEST_MISSING</code> · <code>DUPLICATE_PHOTO_DIGEST</code> · <code>CLOCK_OUTSIDE_WINDOW</code> · <code>GPS_SPLIT</code>.</p>
+<p><strong>Test.</strong> Three envelopes with one seal number between them are refused with <code>DUPLICATE_SEAL_ID</code> at stage 3. A clock far from the gate clock is refused.</p>
+<p><strong>What it proves.</strong> This number was sealed to this jar, at this time, by this person, on this device, and the record has not changed since. <strong>What it does not prove.</strong> That the material inside the jar came from the planned bags.</p>
+<hr>
+<h3>Stage 4 — The gate mints the root hash</h3>
+<p><strong>Purpose.</strong> Turn three envelopes into one root hash, on the server, so the lot has one name for its evidence and the phone is not the trust root.</p>
+<p><strong>Actor.</strong> Node 5, inside Zone R.</p>
+<p><strong>Physical procedure.</strong> None. This stage is server work. The jar is already sealed and on its way.</p>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Refuse any envelope that arrives with a root hash attached. A device has no minting key.</li><li>Check the seal set is a set: no repeats.</li><li>Take the earliest <code>captured_at</code> and the latest <code>received_at</code> across the jars. State that rule in the schema, so two readers agree on which times enter.</li><li>Build the field list in the fixed order.</li><li>Hash with the header and the length prefixes.</li><li>Send <code>H0</code> to the timestamp service. Store the token.</li></ol>
+<p><strong>The fixed field order.</strong> This is part of the specification, not a runtime choice:</p>
+<pre><code>supplier_token, lot_id, plan_hash, sampler_id, accred_ref, quantity_mt,
+gps, captured_at, received_at, seal_set, photo_set</code></pre>
+<p><strong>Formulas.</strong></p>
+<pre><code>canon = b"INVICTUS_LOT_ROOT_v1" + 0x00 + b"".join(lp(f, v) for f, v in fields)
+H0    = sha256(canon)
+anchor = ed25519_sign(timestamp_key, H0)</code></pre>
+<p>Notes on the fields:</p>
+<ul><li><code>supplier_token</code>, never the supplier name. The digest must not spread personal data across a zone boundary.</li><li><code>quantity_mt</code> at three places. A float rounds differently on two machines.</li><li><code>gps</code> at five decimals. <code>accuracy_m</code> is stored beside it and not hashed: accuracy is a claim by the device, the position is the evidence.</li><li><code>captured_at</code> and <code>received_at</code> both sit inside the hash, so neither clock can be presented later as the authoritative one.</li></ul>
+<p><strong>Worked value.</strong></p>
+<pre><code>canonical_bytes        480
+H0                     32da7ce10afebf8ea45d9405cd5efa9a2869fb10ad085077238bebdcefbe2646
+seal_set               519105ccc4b7bb6a0a48c71e2968b655f13f3e39e3f859caed7b40023189e2cb
+photo_set              af1d91a596319280878d22481d5fe90dc856c04b64d771cbe608136b9c851919
+anchor, 32 hex shown   7aa26640052a057952a60241636fde1d</code></pre>
+<p><strong>Refusal codes.</strong> <code>NO_ENVELOPE</code> · <code>H0_NOT_MINTED_AT_INTAKE</code> · <code>DUPLICATE_SEAL_ID</code>.</p>
+<p><strong>Test.</strong> An envelope that carries a pre-computed root hash is refused, and no root is written. Re-running the same envelopes twice gives the same <code>H0</code> to the last character.</p>
+<p><strong>What it proves.</strong> This evidence set existed in this exact form at the anchor time, and the five attestations belong together: this sampler, this device, this plan, these seals, these clocks. <strong>What it does not prove.</strong> That the sampler was honest, or that the grain is good.</p>
+<hr>
+<h3>Stage 5 — Custody chain to the laboratory desk</h3>
+<p><strong>Purpose.</strong> Record every handoff in order, and tie the laboratory certificate to the seal number that left the site.</p>
+<p><strong>Actor.</strong> Node 4 records. The courier and the lab counter-sign each handover.</p>
+<p><strong>Physical procedure.</strong></p>
+<ol><li>The sampler hands the parcel to a tracked courier. The waybill number is written down.</li><li>The courier hub scans the parcel.</li><li>The laboratory receiving clerk inspects the seal for cuts or glue, photographs the unbroken seal, and enters the seal number into the laboratory system.</li><li>The clerk cuts the seal and tests the material.</li><li>The certificate of analysis carries the seal number in its header.</li><li>A scope statement travels with the certificate.</li></ol>
+<p><strong>Software procedure.</strong></p>
+<ol><li>For each handoff, check the fields, the seal number and the time.</li><li>Refuse a time earlier than the link before it. Time never goes backwards.</li><li>Refuse a seal number that is not in the seal set.</li><li>Refuse a link that reports a broken seal.</li><li>Hash the link with the previous hash inside it.</li><li>At the desk, check the receipt seal against the last link and the seal set.</li><li>Check the certificate carries the seal number and the scope statement.</li></ol>
+<p><strong>Formulas.</strong></p>
+<pre><code>fields = [("link", n), ("actor", actor), ("at", ISO_8601), ("seal", seal_id),
+          ("ref", document_ref), ("prev", H(n-1))]
+Hn     = sha256(b"INVICTUS_HANDOFF_v1" + 0x00 + b"".join(lp(f, v) for f, v in fields))</code></pre>
+<p>The <code>prev</code> field is what makes this a chain and not a list of hashes. The verifier checks two things for every link: the digest recomputes, <strong>and</strong> the <code>prev</code> value equals the digest of the link before it.</p>
+<p><strong>Worked value.</strong></p>
+<pre><code>H1  135355796acf1a8e6a58611ee7454654a8b0f9113637b55d5394d761f535c4cd   courier, waybill WB-77120
+H2  1711044f6e5258708a6cdaa6130c6291469d2aff7aa3ea05948f405398dc681d   hub scan
+H3  01102a5a73da21c170bd176384a5080d6fb9b7a781c20460af54747888b346a1   lab desk receipt
+certificate seal  SL-9F3C-C55E   scope LOT</code></pre>
+<p><strong>Refusal codes.</strong> <code>NO_HANDOFF</code> · <code>HANDOFF_INCOMPLETE</code> · <code>SEAL_NOT_IN_SET</code> · <code>TIME_GOES_BACKWARDS</code> · <code>SEAL_BROKEN</code> · <code>LAB_RECEIPT_INCOMPLETE</code> · <code>LAB_SEAL_MISMATCH</code> · <code>SEAL_CHANGED_IN_TRANSIT</code> · <code>SEAL_BROKEN_AT_LAB</code> · <code>COA_SEAL_MISSING</code> · <code>LAB_SCOPE_MISSING</code> · <code>LAB_SCOPE_UNKNOWN</code>.</p>
+<p><strong>Test.</strong> A certificate that does not carry the seal number is refused at stage 5, before anything is parsed. A lab seal that differs from the seal in transit is refused.</p>
+<p><strong>What it proves.</strong> The route is complete and in order, and the certificate is for this sealed object. <strong>What it does not prove.</strong> That the courier drove straight to the laboratory.</p>
+<hr>
+<h3>Stage 6 — Lock the original, then read it twice</h3>
+<p><strong>Purpose.</strong> Freeze the certificate bytes, then read them with two independent parsers and compare field by field. This is where the number enters the system.</p>
+<p><strong>Actor.</strong> Node 5.</p>
+<p><strong>Physical procedure.</strong></p>
+<ol><li>The certificate arrives as a PDF from the laboratory, over a channel the laboratory can name.</li><li>The file is stored as it arrived. No editing, no cleaning, no OCR pass that replaces the original.</li></ol>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Compute the digest of the file bytes.</li><li>Write the file to object storage with a compliance lock and a retention date.</li><li>Read the file with parser A and parser B. Record both names and versions.</li><li>Compare per field: value, unit and state.</li><li>Refuse any disagreement. Do not average, do not pick the nicer read, do not apply a tolerance.</li><li>Record the measurement uncertainty as reported. Never subtract it from a value to make a comparison pass.</li><li>Check the seal number the parsers read against the chain seal.</li></ol>
+<p><strong>Formulas.</strong></p>
+<pre><code>artifact_digest = sha256(pdf_bytes)
+extraction_hash = sha256(EXTRACTION_HEADER + 0x00
+                         + lp("artifact", artifact_digest)
+                         + lp("parsers", canonical_json(parser_list))
+                         + lp("analytes", canonical_json(analyte_table))
+                         + lp("grade", authenticity_grade)
+                         + lp("scope", coa_scope))</code></pre>
+<p>Why two parsers, and why per field? Two independent libraries reading the same PDF will always differ somewhere: whitespace, row order, how they write a missing value. "Byte-identical documents" cannot be implemented, and a rule that cannot pass its own test is not a rule. The enforceable rule is narrower and it holds: <strong>agreement on value, unit and state, per field, with any residual difference escalated to a person.</strong></p>
+<p><strong>Worked value.</strong></p>
+<pre><code>PDF                    65-byte stub, illustrative
+artifact_digest        1b943d85bf58015e9ea408f92021e355a66d2c73b1a52c462ddc59d034db812a
+parsers                pdfplumber 0.11.4 / pypdf 5.1.0
+analyte_a              present, mg/kg
+analyte_b              not detected, mg/kg
+extraction_hash        b5941f94d18329540f41def887763e3d9a50d1631dbcc4a74c74db8feb9d3b01</code></pre>
+<p><strong>Refusal codes.</strong> <code>PARSER_COUNT</code> · <code>WORM_NOT_LOCKED</code> · <code>WORM_RETENTION_LAPSED</code> · <code>AUTH_GRADE_UNKNOWN</code> · <code>EXTRACTION_CONFLICT</code> · <code>COA_SEAL_MISMATCH</code> · <code>NO_ANALYTE_EXTRACTED</code> · <code>GRADE_D_AT_LOT_SCOPE</code>.</p>
+<p><strong>Test.</strong> Two parsers that read one different unit produce <code>CONFLICT_ESCALATE</code> and no averaged value. A certificate whose parsed seal number differs from the chain seal is refused.</p>
+<p><strong>What it proves.</strong> These bytes existed at the lock time, and two independent readers agree on what they say. <strong>What it does not prove.</strong> That the laboratory measured correctly.</p>
+<hr>
+<h3>Stage 7 — Resolve the pack on an authenticated date</h3>
+<p><strong>Purpose.</strong> Choose one signed table of limits for one date, and prove which date chose it.</p>
+<p><strong>Actor.</strong> Node 2.</p>
+<p><strong>Physical procedure.</strong></p>
+<ol><li>Read the expected clearance date from a signed booking or declaration.</li><li>Keep the document. Its digest enters the record.</li></ol>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Refuse a date that has no source document digest.</li><li>Load the signed packs for the destination.</li><li>Verify every signature. Refuse an unsigned pack outright, not silently.</li><li>Keep the packs whose window covers the date.</li><li>Take the pack with the latest start date, then the highest version.</li><li>Store the date and the pack hash together, so a replay does not repeat the selection.</li><li>Fire re-evaluation when a new pack publishes, or when the date moves across a boundary. A re-evaluation writes a new record and never edits the old verdict.</li></ol>
+<p><strong>Formulas.</strong></p>
+<pre><code>pack_message = PACK_HEADER + 0x00 + canonical_json(pack_without_signature)
+pack_hash    = sha256(pack_message)
+selected     = argmax over packs where valid_from &lt;= clearance_date &lt;= valid_to
+
+reevaluation_required = not (pack.valid_from &lt;= new_date &lt;= pack.valid_to)</code></pre>
+<p>The date decides the pack. The pack decides the verdict. So the date is not an input; it is an assertion with a digest, a signer and a tolerance.</p>
+<p><strong>Worked value.</strong></p>
+<pre><code>clearance_date         2027-02-14T00:00:00Z  (from booking digest)
+pack                   PK-FIX-ANNEX v3
+pack_hash              759775ddc45b2a35be596a60a7d85125f0171c5d824bc63ecef07a2f0b1a3f1d
+rejected candidate     PK-FIX-ANNEX v2, window ended 2025-12-31</code></pre>
+<p><strong>Refusal codes.</strong> <code>ASSERTION_WITHOUT_DIGEST</code> · <code>ASSERTION_WITHOUT_DATE</code> · <code>PACK_SIGNATURE_INVALID</code> · <code>PACK_NOT_RULE_CLASS</code> · <code>PACK_WINDOW_INVALID</code> · <code>NO_PACK_FOR_DATE</code>.</p>
+<p><strong>Test.</strong> A date with no source digest is refused. A date outside every pack window is refused with <code>NO_PACK_FOR_DATE</code>.</p>
+<p><strong>What it proves.</strong> One signed pack applies, and this dated document chose it. <strong>What it does not prove.</strong> That the limit in the pack is the correct reading of the law. That is a regulatory question, and it stays <code>UNVERIFIED-REGULATORY</code> until counsel signs it.</p>
+<hr>
+<h3>Stage 8 — Evaluate</h3>
+<p><strong>Purpose.</strong> Compare each extracted state against one comparator in one table. Produce one outcome and a reason code for each finding.</p>
+<p><strong>Actor.</strong> Node 2 owns the table. Node 5 owns the extraction. One implementation.</p>
+<p><strong>Software procedure.</strong></p>
+<ol><li>For each analyte in the extraction, find its comparator in the pack.</li><li>Refuse an analyte that has no comparator. Absence of a rule is not a pass.</li><li>Refuse a unit that does not match the pack unit. Do not convert silently.</li><li>Compare with <code>Decimal</code>. Never a float.</li><li>Write one row per analyte.</li><li>Write the outcome: <code>BLOCKED</code> if any row is above, else <code>HOLD</code> if any row is unresolved, else <code>PASS</code>.</li><li>Hash the verdict with the pack hash and the extraction hash inside it.</li></ol>
+<p><strong>Four states, no fifth.</strong></p>
+<table><thead><tr><th>State</th><th>Meaning</th><th>Comparison</th></tr></thead><tbody><tr><td><code>not_detected</code></td><td>Below the detection limit</td><td>Within the limit</td></tr><tr><td><code>below_loq</code></td><td>Detected, below the quantification limit</td><td>Within the limit, note attached</td></tr><tr><td><code>equal</code></td><td>At the limit</td><td>Handled by the comparator in the pack</td></tr><tr><td><code>present</code></td><td>A measured value</td><td>Compared as reported</td></tr></tbody></table>
+<p>There is no rounding of a reported value to make a comparison pass. There is no human override of a borderline result. The exit from a borderline result is a fresh test on a newly sealed sample, which makes a new lot lineage.</p>
+<p><strong>Formulas.</strong></p>
+<pre><code>within  = (state in ("not_detected", "below_loq")) or (value &lt;= limit)   # comparator "&lt;="
+above   = state in ("equal", "present") and not within
+outcome = "BLOCKED" if any_above else ("HOLD" if any_unresolved else "PASS")
+
+verdict_hash = sha256(VERDICT_HEADER + 0x00 + lp("pack_hash", pack_hash)
+                      + lp("extraction_hash", extraction_hash)
+                      + lp("clearance", date) + lp("evaluated_at", ts)
+                      + lp("outcome", outcome) + lp("reasons", codes)
+                      + lp("rows", canonical_json(rows)))</code></pre>
+<p><strong>Worked value.</strong></p>
+<pre><code>analyte_a   present      within the pack limit
+analyte_b   not detected within the pack limit
+outcome     PASS
+reasons     []
+verdict_hash 9503c28e132bcf1caa8823291ae0f0597aeacd08ff99ec62f040e201be822605</code></pre>
+<p>The limits live in the signed pack, not in this document, so no number here can be mistaken for a legal limit. The fixture pack holds invented numbers and says so in every citation field.</p>
+<p><strong>Refusal codes.</strong> <code>VERDICT_INPUTS_MISSING</code> · <code>ANALYTE_WITHOUT_COMPARATOR</code> · <code>UNIT_NOT_CONVERTIBLE</code> · <code>VALUE_NOT_COMPARABLE</code> · <code>STATE_UNKNOWN</code> · <code>NO_ANALYTES</code> · and the outcomes <code>RESIDUE_ABOVE_LIMIT</code>.</p>
+<p><strong>Test.</strong> A value above the pack limit gives <code>BLOCKED</code> and no release path accepts a signature. An analyte with no comparator gives <code>HOLD</code>.</p>
+<p><strong>What it proves.</strong> The reported values are inside, or outside, the pack limits under one stated comparison. <strong>What it does not prove.</strong> That the laboratory's method was fit for the matrix, or that the sample stood for the lot.</p>
+<hr>
+<h3>Stage 9 — Dual release, bundle and offline verifier</h3>
+<p><strong>Purpose.</strong> Turn eight records into one file that a stranger can check, signed by two people from two key classes.</p>
+<p><strong>Actor.</strong> Node 0 holds the release key. The Named Deputy holds the deputy key. Node 6 arms the timers and serves the verification page.</p>
+<p><strong>Software procedure.</strong></p>
+<ol><li>Refuse release when the verdict is not <code>PASS</code>. <code>BLOCKED</code> is terminal.</li><li>Refuse when the kill switch is pulled.</li><li>Refuse one signature. Require one <code>release</code> and one <code>deputy</code>.</li><li>Refuse one key signing twice.</li><li>Assemble the manifest: lot, plan, envelopes, root, chain, lab, extraction, clearance, pack, verdict, claim, non-claims, related-party disclosure.</li><li>Hash the manifest.</li><li>Sign the hash with both keys.</li><li>Publish the public keys with the bundle.</li><li>Serve <code>/verify/{token}</code>. The verifier recomputes every digest from the bytes in the file and uses no network.</li></ol>
+<p><strong>Formulas.</strong></p>
+<pre><code>bundle_hash   = sha256(b"INVICTUS_BUNDLE_v1" + 0x00 + canonical_json(manifest))
+signature_i   = ed25519_sign(release_or_deputy_key_i, bundle_hash)
+verify        = all(recompute(d) == stored(d) for every digest d)
+                and ed25519_verify(published_key_i, bundle_hash, signature_i) for both i
+                and {class_i} == {"release", "deputy"}</code></pre>
+<p>The claim string names what was checked, and stops there:</p>
+<blockquote>Submitted evidence is consistent with rule set <code>&lt;hash&gt;</code> effective <code>&lt;date&gt;</code> for destination <code>&lt;regime&gt;</code> as evaluated on <code>&lt;UTC&gt;</code>, for the analytes tested.</blockquote>
+<p><strong>Worked value.</strong></p>
+<pre><code>bundle_hash 3634b8a42a38640345ad2f5d180f7e5ee559e4d99e5c0b0edd0309ebecab67df
+signature  release  KEY-REL-01  d870606b4aa2bdbacf95418e3092fabc…
+signature  deputy   KEY-DEP-01  eb0aac1b28e3b9d3b429c298d385dc4b…
+verifier     16 checks, all true</code></pre>
+<p><strong>Refusal codes.</strong> <code>RELEASE_REQUIRES_PASS</code> · <code>KILL_SWITCH_PULLED</code> · <code>TWO_SIGNATURES_REQUIRED</code> · <code>KEY_CLASSES_NOT_SEPARATED</code>.</p>
+<p><strong>Test.</strong> One signer gives <code>TWO_SIGNATURES_REQUIRED</code>. A pulled kill switch closes the path. A <code>BLOCKED</code> verdict never reaches a signature.</p>
+<p><strong>What it proves.</strong> Two holders released this verdict under two classes, and the file carries everything a reader needs. <strong>What it does not prove.</strong> That the release was wise. It is a control, not an opinion.</p>
+<hr>
+<h2>6. Why the sequence adds up to adjudication</h2>
+<p>An argument in four steps. Each step is short, and each has a test in the code.</p>
+<p><strong>Lemma 1 — every stage removes one class of doubt.</strong> Stage 1 fixes the object. Stage 2 fixes the authority. Stage 3 fixes the physical act. Stage 4 fixes the evidence set. Stage 5 fixes the route. Stage 6 fixes the bytes. Stage 7 fixes the rule. Stage 8 fixes the comparison. Stage 9 fixes the claim. Remove one, and one class of doubt returns.</p>
+<p><strong>Lemma 2 — the records are linked, not stacked.</strong> <code>H0</code> carries <code>plan_hash</code> and the seal set, so stage 4 commits to stages 2 and 3. Each <code>Hn</code> carries <code>H(n-1)</code>, so stage 5 commits to stage 4. <code>extraction_hash</code> carries the artifact digest, so stage 6 commits to the locked bytes. <code>verdict_hash</code> carries the pack hash and the extraction hash, so stage 8 commits to stages 6 and 7. <code>bundle_hash</code> covers all of it, so stage 9 commits to the whole file. A later record that does not match its predecessor is a failed replay, not a disagreement of opinion.</p>
+<p><strong>Lemma 3 — the file stands alone.</strong> The manifest holds the field values, not just the digests. A verifier with no network recomputes every digest, recomputes the verdict from the extracted values and the pack comparators, and checks two signatures against published keys. It needs nothing from us.</p>
+<p><strong>Theorem.</strong> If stages 1 to 9 complete, and the bundle verifies offline, then for that sealed object, under that pack, for the analytes tested, the verdict is supported by evidence that is ordered, complete and replayable, and the release was authorised by two separate holders.</p>
+<p>This is the engineering sense of "achieves adjudication", not a proof of truth. It says: the process can be checked, and its limits are printed on the artefact.</p>
+<p><strong>The four limits, printed on every bundle:</strong></p>
+<ol><li>The sample does not prove that every bag of the lot is the same.</li><li>A hash chain proves order and completeness, not honesty.</li><li>The root hash is minted by this gate; a reader trusts that one act.</li><li>A signature proves which key signed, not that the holder was careful.</li></ol>
+<p><strong>The refusals that make it work.</strong> A method is defined by what it will not do:</p>
+<table><thead><tr><th>Refusal</th><th>Stage</th><th>Why it matters</th></tr></thead><tbody><tr><td>The phone cannot mint a root hash</td><td>4</td><td>A stolen phone must not be able to name evidence</td></tr><tr><td>The sampler cannot be a supplier contact</td><td>2</td><td>Independence is a property of the person, not the app</td></tr><tr><td>One seal, one jar</td><td>3</td><td>A reused number breaks the link to the certificate</td></tr><tr><td>Time never goes backwards</td><td>5</td><td>A backdated handoff would hide a delay</td></tr><tr><td>Parsers may not be reconciled by tolerance</td><td>6</td><td>A tolerance is a decision with no record</td></tr><tr><td>No pack, no verdict</td><td>7</td><td>A missing rule must not read as a pass</td></tr><tr><td>No comparator, no pass</td><td>8</td><td>Silence is not a limit</td></tr><tr><td><code>BLOCKED</code> is terminal</td><td>8, 9</td><td>An appeal path through code is an override</td></tr><tr><td>Two signatures, two classes</td><td>9</td><td>One holder is a single point of failure</td></tr></tbody></table>
+<hr>
+<h2>7. The attack matrix</h2>
+<p>Twelve attempts, each caught at a named stage by a named mechanism.</p>
+<table><thead><tr><th>#</th><th>Attempt</th><th>Stage</th><th>Mechanism</th><th>Outcome</th></tr></thead><tbody><tr><td>1</td><td>Mail a clean sample to the laboratory</td><td>3, 5</td><td>Seal number, photo digest, certificate seal</td><td><code>HOLD</code></td></tr><tr><td>2</td><td>Cut the seal in transit, fake a new one</td><td>5</td><td><code>SEAL_CHANGED_IN_TRANSIT</code></td><td><code>HOLD</code></td></tr><tr><td>3</td><td>Reuse a seal number from an earlier lot</td><td>3, 4</td><td><code>DUPLICATE_SEAL_ID</code></td><td><code>HOLD</code></td></tr><tr><td>4</td><td>Photograph one jar twice</td><td>3</td><td><code>DUPLICATE_PHOTO_DIGEST</code></td><td><code>HOLD</code></td></tr><tr><td>5</td><td>Backdate the phone clock</td><td>3, 4</td><td>Both clocks inside <code>H0</code>; window check</td><td>Flag or <code>HOLD</code></td></tr><tr><td>6</td><td>Mint a root hash on the phone</td><td>4</td><td><code>H0_NOT_MINTED_AT_INTAKE</code></td><td><code>HOLD</code></td></tr><tr><td>7</td><td>Edit a courier timestamp in the database</td><td>5, 9</td><td>Chain recomputation fails at that link</td><td>Failed replay</td></tr><tr><td>8</td><td>Upload a clean certificate from an earlier month</td><td>5</td><td>Certificate lacks this seal number</td><td><code>HOLD</code></td></tr><tr><td>9</td><td>Change a residue figure inside the PDF</td><td>6</td><td>Locked artifact digest and two parsers</td><td><code>CONFLICT_ESCALATE</code></td></tr><tr><td>10</td><td>Supply a late date to reach a softer pack</td><td>7</td><td>Date needs a source digest; window check</td><td><code>HOLD</code></td></tr><tr><td>11</td><td>Release alone, without the Deputy</td><td>9</td><td>Two classes required in the verifier</td><td>Refused</td></tr><tr><td>12</td><td>Re-sign a <code>BLOCKED</code> verdict</td><td>8, 9</td><td><code>BLOCKED</code> is terminal; verdict is immutable</td><td>Refused</td></tr></tbody></table>
+<p>Attempt 9 deserves a note. Editing a PDF changes its bytes, so the locked digest stops matching. If the editor also rewrites the bundle, the two signatures stop matching, because the signatures cover the manifest hash. To pass, the attacker needs both private keys, one of which is hardware-held by a second person.</p>
+<hr>
+<h2>8. States, reason codes and exits</h2>
+<table><thead><tr><th>Verdict</th><th>Meaning</th><th>Exit path</th><th>Who may clear it</th></tr></thead><tbody><tr><td><code>PASS</code></td><td>Evidence is consistent with the selected pack</td><td>Release</td><td>Node 0 + Named Deputy</td></tr><tr><td><code>HOLD</code></td><td>An input is missing, unverified, expired or ambiguous</td><td>Fresh evidence for the missing item</td><td>Node 0 + Node 5, with a written cause</td></tr><tr><td><code>CONFLICT_ESCALATE</code></td><td>Parsers, a duplicate certificate or a seal collision disagree</td><td>Joint review</td><td>Node 0 + Node 2</td></tr><tr><td><code>BLOCKED</code></td><td>An analyte is above the limit</td><td>None</td><td>No signature clears it</td></tr></tbody></table>
+<p>Re-evaluation states, which are not verdicts: <code>REEVALUATION_REQUIRED</code> when a new pack publishes or the clearance date moves across a boundary. A re-evaluation writes a new record. It never edits the old one.</p>
+<hr>
+<h2>9. Replay: what the verifier does</h2>
+<p>The verifier is 16 checks. It reads the file, recomputes, and prints one line per check. Run it with:</p>
+<pre><code>python -m app.demo                     # prints the checks for the worked example</code></pre>
+<table><thead><tr><th>#</th><th>Check</th><th>What it proves</th></tr></thead><tbody><tr><td>1</td><td><code>root_hash_recomputed</code></td><td>The root fields hash to the stored root hash</td></tr><tr><td>2</td><td><code>root_field_order</code></td><td>The field order is the specified order</td></tr><tr><td>3</td><td><code>seal_set_matches_envelopes</code></td><td>The seal set matches the envelopes in the file</td></tr><tr><td>4</td><td><code>photo_set_matches_envelopes</code></td><td>The photo set matches the envelopes</td></tr><tr><td>5</td><td><code>root_anchor_verified</code></td><td>The timestamp key signed this root hash</td></tr><tr><td>6</td><td><code>chain_recomputed</code></td><td>Every link hashes correctly and points at the link before it</td></tr><tr><td>7</td><td><code>certificate_seal_matches_chain</code></td><td>The certificate is for the sealed object</td></tr><tr><td>8</td><td><code>verdict_replays</code></td><td>The same values and the same pack give the same verdict</td></tr><tr><td>9</td><td><code>verdict_hash_recomputed</code></td><td>The verdict record is unchanged</td></tr><tr><td>10</td><td><code>bundle_hash_recomputed</code></td><td>The manifest is unchanged</td></tr><tr><td>11</td><td><code>two_signatures</code></td><td>Two distinct keys signed</td></tr><tr><td>12</td><td><code>two_key_classes</code></td><td>One <code>release</code>, one <code>deputy</code></td></tr><tr><td>13</td><td><code>signature_release</code></td><td>The release key signed this bundle hash</td></tr><tr><td>14</td><td><code>signature_deputy</code></td><td>The deputy key signed this bundle hash</td></tr><tr><td>15</td><td><code>claim_names_pack</code></td><td>The claim names the pack that was used</td></tr><tr><td>16</td><td><code>claim_not_wider_than_evidence</code></td><td>The claim does not claim the whole lot</td></tr></tbody></table>
+<p>A verifier that prints 16 green lines and one verdict has done the whole job. It used no server, no database and no network.</p>
+<hr>
+<h2>10. Worked example, end to end</h2>
+<p>Inputs are invented. The digests are real and reproducible.</p>
+<pre><code>lot              LOT-4471, 18.000 t, origin IN, packing date 2026-11-28
+jars             SL-9F3C-A71D (BUYER), SL-9F3C-B208 (LAB), SL-9F3C-C55E (REFERENCE)
+plan             sample_plan_v3, 15 increments, 3 jars, composite
+sampler          SMP-IN-014, accreditation ACCR-2291, on the allow-list
+device           DEV-KEY-8812, enrolled
+capture          2026-12-11T08:14:07Z, gate receipt 2026-12-11T08:14:38Z
+route            courier WB-77120 → hub scan → lab desk 2026-12-11T11:40:10Z
+certificate      LAB-0031, scope LOT, seal SL-9F3C-C55E in the header
+lock             worm/2026/LOT-4471/coa.pdf, compliance mode, retained to 2033
+clearance        2027-02-14T00:00:00Z, from a booking digest
+pack             PK-FIX-ANNEX v3, signed by KEY-RULE-01
+evaluated        2026-12-11T17:05:00Z</code></pre>
+<table><thead><tr><th>Stage</th><th>Value</th><th>Digest</th></tr></thead><tbody><tr><td>1</td><td>supplier token</td><td><code>SUP-9279CE561785F18F</code></td></tr><tr><td>1</td><td>production record</td><td><code>f47b396fe529500d3b8f41db7a02e96acd85d79068f231913c7dd0f104918bc2</code></td></tr><tr><td>2</td><td>plan</td><td><code>c21fec1b482e63beeaa0dac332a5f957f735495aef2d7d2a12eca6b4011df5dc</code></td></tr><tr><td>3</td><td>envelope signature</td><td>Ed25519, device key <code>KEY-DEV-8812</code>, 3 envelopes</td></tr><tr><td>4</td><td>root hash <code>H0</code></td><td><code>32da7ce10afebf8ea45d9405cd5efa9a2869fb10ad085077238bebdcefbe2646</code></td></tr><tr><td>4</td><td>canonical length</td><td>480 bytes</td></tr><tr><td>5</td><td><code>H1</code> courier</td><td><code>135355796acf1a8e6a58611ee7454654a8b0f9113637b55d5394d761f535c4cd</code></td></tr><tr><td>5</td><td><code>H2</code> hub</td><td><code>1711044f6e5258708a6cdaa6130c6291469d2aff7aa3ea05948f405398dc681d</code></td></tr><tr><td>5</td><td><code>H3</code> lab desk</td><td><code>01102a5a73da21c170bd176384a5080d6fb9b7a781c20460af54747888b346a1</code></td></tr><tr><td>6</td><td>PDF artifact</td><td><code>1b943d85bf58015e9ea408f92021e355a66d2c73b1a52c462ddc59d034db812a</code></td></tr><tr><td>6</td><td>extraction record</td><td><code>b5941f94d18329540f41def887763e3d9a50d1631dbcc4a74c74db8feb9d3b01</code></td></tr><tr><td>7</td><td>pack</td><td><code>759775ddc45b2a35be596a60a7d85125f0171c5d824bc63ecef07a2f0b1a3f1d</code></td></tr><tr><td>8</td><td>verdict</td><td><code>PASS</code>, <code>9503c28e132bcf1caa8823291ae0f0597aeacd08ff99ec62f040e201be822605</code></td></tr><tr><td>9</td><td>bundle</td><td><code>3634b8a42a38640345ad2f5d180f7e5ee559e4d99e5c0b0edd0309ebecab67df</code></td></tr></tbody></table>
+<p><strong>The tamper test.</strong> Move one courier timestamp from <code>08:40:12Z</code> to <code>08:40:13Z</code> inside the bundle, then verify again:</p>
+<pre><code>ok False
+failed ['chain_recomputed', 'bundle_hash_recomputed',
+        'signature_release', 'signature_deputy']</code></pre>
+<p>One second, one field, four failed checks. That is the property the whole design buys.</p>
+<hr>
+<h2>11. Acceptance tests in the repository</h2>
+<p>Sixteen tests, all passing on this commit. They are the executable form of the refusal table in §6.</p>
+<pre><code>python -m unittest discover -s tests -v</code></pre>
+<table><thead><tr><th>Test</th><th>Expected</th></tr></thead><tbody><tr><td>Bundle verifies offline</td><td>16 checks true, verdict <code>PASS</code></td></tr><tr><td>Root hash reproducible</td><td>Same <code>H0</code> on a second run</td></tr><tr><td>Clock above soft window</td><td>Flagged, not refused</td></tr><tr><td>One second in the chain</td><td>Failed replay</td></tr><tr><td>Changed verdict</td><td>Failed replay</td></tr><tr><td>Changed seal photo</td><td>Root hash and photo set fail</td></tr><tr><td>Duplicate seal</td><td><code>DUPLICATE_SEAL_ID</code> at stage 3</td></tr><tr><td>Lab seal mismatch</td><td><code>LAB_SEAL_MISMATCH</code> or <code>SEAL_CHANGED_IN_TRANSIT</code> at stage 5</td></tr><tr><td>Certificate without seal</td><td><code>COA_SEAL_MISSING</code> at stage 5</td></tr><tr><td>No pack for the date</td><td><code>NO_PACK_FOR_DATE</code> at stage 7</td></tr><tr><td>Value above the limit</td><td><code>BLOCKED</code>, then <code>RELEASE_REQUIRES_PASS</code></td></tr><tr><td>Single signature</td><td><code>TWO_SIGNATURES_REQUIRED</code> at stage 9</td></tr><tr><td>Kill switch</td><td><code>KILL_SWITCH_PULLED</code> at stage 9</td></tr><tr><td>Value inside the limit</td><td><code>PASS</code></td></tr><tr><td>Analyte without comparator</td><td><code>HOLD</code>, <code>ANALYTE_WITHOUT_COMPARATOR</code></td></tr><tr><td>Above-limit row</td><td><code>ABOVE_LIMIT</code> in the row</td></tr></tbody></table>
+<hr>
+<h2>12. What is built, and what is not</h2>
+<table><thead><tr><th>Component</th><th>State</th></tr></thead><tbody><tr><td>Canonical bytes, length prefixing, set digests</td><td>Built, tested</td></tr><tr><td>Nine stages, fail-closed</td><td>Built, tested</td></tr><tr><td>Ed25519 signatures in six classes</td><td>Built, tested (fixture keys)</td></tr><tr><td>Bundle and offline verifier</td><td>Built, 16 checks</td></tr><tr><td>Field capture app</td><td><strong>Built</strong> (<code>app/web</code>, P3). Camera photo, seal number, location, SHA-256 and Ed25519 on the phone, then the gate stages. See <code>docs/P3_SAMPLER_APP_v1.md</code>.</td></tr><tr><td>HTTP API</td><td><strong>Built</strong> (<code>app/api.py</code>, P2). Nine POST stages, one GET verify, one GET keys. Demo walks it end to end.</td></tr><tr><td>Verifier command</td><td><strong>Built</strong> (<code>python -m app.verify bundle.json --keys file</code>). Exit 0 pass, 1 fail, 2 unreadable.</td></tr><tr><td>Keyring file</td><td><strong>Built</strong> (<code>python -m app.keyring init</code>). Private seeds stay on one machine, outside git.</td></tr><tr><td>Rule pack registry</td><td>Fixture data. Needs <code>D-1</code>, <code>D-2</code>, <code>D-3</code>.</td></tr><tr><td>Timestamp authority</td><td>Local stand-in. RFC 3161 not contracted.</td></tr><tr><td>WORM storage</td><td>Modelled. Needs a real object-lock bucket.</td></tr><tr><td>Durable audit store</td><td>Not built.</td></tr><tr><td>Key split <code>OD-01</code></td><td>Modelled in classes, not in hardware.</td></tr></tbody></table>
+<p>The open decisions that gate a real release, unchanged from the runbook:</p>
+<ul><li><code>OD-42</code> sampler allow-list is proposed, not signed.</li><li><code>OD-01</code> key split is ratified, not implemented. Two keys exist in the code; two hardware tokens do not exist in the room.</li><li><code>D-1</code>, <code>D-2</code>, <code>D-3</code> are unminted, so no real pack can be signed.</li><li>The lab LOI (seal photographed on receipt, seal number printed on the certificate) is not started. If the laboratory will not print the number, no amount of code produces lot-scope evidence.</li></ul>
+<p>Until those four close, this thesis describes a working method and a working demonstration, not a live service.</p>
+<hr>
+<h2>13. Build plan from here</h2>
+<table><thead><tr><th>Phase</th><th>Work</th><th>Exit gate</th></tr></thead><tbody><tr><td><strong>P1 (done)</strong></td><td>Nine stages, bundle, verifier, tests</td><td>A stranger replays the bundle offline</td></tr><tr><td><strong>P2 (built)</strong></td><td>HTTP API over the same functions: <code>POST /v1/lots</code>, <code>/v1/lots/{lot}/plans</code>, <code>/capture/envelopes</code>, <code>/intake/mint-h0</code>, <code>/custody/handoffs</code>, <code>/coa</code>, <code>/packs/resolve</code>, <code>/verdicts</code>, <code>/release</code>, <code>GET /verify/{token}</code></td><td>One lot walked over HTTP: H0 <code>b2f12abb…0698</code>, verdict PASS, 16 verifier checks, token served back</td></tr><tr><td><strong>P3 (built, one gap)</strong></td><td>Capture client at <code>/app</code>: camera photo, no gallery, on-phone SHA-256, per-phone device key from pairing</td><td>Paired key verifies, phone hash equals hashlib, phone signature accepted at stage 3. <strong>Key is in page storage, not the secure element.</strong> A mock GPS fix is flagged only by the typed-location label, not refused.</td></tr><tr><td><strong>P4</strong></td><td>Real object-lock storage, durable audit store, re-evaluation timers</td><td>Survives a redeploy with history intact</td></tr><tr><td><strong>P5</strong></td><td>Rule pack registry with citations and a policy marker</td><td>A pack signs, publishes and resolves by date</td></tr><tr><td><strong>P6</strong></td><td>Paper pilot: two lots, one corridor, no app</td><td>The laboratory prints the seal number on the certificate</td></tr></tbody></table>
+<p>P6 is not last because it is least important. It is last because it is the cheapest test of the whole thesis, and it decides whether P2 to P5 are worth building.</p>
+<p>Module map:</p>
+<pre><code>app/canon.py     canonical bytes, length prefix, digests, fixed number formats
+app/keys.py      six key classes, registry of public keys
+app/engine.py    nine stages, evaluate(), fail-closed codes
+app/verify.py    offline verifier, 16 checks, and the command line
+app/api.py       P2: the nine stages over HTTP, fail-closed on 409
+app/keyring.py   keyring file: generate, save, load, fingerprint
+app/web/         P3 sampler app: photo, hash, sign, COA desk, verify
+app/fixture.py   one illustrative lot, walkable from stage 1 to stage 9
+app/demo.py      prints every value in §10 and runs the tamper test
+tests/           sixteen unit tests
+out/             generated bundle (not source)</code></pre>
+<p>To run the API and walk one lot through it:</p>
+<pre><code>python -m app.keyring init --dir keys          # once; keep the file offline
+python -m app.api --port 8088 --keyring keys/keyring.json
+python tools/http_walk.py --base http://127.0.0.1:8088
+python -m app.verify out/api/&lt;token&gt;.json --keys out/api/keys_public.json</code></pre>
+<p>To rebuild this document as a PDF (uses the local Chrome, no network):</p>
+<pre><code>python tools/md2pdf.py docs/ADJUDICATION_THESIS_v1.0.md \
+    docs/ADJUDICATION_THESIS_v1.0.pdf "INVICTUS-CORE — Adjudication Thesis v1.0"</code></pre>
+<hr>
+<h2>14. Document control</h2>
+<ul><li><strong>Epistemic tags.</strong> <code>PROPOSAL</code> for the method. <code>UNVERIFIED-REGULATORY</code> for every legal reading. Nothing here is a regulatory finding.</li><li><strong>No thresholds.</strong> No limit, fee, percentage or currency figure appears in this document. Every limit lives in a signed pack with a citation field.</li><li><strong>Worked values.</strong> Produced by <code>python -m app.demo</code>. Fixture keys come from a fixed seed so the digests reproduce. Production keys are hardware-held and never sit in a repository.</li><li><strong>Vocabulary.</strong> Banned outbound terms are not used as claims. The document was swept after the last edit.</li><li><strong>Copies.</strong> <code>governance/OD_REGISTER.md</code> travels with this document (<code>OD-46</code>).</li></ul>
+<table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>v1.0</td><td>2026-12-12</td><td>Nine stages, formulas, worked example, attack matrix, 16 tests, build plan.</td></tr></tbody></table>
+</div>
+</body>
+</html>

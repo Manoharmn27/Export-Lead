@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invictus-Core v8.2 — The Complete Reference</title>
+<style>
+  @media print { @page { size: A4; margin: 15mm 16mm 14mm 16mm; } .page { width:auto; min-height:0; padding:0; box-shadow:none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; background:#e9e7e2; color:#1b1b1a; font-family: Georgia, "Times New Roman", serif; font-size: 9.6pt; line-height: 1.46; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; background:#fff; padding: 15mm 16mm 14mm 16mm; }
+  .rule { height:2px; background:#1b1b1a; margin:0 0 3mm 0; }
+  .dochead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5mm;
+             font-family:"Segoe UI", Arial, sans-serif; font-size:7.4pt; letter-spacing:.14em; text-transform:uppercase; color:#55524c; }
+  h1 { font-size:18pt; line-height:1.18; margin:0 0 2mm 0; letter-spacing:-.01em; }
+  .deck { font-size:10pt; color:#4a4740; font-style:italic; margin:0 0 4mm 0; }
+  .byline { font-family:"Segoe UI", Arial, sans-serif; font-size:8pt; color:#55524c;
+            border-top:1px solid #cfcbc2; border-bottom:1px solid #cfcbc2; padding:2mm 0; margin:0 0 5mm 0; }
+  h2 { font-family:"Segoe UI", Arial, sans-serif; font-size:8pt; letter-spacing:.15em; text-transform:uppercase;
+       margin:5.5mm 0 1.4mm 0; font-weight:700; break-after:avoid; page-break-after:avoid; }
+  h2 span { color:#8a8578; margin-right:1.4mm; }
+  h3 { font-family:"Segoe UI", Arial, sans-serif; font-size:8.2pt; margin:3.4mm 0 1.2mm 0; font-weight:700; break-after:avoid; }
+  p { margin:0 0 2.4mm 0; }
+  ul, ol { margin:0 0 2.6mm 0; padding-left:5mm; }
+  li { margin-bottom:.8mm; }
+  table { width:100%; border-collapse:collapse; margin:1mm 0 3.2mm 0; font-size:8.5pt; }
+  th { text-align:left; font-family:"Segoe UI", Arial, sans-serif; font-size:7.4pt; letter-spacing:.08em;
+       text-transform:uppercase; color:#4a4740; border-bottom:1px solid #1b1b1a; padding:1.2mm 1.6mm; }
+  td { border-bottom:1px solid #d8d4cb; padding:1.4mm 1.6mm; vertical-align:top; }
+  .note { border-left:2.5px solid #1b1b1a; padding:1mm 0 1mm 3.6mm; margin:2mm 0 3.2mm 0; }
+  .note p { margin:0; }
+  .box { border:1px solid #1b1b1a; padding:3mm 4mm; margin:2mm 0 3mm 0; }
+  .box p { margin:0 0 1.6mm 0; }
+  .box p:last-child { margin:0; }
+  code, .f { font-family: "Consolas", "Courier New", monospace; font-size:8.4pt; background:#f2f0eb; padding:0 1mm; }
+  .tag { font-family:"Segoe UI", Arial, sans-serif; font-size:6.8pt; letter-spacing:.08em; text-transform:uppercase; color:#6a665d; }
+  .foot { margin-top:6mm; border-top:1px solid #cfcbc2; padding-top:2mm;
+          font-family:"Segoe UI", Arial, sans-serif; font-size:7.2pt; color:#6a665d; }
+  .avoid { break-inside:avoid; page-break-inside:avoid; }
+  .sm { font-size:8.6pt; color:#4a4740; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="rule"></div>
+  <div class="dochead"><div>Invictus-Core · Architecture v8.2 · Complete reference</div><div>10 December 2026</div></div>
+
+  <h1>Invictus-Core v8.2 — the complete reference</h1>
+  <p class="deck">From a sealed sample of turmeric to a verdict a stranger can check.</p>
+  <p class="byline">Prepared by AEGIS (AI chief of staff) for Manohar MN, Node 0, the squad and future investors &nbsp;·&nbsp; Supersedes v8.1 &nbsp;·&nbsp; The changes are listed in §6</p>
+
+  <div class="box">
+    <p><strong>Before you read on.</strong> AEGIS wrote this document. AEGIS holds no write, sign or release permission in any zone. Authorship is not ratification, and it is not a governance act.</p>
+    <p>Two claims in v8.1 were wrong. They are corrected here and listed in §6: the claim that a hash catches a swapped sample, and the rule that ignored laboratory measurement uncertainty. Do not repeat either claim.</p>
+  </div>
+
+  <h2><span>1</span>The core idea</h2>
+  <p><strong>One line.</strong> Invictus-Core turns a physically sealed sample of a shipment into a signed verdict that a stranger can check offline: may this lot be released, and under which version of the law?</p>
+  <p><strong>The law of the design.</strong> A number without a sealed sample is a claim about paper. A number welded to a sealed sample is evidence about a lot.</p>
+  <p><strong>What it replaces.</strong> Not the laboratory, not the customs broker, not the certificate of analysis. It replaces the database row that says the lot passed, and the PDF that a stranger cannot check.</p>
+
+  <h2><span>2</span>Why it holds rather than passes</h2>
+  <p><span class="tag">Plain</span> — If you forget your identity card at a vault door, the door stays shut. The guard does not say, "You look honest, come in." Most software works the other way: a blank field or a dead server becomes an accepted default, because business must keep moving. We built the vault door.</p>
+  <p><span class="tag">Technical</span> — Every state transition is gated. A missing analyte, an invalid signature, an expired sanctions assertion, a device clock outside tolerance, an unreadable certificate: each one moves the lot to <code>HOLD</code>. A measured value above the limit moves it to <code>BLOCKED</code>, which is terminal and has no override. A new sample is the way forward, not a new click.</p>
+  <div class="note"><p><strong>The corrected sentence.</strong> v8.1 said the system passes nothing without perfect evidence. That is not true of any system, and it is not true of this one. It admits a lot when every gate the rule pack requires is satisfied, and not before.</p></div>
+
+  <h2><span>3</span>The four broken records</h2>
+  <table>
+    <thead><tr><th style="width:24%">Physical reality</th><th style="width:26%">What the digital record holds today</th><th style="width:50%">What v8.2 does</th></tr></thead>
+    <tbody>
+      <tr><td>A lot that can be sampled, sealed and moved. Bags exist in a warehouse in Erode or Nizamabad.</td><td>A row that says <code>status = PASSED</code>. An administrator or an intruder can change one cell.</td><td>An origin root, <code>H0</code>, computed at intake from five attestations and two clocks. The row now depends on the physical act, not on a typist.</td></tr>
+      <tr><td>A composite sample from many bags, closed with a numbered seal and photographed.</td><td>No link to the seal, the photograph or the bags. A cleaner sample from a neighbour's farm produces a cleaner certificate.</td><td>The sampling plan is hashed and dated before the sample moves. The seal number is in the chain. The lab photographs the intact seal before it cuts the pouch, and the certificate must carry that seal id.</td></tr>
+      <tr><td>Four handovers: sampler, courier, laboratory desk, intake.</td><td>Private email and chat. A border officer must telephone four companies in India.</td><td>The custody chain <code>H1…H4</code>. Each handover carries the hash of the handover before it. A stranger replays the chain without calling anyone.</td></tr>
+      <tr><td>A certificate as a PDF, stamped and easy to copy.</td><td>No record of which rule version applied on the decision date.</td><td>An effective-dated rule pack, resolved on the clearance date, and cited in the verdict with its hash and its effective window.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <p><strong>Correction, row 2.</strong> v8.1 said the digital fingerprint breaks if anyone swaps the sample. <strong>That is false.</strong> A physical swap before intake produces a clean new chain, because the chain protects records, not powder. Detection sits at <code>H3</code>: the laboratory desk photographs the intact seal before the pouch is opened, and the certificate must print that same seal id. A swapped pouch fails at the desk, not in the maths. Say it that way. It is true, and it is stronger.</p>
+  </div>
+
+  <h2><span>4</span>The nine stages</h2>
+
+  <h3>Stage 01 — Sealed sampling <span class="f">env = Sign_device(canon_v1(plan, seal, place, time))</span></h3>
+  <p><span class="tag">Plain</span> — A named inspector draws powder from across the lot, closes it with a numbered tag, photographs the tag, and records where and when on the phone.</p>
+  <p><span class="tag">Technical</span> — <code>canon_v1</code> sorts the fields into a fixed byte order, so field order and whitespace cannot change the result. The phone signs the envelope with its hardware key. The phone cannot mint <code>H0</code>: a field device can be stolen or rooted, so it makes a claim, not a root.</p>
+
+  <h3>Stage 02 — Screening and enrolment <span class="f">assertion = Sign_ZoneL(entity, list_versions, t_valid)</span></h3>
+  <p>Exact registration identifiers come before fuzzy name matching, and the entity is checked against the sanctions lists. Zone L signs: we checked this entity against this list version on this date, valid until this time.</p>
+  <div class="note"><p><strong>Correction.</strong> v8.1 held the lot when the assertion expired before the ship sailed. The list that matters is the one in force at <strong>release</strong>, not at sailing. Screen twice: at enrolment, and again at release. An expired assertion at release is a <code>HOLD</code>.</p></div>
+
+  <h3>Stage 03 — Intake gate <span class="f">H0 = SHA-256(canon_v1(attestations[5], clocks[2]))</span></h3>
+  <p>Zone R checks the phone signature, the device clock against server time, and the presence of five attestations. It then mints <code>H0</code>. Fields carry byte-length prefixes, so a shifted concatenation cannot collide. An envelope that already claims an <code>H0</code> is rejected.</p>
+  <div class="box">
+    <p><strong>The trust boundary, stated plainly.</strong> This is the one step where you trust us. <code>H0</code> is computed on our gate. Everything after it — custody, extraction, rule resolution, verdict, release — a stranger can replay without us.</p>
+    <p>So the honest sentence is: <em>checkable offline after intake; intake is ours and is the anchor.</em> Never say a buyer trusts no server. A buyer trusts one step, and can see exactly which one.</p>
+  </div>
+
+  <h3>Stage 04 — Custody chain <span class="f">Hn = SHA-256(canon(event) || H(n-1))</span></h3>
+  <p><code>H1</code> sampler applies the seal. <code>H2</code> courier scans the waybill. <code>H3</code> laboratory desk photographs the intact seal. <code>H4</code> the certificate prints that seal id. Each event carries the hash before it, so an edit at <code>H1</code> breaks everything above it.</p>
+  <p><span class="tag">Zone</span> — These four events live in <strong>Zone C</strong>, not Zone L. They are opaque events about objects. v8.1 placed the chain in the identity zone, where <code>H3</code> and <code>H4</code> would have to carry laboratory identity. Identity resolves in Zone L; the chain stays in C.</p>
+
+  <h3>Stage 05 — Write-once storage and dual extraction <span class="f">record = (method, version, field, unit, comparator, agreement)</span></h3>
+  <p>The certificate is locked in write-once storage before any parser reads it, so even an administrator cannot replace the source. Two independent parsers read every field and are compared field by field, with unit and comparator. An analyte reported as not detected, below the limit of quantification, an exact number, or present, keeps that state; a numeric state is never invented from a text state.</p>
+  <p><span class="tag">On disagreement</span> — the two readings escalate to <code>CONFLICT_ESCALATE</code> and a named human resolves them. The system does not average readings, and it does not take the friendlier one.</p>
+
+  <h3>Stage 06 — Rule resolution on the clearance date <span class="f">resolve(dest, hs_code, t_clearance) → pack_hash</span></h3>
+  <p>The engine resolves the rule pack in force on the expected clearance date, not the date of the run. <code>t_clearance</code> is not typed by a user: it comes from a hashed transport document with a tolerance window, so an exporter cannot choose a softer law by choosing a date.</p>
+  <div class="note">
+    <p><strong>Correction, two parts.</strong> v8.1 said the residue limits come from Regulation (EC) 396/2005. The limits are in its Annexes, and those Annexes are amended many times a year. A pack that hashes the base regulation hashes a shell. <strong>The pack must pin a dated consolidated text and the amendment list behind it</strong>, and the verdict must print which amendment moved the number.</p>
+    <p>The border-check rate is a different instrument and a different number, and it changes on its own schedule. Cite it with the dated version, and do not print a percentage in prose.</p>
+  </div>
+
+  <h3>Stage 07 — Verdict evaluation <span class="f">compare(measured, limit) → outcome, reason</span></h3>
+  <p>Arithmetic runs in exact decimal, so a borderline value cannot move because of binary rounding. The comparison is against the limit in the pinned pack, and the reason codes name the field, the limit, the pack hash and the rule version.</p>
+  <div class="note">
+    <p><strong>Correction, C-8.</strong> v8.1 said border officers enforce limits without accounting for measurement uncertainty. <strong>That misstates the legal test.</strong> An official control normally does not find a non-compliance until the result is above the limit and outside the uncertainty band.</p>
+    <p>So our test is <strong>stricter than the legal test, on purpose</strong>. A lot can be <code>BLOCKED</code> here and admissible at the border. Print both outcomes in the bundle: our outcome, and the legal outcome with the band. Then the verdict is a decision you can defend, not a surprise for the buyer. <span class="tag">UNVERIFIED-REGULATORY — have counsel confirm the current guidance before any bundle ships</span></p>
+  </div>
+
+  <h3>Stage 08 — Dual release <span class="f">Ed25519(verdict || manifest)</span></h3>
+  <p>Two named humans sign with separate hardware keys. Three key classes stay apart: vault custody, pack signing, release. Software computes; humans release. No insider holds all three.</p>
+
+  <h3>Stage 09 — Offline check <span class="f">Ed25519 + RFC 3161</span></h3>
+  <p>The buyer downloads the bundle and runs a script on their own machine. The maths recomputes and the hashes match, with no call to our servers.</p>
+  <div class="note"><p><strong>Correction.</strong> A timestamp from an authority is checked against that authority's published certificate. Offline does not mean self-contained. The bundle carries the certificate chain it needs, or the check states plainly what it could not confirm. Write that in the instructions, and the sentence "verifiable offline, forever" stops being a promise you cannot keep.</p></div>
+
+  <h2><span>5</span>The three zones, seven nodes, and the canary</h2>
+  <p>Why split a small company into three zones? To remove insider fraud and commercial bias. A real name and a price cannot sit in the same room.</p>
+  <table>
+    <thead><tr><th style="width:18%">Zone</th><th style="width:22%">Nodes and seats</th><th style="width:31%">Holds</th><th style="width:29%">Blind to</th></tr></thead>
+    <tbody>
+      <tr><td><strong>L — Identity</strong></td><td>Node 1 Pareekshith · Node 3 Thanushree M N · Node 4 Pareekshith</td><td>Real names, registration identifiers, sanctions lists, sampler devices</td><td>Prices and contract values</td></tr>
+      <tr><td><strong>C — Blind record</strong></td><td>Node 5 Rakshith Sindhe E · Node 2 Trisha JM · Node 6 Sayed Abdul Rahman</td><td>Opaque supplier tokens, certificates, analyte values, custody chain, rule packs, verdicts</td><td>Real identities of exporter and buyer</td></tr>
+      <tr><td><strong>R — Root</strong></td><td>Node 0 Manohar MN · AEGIS, no write access</td><td>Identity map, signing keys, pack registry, kill switch</td><td>Nothing, but every write needs a second human</td></tr>
+    </tbody>
+  </table>
+  <p class="sm">Confirm that Node 1 and Node 4 are two different people. v8.1 lists the same name twice, and a duplicate seat in the identity zone is an audit finding, not a typo.</p>
+  <p><strong>The canary.</strong> Marker strings sit inside restricted payloads. If a price string reaches the identity zone, or a real company name reaches the blind zone, the allow-list proxy sees the marker, quarantines the payload, and logs an incident with a scope, an expiry and an appeal path.</p>
+
+  <h2><span>6</span>What changed, and why</h2>
+  <table>
+    <thead><tr><th style="width:9%">Ref</th><th style="width:42%">What was wrong in v8.0</th><th style="width:49%">v8.1</th></tr></thead>
+    <tbody>
+      <tr><td>C-1</td><td>The sampler's phone minted the root hash</td><td>The phone sends a signed envelope; the intake gate mints the root</td></tr>
+      <tr><td>C-2</td><td>Flat string concatenation</td><td>Byte-length prefixes on every field</td></tr>
+      <tr><td>C-3</td><td>The clearance date was typed by a user</td><td>It comes from a hashed transport document</td></tr>
+      <tr><td>C-4</td><td>Whole-document parser comparison</td><td>Per-field comparison with unit and comparator</td></tr>
+      <tr><td>C-5</td><td>One person held all keys</td><td>Three key classes, hardware backed</td></tr>
+      <tr><td>C-6</td><td>The bundle omitted the extraction method</td><td>Parser version and method travel inside the bundle</td></tr>
+      <tr><td>C-7</td><td>The wrong instrument was cited for residue limits</td><td>Residue limits and the border-check rate are held apart</td></tr>
+      <tr><td>C-8</td><td>No rule on measurement uncertainty</td><td>See C-15 below. The v8.1 wording was itself wrong</td></tr>
+      <tr><td>C-9</td><td>Eight nodes named, seven existed</td><td>Seven nodes, numbered from zero</td></tr>
+      <tr><td>C-10</td><td>Two owners for one stage</td><td>One named owner per stage</td></tr>
+      <tr><td>C-11</td><td>Quarantine with no appeal</td><td>Scope, duration, incident log, appeal path</td></tr>
+      <tr><td>C-12</td><td>Live buyer names in public documents</td><td>Names removed from every architecture document</td></tr>
+    </tbody>
+  </table>
+
+  <h3>v8.2 — the corrections in this edition</h3>
+  <table>
+    <thead><tr><th style="width:9%">Ref</th><th style="width:91%">Change</th></tr></thead>
+    <tbody>
+      <tr><td>C-13</td><td>The trust boundary is stated in §4, Stage 03. Intake is ours; everything after it checks offline</td></tr>
+      <tr><td>C-14</td><td>The swap claim is corrected. Detection sits at the laboratory desk's intact-seal check, not in the hash</td></tr>
+      <tr><td>C-15</td><td>The uncertainty rule is relabelled as stricter than the legal test, and both outcomes print</td></tr>
+      <tr><td>C-16</td><td>The rule pack pins a dated consolidated text and its amendment list</td></tr>
+      <tr><td>C-17</td><td>Official sampling and the official certificate are named, with the relationship to our plan (§8)</td></tr>
+      <tr><td>C-18</td><td>The custody chain moves to Zone C. Identity resolves in Zone L</td></tr>
+      <tr><td>C-19</td><td>Four verdict states in both documents: <code>PASS</code>, <code>HOLD</code>, <code>CONFLICT_ESCALATE</code>, <code>BLOCKED</code></td></tr>
+      <tr><td>C-20</td><td>The fail-closed sentence no longer asks for perfect evidence</td></tr>
+      <tr><td>C-21</td><td>Vocabulary pass. The banned list is applied, and the "zero jargon" label is removed from the companion document</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span>7</span>What is open today, without spin</h2>
+  <ol>
+    <li><strong>The rule pack is unsigned.</strong> Three decisions stay open: the commodity, the destination, and the rule source. Until they are minted in the register, nothing we issue is a regulatory finding.</li>
+    <li><strong>The key split is open.</strong> One person holds all three key classes. That closes before Lot 2 moves. It is a security task for this month, not a later one.</li>
+    <li><strong>No revenue.</strong> Two lots, one importer, one laboratory conversation.</li>
+    <li><strong>The sampling plan has no standing.</strong> It is our policy, and the bundle says so. An accredited laboratory or a trade body has to author it, or adopt it in writing.</li>
+    <li><strong>No buyer has asked for the bundle in writing.</strong> Until one does, demand is our conviction, not evidence.</li>
+  </ol>
+
+  <h2><span>8</span>What is not claimed</h2>
+  <ul>
+    <li><strong>Not every gram.</strong> A sealed sample describes a lot with a stated plan. It does not prove that all of a container matches the sample. The bundle says this in one sentence.</li>
+    <li><strong>Not a substitute for the official document.</strong> An EU import of a listed product carries official sampling and an official certificate from the exporting country's competent authority. Our record sits beside that document and describes how its sample was drawn and carried. It does not replace it, and no message may imply that it does. <span class="tag">UNVERIFIED-REGULATORY</span></li>
+    <li><strong>Not the law.</strong> Our verdict is a decision under a pinned rule pack. Where our test is stricter than the legal test, we say so and print both outcomes.</li>
+    <li><strong>Not a security product.</strong> Cryptography protects the record after sealing. Physical integrity at origin depends on an accredited surveyor, registered seals and a witnessed capture.</li>
+  </ul>
+
+  <h2><span>9</span>How a stranger checks this</h2>
+  <ol>
+    <li>Download the bundle. It holds the attestations, the custody events, the certificate text, the parser versions, the pack hash and the verdict.</li>
+    <li>Run the script. It recomputes <code>H0</code> to the verdict, compares each field, and names any step it cannot confirm.</li>
+    <li>Read the two outcomes. Our outcome, and the legal outcome with the uncertainty band.</li>
+  </ol>
+  <p class="sm">What this proves: no record changed after intake. What it does not prove: that the sample was drawn honestly. That rests on the surveyor, the seal and the witness, and the bundle names all three.</p>
+
+  <div class="foot">Invictus-Core v8.2 · Complete reference · Prepared by AEGIS, no write or sign access · 10 December 2026 · Internal — not for external distribution in this form</div>
+
+</div>
+</body>
+</html>

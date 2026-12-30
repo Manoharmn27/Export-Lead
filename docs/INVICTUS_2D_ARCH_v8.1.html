@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invictus-Core v8.1 — 2D Adjudication Architecture (corrected)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0d1424;
+      --surface-2: #111a2e;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --sky: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --cyan: #22d3ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.08), transparent 42%),
+                  radial-gradient(circle at 85% 15%, rgba(167, 139, 250, 0.08), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .subtitle strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: #f8fafc; }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .corridor-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* Scenario Selector */
+    .scenario-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .scenario-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .scenario-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scenario-btn {
+      background: #090e1a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scenario-btn:hover { border-color: var(--border-hi); color: #f1f5f9; }
+    .scenario-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--sky);
+      border-color: var(--sky);
+    }
+
+    /* Verdict Banner */
+    .verdict-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .verdict-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .verdict-pill {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      border: 1px solid;
+    }
+
+    .pill-pass { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border-color: rgba(52, 211, 153, 0.4); }
+    .pill-hold { background: rgba(251, 191, 36, 0.14); color: var(--amber); border-color: rgba(251, 191, 36, 0.4); }
+    .pill-blocked { background: rgba(251, 113, 133, 0.14); color: var(--rose); border-color: rgba(251, 113, 133, 0.4); }
+    .pill-muted { background: rgba(100, 116, 139, 0.2); color: var(--muted); border-color: rgba(100, 116, 139, 0.35); }
+
+    .reason-line {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reason-line span { color: #f8fafc; }
+
+    .summary-text {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .scroll-x { overflow-x: auto; }
+
+    /* Pipeline Grid */
+    .pipeline-wrap { min-width: 1480px; }
+
+    .swimlanes {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .swimlane-tag {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #080d18;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Animated SVG Flow */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: -12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stage-card {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      min-width: 0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .stage-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-2px);
+    }
+
+    .stage-card.selected {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.06);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-step {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+    }
+
+    .status-mini {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid;
+    }
+
+    .stage-zone {
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .stage-owner {
+      font-size: 11px;
+      color: var(--violet);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .squad-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .squad-chip {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .squad-chip:hover {
+      border-color: var(--sky);
+      transform: translateY(-1px);
+    }
+
+    .stage-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 2px 0;
+    }
+
+    .stage-crypto {
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 6px;
+      padding: 6px 8px;
+      word-break: break-word;
+    }
+
+    /* Stage Inspector */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .inspector-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .panel-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .io-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .io-list li {
+      font-size: 13px;
+      color: #cbd5e1;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .io-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--sky);
+      font-weight: 700;
+    }
+
+    /* View 2: Zone Topology SVG */
+    .hidden { display: none !important; }
+
+    .node-detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .node-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+
+    .state-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .state-pill {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #090f1d;
+      border: 1px solid var(--border-hi);
+      color: #e2e8f0;
+    }
+
+    .state-arrow { color: var(--dim); font-size: 12px; }
+
+    .svg-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-node:hover { opacity: 0.92; }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .export-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .export-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--sky);
+    }
+
+    .fail-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    table.vt { width: auto; border-collapse: collapse; font-size: 12px; }
+    table.vt th, table.vt td {
+      text-align: left; padding: 7px 10px;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    table.vt th {
+      color: var(--muted); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.06em; font-weight: 700;
+    }
+    table.vt td.id { color: var(--sky); font-weight: 700; white-space: nowrap; }
+    table.vt td.gate { color: var(--amber); font-weight: 700; }
+    .sev { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
+    .sev-p0 { color: var(--rose); border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.1); }
+    .sev-p1 { color: var(--amber); border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.1); }
+    .sev-p2 { color: var(--muted); border-color: rgba(148,163,184,.4); background: rgba(148,163,184,.08); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="badge-top">Invictus-Core v8.1 • 2D Adjudication Architecture • Corrected</div>
+        <h1>How Physical Lot Evidence Becomes an Offline-Verifiable Border Proof</h1>
+        <p class="subtitle">
+          Governing Law: <strong>"AI assists, deterministic code verifies, evidence proves, humans release."</strong><br>
+          <span style="color:#64748b;font-size:12px;">v8.1 &mdash; nine stages, seven nodes, twelve corrections (C-1&hellip;C-12) each with a fail-closed condition.</span>
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div class="corridor-pill mono">
+          CORRIDOR_01: IN → ROTTERDAM (EU/GB/NI) • HS 0910 30 00
+        </div>
+        <div class="corridor-pill mono" style="border-color:rgba(251,191,36,.45);color:var(--amber);">
+          RULE PACK: UNSIGNED • D-1 / D-2 / D-3 OPEN
+        </div>
+        <div class="export-bar">
+          <button class="export-btn" onclick="downloadActiveSVG()">Download SVG</button>
+          <button class="export-btn" onclick="downloadActivePNG()">Download PNG (2x HD)</button>
+          <button class="export-btn" onclick="downloadSelfHTML()">Download HTML</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tab-pipeline" onclick="switchTab('pipeline')">
+          1. Nine-Stage Adjudication Flow
+        </button>
+        <button class="tab-btn" id="tab-topology" onclick="switchTab('topology')">
+          2. Zone Topology (R / L / C &amp; Seven Nodes)
+        </button>
+        <button class="tab-btn" id="tab-corrections" onclick="switchTab('corrections')">
+          3. Corrections C-1…C-12
+        </button>
+        <button class="tab-btn" id="tab-build" onclick="switchTab('build')">
+          4. Build Sequence
+        </button>
+      </div>
+      <div class="mono" style="font-size:11px;color:var(--muted);">
+        Click any stage or node to inspect cryptographic &amp; governance invariants
+      </div>
+    </div>
+
+    <!-- Squad Roster & Node Ownership Strip -->
+    <div class="card" style="padding:12px 14px;">
+      <div class="scenario-title" style="margin-bottom:6px;">
+        Squad Ownership Across Zones &amp; Nodes (Click any Node Owner to Inspect)
+      </div>
+      <div class="squad-strip">
+        <button class="squad-chip" onclick="inspectFromRoster('Node 0')">
+          <div class="mono" style="font-size:10px;color:var(--violet);font-weight:700;">ZONE R • NODE 0</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Manohar MN</div>
+          <div style="font-size:11px;color:var(--muted);">3 key classes &amp; release verifier</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Aegis')">
+          <div class="mono" style="font-size:10px;color:var(--violet);font-weight:700;">ZONE R • ORCHESTRATOR</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Aegis (Read-Only MCP)</div>
+          <div style="font-size:11px;color:var(--muted);">AI Chief of Staff &amp; KPI Audit</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Node 1')">
+          <div class="mono" style="font-size:10px;color:var(--emerald);font-weight:700;">ZONE L • NODES 1 &amp; 4</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Pareekshith</div>
+          <div style="font-size:11px;color:var(--muted);">Ingest Vault &amp; KYB Sanctions</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Node 3')">
+          <div class="mono" style="font-size:10px;color:var(--emerald);font-weight:700;">ZONE L • NODE 3</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Thanushree M N</div>
+          <div style="font-size:11px;color:var(--muted);">Directory &amp; DOM Snapshots</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Bhavana')">
+          <div class="mono" style="font-size:10px;color:var(--sky);font-weight:700;">ZONE L &amp; C • OPS BRIDGE</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Bhavana S Yadgir</div>
+          <div style="font-size:11px;color:var(--muted);">Two-Browser Discovery &amp; Quotes</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Node 2')">
+          <div class="mono" style="font-size:10px;color:var(--amber);font-weight:700;">ZONE C • NODE 2</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Trisha JM</div>
+          <div style="font-size:11px;color:var(--muted);">Governance Gate &amp; Signed Ledger</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Node 5')">
+          <div class="mono" style="font-size:10px;color:var(--amber);font-weight:700;">ZONE C • NODE 5</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Rakshith Sindhe E</div>
+          <div style="font-size:11px;color:var(--muted);">WORM Custody &amp; MRL Engine</div>
+        </button>
+        <button class="squad-chip" onclick="inspectFromRoster('Node 6')">
+          <div class="mono" style="font-size:10px;color:var(--amber);font-weight:700;">ZONE C • NODE 6</div>
+          <div style="font-size:13px;font-weight:700;color:#f8fafc;">Sayed Abdul Rahman</div>
+          <div style="font-size:11px;color:var(--muted);">Port Timers, SWIFT &amp; /verify</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Nine-stage adjudication pipeline -->
+    <div id="view-pipeline" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="scenario-box">
+        <div class="scenario-title">Simulate Fail-Closed Adjudication State</div>
+        <div class="scenario-buttons" id="scenario-buttons"></div>
+      </div>
+
+      <div class="verdict-banner" id="verdict-banner"></div>
+
+      <div class="card scroll-x">
+        <div class="pipeline-wrap">
+          <div class="swimlanes">
+            <div class="swimlane-tag mono" style="grid-column: span 2;font-size:10px;">Zone L • 01–02</div>
+            <div class="swimlane-tag mono" style="font-size:10px;">Zone R • 03</div>
+            <div class="swimlane-tag mono" style="font-size:10px;">Zone L • 04</div>
+            <div class="swimlane-tag mono" style="grid-column: span 3;font-size:10px;">Zone C • 05–07</div>
+            <div class="swimlane-tag mono" style="grid-column: span 2;font-size:10px;">Zones R &amp; C • 08–09</div>
+          </div>
+
+          <svg id="pipeline-svg" viewBox="0 0 1560 70" width="100%" height="70" aria-label="Nine-stage adjudication flow"></svg>
+
+          <div class="stages-row" id="stages-row"></div>
+        </div>
+      </div>
+
+      <div class="card" id="stage-inspector"></div>
+    </div>
+
+    <!-- VIEW 2: Zero-Trust B-Tree Topology -->
+    <div id="view-topology" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card scroll-x">
+        <svg id="topology-svg" viewBox="0 0 1120 580" width="100%" style="min-width:920px;display:block;" aria-label="Zero-Trust B-Tree Partitioning Architecture">
+          <defs>
+            <marker id="arr-violet" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa" /></marker>
+            <marker id="arr-emerald" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34d399" /></marker>
+            <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#fbbf24" /></marker>
+            <marker id="arr-cyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#22d3ee" /></marker>
+          </defs>
+
+          <!-- Zone R Container -->
+          <rect x="330" y="16" width="460" height="122" rx="12" fill="rgba(167,139,250,0.07)" stroke="#8b5cf6" stroke-width="1.5" />
+          <text x="348" y="38" fill="#c4b5fd" font-size="11" font-weight="700" class="mono">ZONE R • invictus-node0 (Manohar MN)</text>
+          <text x="348" y="54" fill="#94a3b8" font-size="11">Identity Vault • Signed Packs • Kill Switch • 3 Key Classes</text>
+
+          <!-- Node 0 + Aegis -->
+          <g class="svg-node" onclick="selectTopoNode('Node 0')">
+            <rect id="box-Node 0" x="348" y="66" width="215" height="58" rx="8" fill="#0d1424" stroke="#a78bfa" stroke-width="1.5" />
+            <text x="360" y="87" fill="#f8fafc" font-size="12" font-weight="700">Node 0 • Root Control Plane</text>
+            <text x="360" y="103" fill="#c4b5fd" font-size="11" class="mono">Owner: Manohar MN (ELITE-MANU)</text>
+            <text x="360" y="117" fill="#64748b" font-size="10">3 key classes • release verifier</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Aegis')">
+            <rect id="box-Aegis" x="577" y="66" width="195" height="58" rx="8" fill="#0d1424" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="589" y="87" fill="#f8fafc" font-size="12" font-weight="700">Aegis • AI Chief of Staff</text>
+            <text x="589" y="103" fill="#c4b5fd" font-size="11" class="mono">Read-Only MCP Clients</text>
+            <text x="589" y="117" fill="#64748b" font-size="10">Zero DB Write / Zero MRL Authority</text>
+          </g>
+
+          <!-- Cross-Branch Redaction Proxy & Canary Firewall -->
+          <rect x="430" y="168" width="260" height="296" rx="12" fill="rgba(251,113,133,0.06)" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="560" y="192" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700" class="mono">ALLOW-LIST REDACTION</text>
+          <text x="560" y="207" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700" class="mono">&amp; CANARY LEAK FIREWALL</text>
+
+          <rect x="448" y="222" width="224" height="52" rx="7" fill="#090f1d" stroke="#334155" />
+          <text x="560" y="242" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">← Outbound to Zone L</text>
+          <text x="560" y="259" text-anchor="middle" fill="#94a3b8" font-size="10">Strips all pricing, L/C, currency, margins</text>
+
+          <rect x="448" y="286" width="224" height="52" rx="7" fill="#090f1d" stroke="#334155" />
+          <text x="560" y="306" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Outbound to Zone C →</text>
+          <text x="560" y="323" text-anchor="middle" fill="#94a3b8" font-size="10">Strips legal names, UBOs, GSTIN/PAN/IEC</text>
+
+          <rect x="448" y="360" width="224" height="40" rx="7" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
+          <text x="560" y="378" text-anchor="middle" fill="#fecdd3" font-size="10.5" font-weight="700" class="mono">CANARY HIT → QUARANTINE</text>
+          <text x="560" y="392" text-anchor="middle" fill="#94a3b8" font-size="9.5">scope, duration and appeal recorded (C-11)</text>
+
+          <!-- Bhavana Bridge (Two-Browser Isolation) -->
+          <line x1="400" y1="430" x2="720" y2="430" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" />
+          <rect x="480" y="416" width="160" height="28" rx="6" fill="#0d1424" stroke="#38bdf8" />
+          <text x="560" y="434" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700" class="mono">TWO-BROWSER ISOLATION</text>
+
+          <!-- Zone L Container -->
+          <rect x="20" y="168" width="380" height="310" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="1.5" />
+          <text x="38" y="190" fill="#6ee7b7" font-size="11" font-weight="700" class="mono">ZONE L • invictus-left</text>
+          <text x="38" y="206" fill="#94a3b8" font-size="10">Permitted: names, UBOs, tax IDs | FORBIDDEN: price, quote, margin</text>
+
+          <g class="svg-node" onclick="selectTopoNode('Node 1')">
+            <rect id="box-Node 1" x="38" y="218" width="344" height="50" rx="8" fill="#0d1424" stroke="#34d399" stroke-width="1.5" />
+            <text x="50" y="235" fill="#f8fafc" font-size="12" font-weight="700">Node 1 • Ingest Vault &amp; Inbound Firewall</text>
+            <text x="50" y="250" fill="#6ee7b7" font-size="11" class="mono">Owner: Pareekshith</text>
+            <text x="50" y="261" fill="#64748b" font-size="10">FastAPI /ingest + recursive price-leak quarantine</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Node 3')">
+            <rect id="box-Node 3" x="38" y="276" width="344" height="50" rx="8" fill="#0d1424" stroke="#34d399" stroke-width="1.5" />
+            <text x="50" y="293" fill="#f8fafc" font-size="12" font-weight="700">Node 3 • Directory &amp; Regulatory Extractor</text>
+            <text x="50" y="308" fill="#6ee7b7" font-size="11" class="mono">Owner: Thanushree M N</text>
+            <text x="50" y="319" fill="#64748b" font-size="10">ESA/APEDA/Spices Board + snapshots on durable disk</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Node 4')">
+            <rect id="box-Node 4" x="38" y="334" width="344" height="50" rx="8" fill="#0d1424" stroke="#34d399" stroke-width="1.5" />
+            <text x="50" y="351" fill="#f8fafc" font-size="12" font-weight="700">Node 4 • Counterparty Memory &amp; Sanctions</text>
+            <text x="50" y="366" fill="#6ee7b7" font-size="11" class="mono">Owner: Pareekshith</text>
+            <text x="50" y="377" fill="#64748b" font-size="10">OFSI/EU/OFAC/UN + ChromaDB + CounterpartyAssertion TTL</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Bhavana')">
+            <rect id="box-Bhavana-L" x="38" y="392" width="344" height="50" rx="8" fill="#0d1424" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="50" y="409" fill="#f8fafc" font-size="12" font-weight="700">Bhavana • Buyer Discovery &amp; Outreach (Blue)</text>
+            <text x="50" y="424" fill="#38bdf8" font-size="11" class="mono">Owner: Bhavana S Yadgir</text>
+            <text x="50" y="435" fill="#64748b" font-size="10">Finds buyers (NRG) &amp; triggers lab channel. Zero Prices.</text>
+          </g>
+
+          <!-- Zone C Container -->
+          <rect x="720" y="168" width="380" height="310" rx="12" fill="rgba(245,158,11,0.06)" stroke="#f59e0b" stroke-width="1.5" />
+          <text x="738" y="190" fill="#fcd34d" font-size="11" font-weight="700" class="mono">ZONE C • invictus-right</text>
+          <text x="738" y="206" fill="#94a3b8" font-size="10">Permitted: tokens, COAs, verdicts | FORBIDDEN: counterparty identity</text>
+
+          <g class="svg-node" onclick="selectTopoNode('Node 5')">
+            <rect id="box-Node 5" x="738" y="218" width="344" height="50" rx="8" fill="#0d1424" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="750" y="235" fill="#f8fafc" font-size="12" font-weight="700">Node 5 • Evidence Custody &amp; MRL Engine</text>
+            <text x="750" y="250" fill="#fcd34d" font-size="11" class="mono">Owner: Rakshith Sindhe E</text>
+            <text x="750" y="261" fill="#64748b" font-size="10">WORM + Methods A–D + per-field extract + ND→LT→EQ→PRESENT</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Node 2')">
+            <rect id="box-Node 2" x="738" y="276" width="344" height="50" rx="8" fill="#0d1424" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="750" y="293" fill="#f8fafc" font-size="12" font-weight="700">Node 2 • Governance Gate &amp; Signed Ledger</text>
+            <text x="750" y="308" fill="#fcd34d" font-size="11" class="mono">Owner: Trisha JM</text>
+            <text x="750" y="319" fill="#64748b" font-size="10">Seal uniqueness + authenticated pack date + RFC 3161</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Node 6')">
+            <rect id="box-Node 6" x="738" y="334" width="344" height="50" rx="8" fill="#0d1424" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="750" y="351" fill="#f8fafc" font-size="12" font-weight="700">Node 6 • Port Telemetry, Timers &amp; QR Verifier</text>
+            <text x="750" y="366" fill="#fcd34d" font-size="11" class="mono">Owner: Sayed Abdul Rahman</text>
+            <text x="750" y="377" fill="#64748b" font-size="10">5-min UTC Timers + SWIFT MT700/707 + /verify/&lt;deal_token&gt;</text>
+          </g>
+
+          <g class="svg-node" onclick="selectTopoNode('Bhavana')">
+            <rect id="box-Bhavana-C" x="738" y="392" width="344" height="50" rx="8" fill="#0d1424" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="750" y="409" fill="#f8fafc" font-size="12" font-weight="700">Bhavana • CHA &amp; Lab Ops (Green)</text>
+            <text x="750" y="424" fill="#38bdf8" font-size="11" class="mono">Owner: Bhavana S Yadgir</text>
+            <text x="750" y="435" fill="#64748b" font-size="10">Collects LAB-XXX &amp; CHA-XXX quotes. No PII.</text>
+          </g>
+
+          <!-- Shared Core Container -->
+          <rect x="160" y="504" width="800" height="62" rx="10" fill="rgba(6,182,212,0.07)" stroke="#06b6d4" stroke-width="1.5" />
+          <text x="560" y="527" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700" class="mono">
+            SHARED CORE • invictus-contracts (READ-ONLY CONSUMER ACROSS ALL ZONES)
+          </text>
+          <text x="560" y="548" text-anchor="middle" fill="#94a3b8" font-size="11">
+            Pydantic v2 Schemas • One Verdict Table (Decimal) • ExtractionRecord • Allow-List Redaction • Replay Harness
+          </text>
+
+          <!-- Flow Arrows -->
+          <line x1="430" y1="138" x2="310" y2="168" stroke="#a78bfa" stroke-width="2" class="flow-line" marker-end="url(#arr-emerald)" />
+          <line x1="690" y1="138" x2="810" y2="168" stroke="#a78bfa" stroke-width="2" class="flow-line" marker-end="url(#arr-amber)" />
+          <line x1="400" y1="292" x2="430" y2="292" stroke="#34d399" stroke-width="2" class="flow-line" marker-end="url(#arr-amber)" />
+          <line x1="690" y1="292" x2="720" y2="292" stroke="#fbbf24" stroke-width="2" class="flow-line" marker-end="url(#arr-amber)" />
+          <line x1="210" y1="478" x2="260" y2="504" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-cyan)" />
+          <line x1="910" y1="478" x2="860" y2="504" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-cyan)" />
+        </svg>
+      </div>
+
+      <!-- Node Inspector & State Machine -->
+      <div class="node-detail-grid">
+        <div class="card" id="topo-inspector"></div>
+        <div class="card">
+          <div class="panel-label">Postgres-Persisted Deal Lifecycle State Machine</div>
+          <div class="state-strip mono">
+            <span class="state-pill">DISCOVERED</span><span class="state-arrow">→</span>
+            <span class="state-pill">SCREENED</span><span class="state-arrow">→</span>
+            <span class="state-pill">SAMPLED</span><span class="state-arrow">→</span>
+            <span class="state-pill">EVIDENCE_LOCKED</span><span class="state-arrow">→</span>
+            <span class="state-pill">ADJUDICATED</span><span class="state-arrow">→</span>
+            <span class="state-pill">RELEASED</span><span class="state-arrow">→</span>
+            <span class="state-pill">SETTLEMENT_READY</span><span class="state-arrow">→</span>
+            <span class="state-pill" style="border-color:var(--emerald);color:var(--emerald);">SETTLED</span>
+          </div>
+          <div class="state-strip mono" style="margin-top:12px;">
+            <span class="state-pill" style="border-color:var(--amber);color:var(--amber);">HOLD</span>
+            <span class="state-pill" style="border-color:var(--amber);color:var(--amber);">CONFLICT_ESCALATE</span>
+            <span class="state-pill" style="border-color:var(--rose);color:var(--rose);">BLOCKED (terminal)</span>
+            <span class="state-pill" style="border-color:var(--violet);color:var(--violet);">REEVALUATION_REQUIRED</span>
+            <span class="state-pill">WITHDRAWN</span>
+            <span class="state-pill">CANCELLED</span>
+            <span class="state-pill">DISPUTED</span>
+            <span class="state-pill">PARTIALLY_SHIPPED</span>
+            <span class="state-pill">RECALL</span>
+            <span class="state-pill">REFUND</span>
+          </div>
+          <div style="margin-top:14px;font-size:12px;color:var(--muted);">
+            Three triggers set <code class="mono" style="color:var(--violet);">REEVALUATION_REQUIRED</code>: a newly published pack for that HS code and destination, a superseded extraction version, or a clearance-date drift past the recorded tolerance (C-3, OD-49). A prior verdict is never amended; a new record is appended.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- VIEW 3: Corrections ledger -->
+    <div id="view-corrections" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="panel-label">Corrections ledger — the v8.0 defect, the v8.1 condition, the stage that owns it</div>
+        <div class="scroll-x">
+          <table class="vt">
+            <thead><tr><th>ID</th><th>Sev</th><th>v8.0 said</th><th>v8.1 condition</th><th>Stage</th><th>OD</th></tr></thead>
+            <tbody id="corr-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="font-size:12px;color:var(--muted);">
+        P0 means a verdict could be wrong or a partition could leak; a P0 cannot be deferred to a later phase. P1 and P2 can be scheduled inside P2.
+      </div>
+    </div>
+
+    <!-- VIEW 4: Build sequence -->
+    <div id="view-build" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="panel-label">Build sequence — what to update, in what order, and the gate</div>
+        <div class="scroll-x">
+          <table class="vt">
+            <thead><tr><th>Phase</th><th>Work</th><th>Owner</th><th>Exit gate</th></tr></thead>
+            <tbody id="build-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="panel-label">The eleven edits (U-1 … U-11)</div>
+        <div class="scroll-x">
+          <table class="vt">
+            <thead><tr><th>#</th><th>Artefact</th><th>The edit</th><th>Owner</th></tr></thead>
+            <tbody id="edits-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="panel-label">Four decisions to mint before a pack can be signed</div>
+        <div class="scroll-x">
+          <table class="vt">
+            <thead><tr><th>ID</th><th>Decision</th><th>Blocks</th></tr></thead>
+            <tbody id="od-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="font-size:12px;color:var(--amber);">
+        Until OD-47…OD-50 are signed and D-1, D-2, D-3 are minted, every stage below stage 06 is a rehearsal. The pipeline can run; it cannot release.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      valid: {
+        id: "valid",
+        label: "Signed pack, clean chain",
+        verdict: "PASS",
+        reason: "ALL_ANALYTES_WITHIN_PACK_LIMITS",
+        pillClass: "pill-pass",
+        nodeStatus: ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "OK", "RELEASED"],
+        summary: "Every attestation present, the seal id matches on the certificate, every field agrees across both extractors, and the pack resolved on the authenticated clearance date. Release signed by two key holders. The claim stays scoped to the analytes tested."
+      },
+      device_mint: {
+        id: "device_mint",
+        label: "Device claims its own H0",
+        verdict: "HOLD",
+        reason: "H0_NOT_MINTED_AT_INTAKE",
+        pillClass: "pill-hold",
+        nodeStatus: ["DEFECT", "SKIPPED", "HALTED", "SKIPPED", "SKIPPED", "SKIPPED", "SKIPPED", "SKIPPED", "SKIPPED"],
+        summary: "The envelope arrives carrying a root hash produced on the device. The gate mints its own H0 or refuses; it never adopts one. This is the v8.0 defect C-1 caught by code instead of by review."
+      },
+      seal_mismatch: {
+        id: "seal_mismatch",
+        label: "Seal id absent or mismatched",
+        verdict: "HOLD",
+        reason: "SEAL_CUSTODY_CHAIN_BROKEN",
+        pillClass: "pill-hold",
+        nodeStatus: ["OK", "OK", "OK", "BROKEN", "SKIPPED", "SKIPPED", "SKIPPED", "SKIPPED", "SKIPPED"],
+        summary: "The certificate carries no seal id, or one that does not match the terminal custody link. Adjudication stops before the parse: a number without a sample is not evidence about a lot."
+      },
+      extract_conflict: {
+        id: "extract_conflict",
+        label: "Extractors disagree on one field",
+        verdict: "HOLD",
+        reason: "CONFLICT_ESCALATE",
+        pillClass: "pill-hold",
+        nodeStatus: ["OK", "OK", "OK", "OK", "CONFLICT", "SKIPPED", "SKIPPED", "SKIPPED", "SKIPPED"],
+        summary: "Values agree on every field except one analyte, where the units differ. Per-field agreement replaces the whole-document match claim; the residual difference escalates to a human who must re-extract from the locked original."
+      },
+      drift: {
+        id: "drift",
+        label: "Clearance date drifts past tolerance",
+        verdict: "REEVALUATION_REQUIRED",
+        reason: "CLEARANCE_DATE_DRIFT",
+        pillClass: "pill-hold",
+        nodeStatus: ["OK", "OK", "OK", "OK", "OK", "DRIFT", "SKIPPED", "SKIPPED", "SKIPPED"],
+        summary: "The shipment slips and the authenticated clearance assertion moves outside its recorded tolerance, so a different pack becomes effective. The prior verdict is not amended; a new record is created against the pack now in force."
+      },
+      above_limit: {
+        id: "above_limit",
+        label: "Result above the pack limit",
+        verdict: "BLOCKED",
+        reason: "LIMIT_EXCEEDED",
+        pillClass: "pill-blocked",
+        nodeStatus: ["OK", "OK", "OK", "OK", "OK", "OK", "EXCEEDED", "BLOCKED_RELEASE", "SKIPPED"],
+        summary: "The measured value exceeds the limit in the pack effective on the clearance date. BLOCKED is terminal: no override, no re-sign, no human discretion on a borderline result. A fresh accredited re-test on a newly sealed sample is the exit path."
+      },
+      key_collapse: {
+        id: "key_collapse",
+        label: "One human holds all three keys",
+        verdict: "HOLD",
+        reason: "RELEASE_KEY_SEPARATION_FAILED",
+        pillClass: "pill-hold",
+        nodeStatus: ["OK", "OK", "OK", "OK", "OK", "OK", "OK", "REFUSED", "SKIPPED"],
+        summary: "A verdict is ready and one holder can sign it alone. The release verifier refuses, because separation of vault, pack signing and release is the control, not the paperwork. This is the state the system is in today."
+      }
+    };
+
+    const STAGES = [
+      {
+        step: "01",
+        zone: "ZONE L • SAMPLER + NODE 4",
+        owner: "Independent sampler & Pareekshith",
+        title: "Sealed sampling",
+        crypto: "env = Sign_device(canon_v1(plan, seal, place, time))",
+        desc: "An independent sampler on the signed allow-list draws the composite sample under a published plan and applies a numbered seal. The app emits a signed capture envelope and stops there: it holds no key that can mint a root hash, so a falsified device produces a falsifiable envelope instead of a plausible H0. This is correction C-1, and it is why the gate in stage 03 is a separate stage rather than a line in the sampler.",
+        inputs: ["Signed sampling plan, tagged POLICY", "Sampler identity token from the allow-list", "Seal id, coordinates, device clock and server time", "Numbered tamper-evident seal"],
+        output: "Signed capture envelope",
+        fail: "no allow-listed sampler, no signed plan, or a device clock outside the server window"
+      },
+      {
+        step: "02",
+        zone: "ZONE L • NODE 4",
+        owner: "Pareekshith",
+        title: "Screen and enrolment",
+        crypto: "assertion = Sign_ZoneL(entity, list_versions, t_valid)",
+        desc: "Sanctions and registry screening runs against a named list version, and the device that will submit envelopes is enrolled to a sampler identity. Identity resolution is deterministic before any fuzzy candidate matching. Zone L holds the names; Zone C receives tokens and the screening result, never the identity behind them.",
+        inputs: ["Entity registration set (GSTIN, IEC, EORI, LEI)", "Named sanctions list versions", "Device enrolment record"],
+        output: "CounterpartyAssertion with TTL + enrolled key",
+        fail: "an expired assertion, an unresolved identity, or an unenrolled device submitting an envelope"
+      },
+      {
+        step: "03",
+        zone: "ZONE R • INTAKE GATE",
+        owner: "Manohar MN",
+        title: "Intake Gate mints H0",
+        crypto: "H0 = SHA-256(canon_v1(5 attestations, both timestamps))",
+        desc: "The gate verifies the device signature, re-stamps server UTC, and mints H0 from five attestations: plan, sampler, seal, place, time. Flat concatenation is replaced by a length-prefixed canonical form, so a shifted field cannot collide into the same digest (C-2). H0 exists for the first time on a machine Node 0 controls, and every later link descends from it.",
+        inputs: ["Signed capture envelope", "Enrolled device public key", "Plan and allow-list snapshot"],
+        output: "H0 + attestation record",
+        fail: "any attestation missing, duplicated or out of order, or a second H0 attempted for the same seal"
+      },
+      {
+        step: "04",
+        zone: "ZONE L • NODE 4",
+        owner: "Pareekshith",
+        title: "Custody chain",
+        crypto: "Hn = SHA-256(canon_v1(event) || H(n-1))",
+        desc: "Each physical transfer appends one link: who held it, where, when, and the seal condition at the boundary. The lab photographs the intact seal before opening it and prints the seal id on the certificate of analysis. The seal id on the certificate is the anchor that makes the report evidence about a sample rather than evidence about a document.",
+        inputs: ["Waybill and courier record", "Intact-seal photograph at receipt", "Seal id printed on the certificate"],
+        output: "Chain Hn with a terminal link at the lab",
+        fail: "the seal id on the certificate differs from the chain, or a link is missing or out of order"
+      },
+      {
+        step: "05",
+        zone: "ZONE C • NODE 5",
+        owner: "Rakshith Sindhe E",
+        title: "WORM lock and extraction",
+        crypto: "record = (method, version, field, value, unit, comparator, agreement)",
+        desc: "The raw certificate is locked in Object Lock before anything reads it, so the parse cannot precede custody. Authenticity is graded A to D, with grade D forcing a hold. Two extractors run and agreement is decided per field on value, unit and comparator (C-4). A residual difference escalates; it is never averaged and the lower value never wins. The ExtractionRecord is what lets a replay cover extraction and not merely comparison (C-6).",
+        inputs: ["Raw certificate PDF under Object Lock", "Extractor A output and version", "Extractor B output and version", "Analyte and unit allow-list"],
+        output: "ExtractionRecord + canonical analytes",
+        fail: "any field where value, unit or comparator disagrees, or an authenticity grade of D"
+      },
+      {
+        step: "06",
+        zone: "ZONE C • NODE 2",
+        owner: "Trisha JM",
+        title: "Pack on authenticated date",
+        crypto: "resolve(destination, hs_code, t_clearance) → pack_hash",
+        desc: "The engine selects the pack effective on the clearance date, and the date is itself an authenticated, digest-backed assertion with a recorded tolerance, not an input typed by whoever wants a favourable pack (C-3). Destination regime and HS code resolve first. Limits come from Regulation (EC) 396/2005; Regulation (EU) 2019/1793 is an increased-checks list and sets none of them (C-7).",
+        inputs: ["Destination regime and HS code", "Clearance-date assertion with digest", "Signed pack registry"],
+        output: "Resolved pack hash + effective window",
+        fail: "no pack effective on that date, an unsigned pack, or a clearance assertion without a digest"
+      },
+      {
+        step: "07",
+        zone: "ZONE C • NODES 5 & 2",
+        owner: "Rakshith Sindhe E & Trisha JM",
+        title: "Verdict evaluation",
+        crypto: "compare(measured, limit, rule_type) → outcome + reason_code",
+        desc: "One table, Python Decimal, generated from the signed pack. Values are compared as reported; measurement uncertainty is recorded and never netted against the limit, per ILAC G8 framing (C-8). Four states, not two: non-detect, below limit of quantification, equal, present. Each reason code declares whether it rests on a named instrument or on our own sampling policy, and the bundle prints which (OD-45).",
+        inputs: ["Canonical analyte set", "Resolved pack", "Rule-type dimension"],
+        output: "Verdict + reason codes + rule hash",
+        fail: "a required analyte is absent, a unit cannot be converted, or the pack is expired. Above limit is terminal BLOCKED"
+      },
+      {
+        step: "08",
+        zone: "ZONE R • NODE 0",
+        owner: "Manohar MN + Named Deputy",
+        title: "Dual release, three keys",
+        crypto: "Ed25519(release_key) over (verdict_hash || manifest_hash)",
+        desc: "Release is refused by code unless vault custody, pack signing and release are held as three separate key classes, which is what OD-01 requires and what v8.0 drew as one human (C-5). Any squad member can pull the kill switch; two named holders clear it after a documented root cause. A verdict is never amended: a new sample or a new pack creates a new append-only record.",
+        inputs: ["Verdict record", "Manifest hash", "Two hardware-backed signatures"],
+        output: "Released verdict record",
+        fail: "one signature, one key class, a pulled kill switch, or an amendment to a prior verdict"
+      },
+      {
+        step: "09",
+        zone: "ZONE C • NODE 6",
+        owner: "Sayed Abdul Rahman",
+        title: "Bundle and verifier",
+        crypto: "RFC 3161(bundle_hash) + published Ed25519 key",
+        desc: "The bundle carries the verdict, the manifest, the extracted values, the extraction method and its version, the pack hash and the sealed-sample binding, so a replay covers extraction as well as evaluation. A third party verifies it against the published key and the timestamp anchor without our servers in the path. The claim string names what is not proven: that the sample represented the whole lot.",
+        inputs: ["Verdict record and manifest", "ExtractionRecord", "Published verification key"],
+        output: "Bundle (PDF + JSON + manifest) + /verify/&lt;deal_token&gt;",
+        fail: "an unpublished key, a missing extraction record, or any disagreement between the PDF and the JSON"
+      }
+    ];
+
+    const TOPO_NODES = {
+      "Node 0": {
+        title: "Node 0 • Root control plane",
+        zone: "Zone R (invictus-node0)",
+        owner: "Manohar MN (ELITE-MANU)",
+        items: [
+          "Encrypted mapping from real legal identity to SUP- / BUY- / CHA- tokens",
+          "Signs and publishes effective-dated packs; the registry is the source of every limit",
+          "Kill switch: anyone pulls, two named holders clear after a documented root cause",
+          "v8.1 correction: vault custody, pack signing and release are three key classes (C-5). OD-01 is RATIFIED-PHASE1 and unimplemented, so all three resolve to one human today — the largest open control gap."
+        ]
+      },
+      "Aegis": {
+        title: "Aegis • AI chief of staff",
+        zone: "Zone R (read-only MCP)",
+        owner: "AEGIS",
+        items: [
+          "Reads the rule registry and the deal graph through typed read-only endpoints",
+          "Drafts, audits, specifies and prepares PRs; refuses a non-compliant instruction",
+          "Never signs a pack, issues or alters a verdict, clears a HOLD, touches the vault, pulls the kill switch, or merges its own PR",
+          "Runs cloud-side, so it sees no live names, certificates or prices; it works on schemas, specs and synthetic fixtures"
+        ]
+      },
+      "Bhavana": {
+        title: "Bhavana • Commercial originator & ops bridge",
+        zone: "Zone L (blue browser) + Zone C (green browser)",
+        owner: "Bhavana S Yadgir",
+        items: [
+          "Blue browser: discovers buyers, runs outreach, triggers the lab channel and the sample",
+          "Green browser: collects CHA and lab quotes as LAB-XXX and CHA-XXX tokens",
+          "Two browsers, two profiles, no shared clipboard and no shared download folder; a pasted name into green is a partition breach",
+          "v8.1 correction: the rule is stated with the OD-25 exception, so own-entity identity and published aggregates are not treated as leaks"
+        ]
+      },
+      "Node 1": {
+        title: "Node 1 • Ingest vault & inbound firewall",
+        zone: "Zone L (invictus-left)",
+        owner: "Pareekshith",
+        items: [
+          "Authenticated ingest with strict schema validation before any counterparty record is written",
+          "Recursive commercial-figure quarantine: a price in a filename or a column header is still a price",
+          "Enforces the Zone L allow-list at the boundary, so nothing depends on a later sweep"
+        ]
+      },
+      "Node 3": {
+        title: "Node 3 • Directory & regulatory extractor",
+        zone: "Zone L (invictus-left)",
+        owner: "Thanushree M N",
+        items: [
+          "Reads registries and published guidance; stores immutable DOM snapshots with a verbatim quote proof",
+          "Treats scraped pages as data, never as instructions; injected text cannot become a rule",
+          "v8.1 correction: snapshots move to persistent storage (C-9). On an ephemeral disk every citation dies at redeploy while the document keeps claiming it is retrievable."
+        ]
+      },
+      "Node 4": {
+        title: "Node 4 • Counterparty memory, sanctions & device ingress",
+        zone: "Zone L (invictus-left)",
+        owner: "Pareekshith",
+        items: [
+          "Deterministic identity resolution before any fuzzy candidate matching",
+          "Screens against named list versions and stores the version with the assertion, so a replay can tell what was screened",
+          "v8.1 addition: enrols sampler devices and accepts signed capture envelopes, which is how a field device enters without holding a minting key",
+          "Emits time-bounded assertions; expiry forces HOLD rather than silent reuse"
+        ]
+      },
+      "Node 5": {
+        title: "Node 5 • Evidence custody & rule evaluation",
+        zone: "Zone C (invictus-right)",
+        owner: "Rakshith Sindhe E",
+        items: [
+          "Locks the raw certificate in Object Lock before a parser runs, so no reading precedes custody",
+          "Grades authenticity A to D, with grade D forcing a hold",
+          "v8.1 correction: two extractors produce an ExtractionRecord with method, version and per-field comparators; disagreement escalates and is never averaged (C-4, OD-50)",
+          "Evaluates four states: non-detect, below limit of quantification, equal, present"
+        ]
+      },
+      "Node 2": {
+        title: "Node 2 • Governance gate & signed ledger",
+        zone: "Zone C (invictus-right)",
+        owner: "Trisha JM",
+        items: [
+          "Enforces uniqueness on the seal set, so one sample cannot produce two verdicts",
+          "v8.1 correction: resolves the pack on an authenticated clearance assertion and records the assertion digest (C-3, OD-49)",
+          "Validates pack hashes and signs deal-graph transitions with Ed25519 keys",
+          "Anchors ledger roots to an external timestamp authority on a schedule"
+        ]
+      },
+      "Node 6": {
+        title: "Node 6 • Timers, port telemetry & public verifier",
+        zone: "Zone C (invictus-right)",
+        owner: "Sayed Abdul Rahman",
+        items: [
+          "Deadline ladder for expiry, latest shipment, cut-offs and free time",
+          "v8.1 correction: the MT700 is parsed in the Node-0 enclave and only a tokenised operational summary enters Zone C (OD-40)",
+          "Serves /verify/&lt;deal_token&gt; with an allow-list of fields and rate limiting; a bundle verifies offline against a published key"
+        ]
+      }
+    };
+
+    let activeStage = 0;
+    let scenarioKey = "valid";
+    let selectedTopo = "Node 0";
+    let activeTab = "pipeline";
+
+    function statusClass(status) {
+      if (["OK", "RELEASED"].includes(status)) return "pill-pass";
+      if (["BROKEN", "CONFLICT", "HALTED", "AWAITING_HUMAN", "DEFECT", "DRIFT", "REFUSED"].includes(status)) return "pill-hold";
+      if (["EXCEEDED", "BLOCKED_LOT", "BLOCKED_RELEASE"].includes(status)) return "pill-blocked";
+      return "pill-muted";
+    }
+
+    function segmentColor(status) {
+      if (["OK", "RELEASED"].includes(status)) return "#34d399";
+      if (["BROKEN", "CONFLICT", "HALTED", "AWAITING_HUMAN", "DEFECT", "DRIFT", "REFUSED"].includes(status)) return "#fbbf24";
+      if (["EXCEEDED", "BLOCKED_LOT", "BLOCKED_RELEASE"].includes(status)) return "#fb7185";
+      return "#475569";
+    }
+
+    function renderPipeline() {
+      const scenario = SCENARIOS[scenarioKey];
+
+      // Scenario buttons
+      document.getElementById("scenario-buttons").innerHTML = Object.values(SCENARIOS).map(s => `
+        <button class="scenario-btn ${scenarioKey === s.id ? "active" : ""}" onclick="setScenario('${s.id}')">
+          ${s.label}
+        </button>
+      `).join("");
+
+      // Verdict banner
+      document.getElementById("verdict-banner").innerHTML = `
+        <div class="verdict-left">
+          <span class="verdict-pill ${scenario.pillClass}">VERDICT: ${scenario.verdict}</span>
+          <div>
+            <div class="reason-line mono">REASON_CODE: <span>${scenario.reason}</span></div>
+            <p class="summary-text">${scenario.summary}</p>
+          </div>
+        </div>
+        <div class="mono" style="font-size:12px;color:var(--dim);">FAIL-CLOSED GATE ACTIVE</div>
+      `;
+
+      const centers = [];
+      const nStages = STAGES.length;
+      for (let k = 0; k < nStages; k++) centers.push(1560 * (k + 0.5) / nStages);
+      let svgHtml = `<defs>
+        <marker id="flowArrowOk" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#34d399"/></marker>
+        <marker id="flowArrowWarn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#fbbf24"/></marker>
+        <marker id="flowArrowBad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#fb7185"/></marker>
+        <marker id="flowArrowDim" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/></marker>
+      </defs>`;
+
+      for (let i = 0; i < STAGES.length - 1; i++) {
+        const nextStatus = scenario.nodeStatus[i + 1];
+        const col = segmentColor(nextStatus);
+        const isHalted = ["SKIPPED", "HALTED", "BLOCKED_RELEASE", "BLOCKED_LOT", "AWAITING_HUMAN"].includes(nextStatus);
+        const marker = col === "#34d399" ? "flowArrowOk" : col === "#fbbf24" ? "flowArrowWarn" : col === "#fb7185" ? "flowArrowBad" : "flowArrowDim";
+        svgHtml += `
+          <line x1="${centers[i] + 22}" y1="36" x2="${centers[i+1] - 26}" y2="36"
+            stroke="${col}" stroke-width="2.5"
+            class="${isHalted ? "" : "flow-line"}"
+            ${isHalted ? 'stroke-dasharray="3 5" opacity="0.55"' : ''}
+            marker-end="url(#${marker})" />
+        `;
+      }
+
+      centers.forEach((cx, idx) => {
+        const st = scenario.nodeStatus[idx];
+        const col = segmentColor(st);
+        const isSel = idx === activeStage;
+        svgHtml += `
+          <g style="cursor:pointer;" onclick="setStage(${idx})">
+            <circle cx="${cx}" cy="36" r="${isSel ? 17 : 14}" fill="#090f1d" stroke="${col}" stroke-width="${isSel ? 3 : 2}" />
+            <text x="${cx}" y="40" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" class="mono">${STAGES[idx].step}</text>
+          </g>
+        `;
+      });
+      document.getElementById("pipeline-svg").innerHTML = svgHtml;
+
+      document.getElementById("stages-row").innerHTML = STAGES.map((st, idx) => {
+        const badge = scenario.nodeStatus[idx];
+        return `
+          <button class="stage-card ${activeStage === idx ? "selected" : ""}" onclick="setStage(${idx})">
+            <div>
+              <div class="stage-top">
+                <span class="stage-step mono">STAGE ${st.step}</span>
+                <span class="status-mini mono ${statusClass(badge)}">${badge}</span>
+              </div>
+              <div class="stage-zone mono" style="margin-top:6px;">${st.zone}</div>
+              <div class="stage-owner mono">Owner: ${st.owner}</div>
+              <div class="stage-title">${st.title}</div>
+            </div>
+            <div class="stage-crypto mono">${st.crypto}</div>
+          </button>
+        `;
+      }).join("");
+
+      const sel = STAGES[activeStage];
+      const selStatus = scenario.nodeStatus[activeStage];
+      document.getElementById("stage-inspector").innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--sky);font-weight:700;">STAGE ${sel.step} INSPECTOR • ${sel.zone}</div>
+            <div style="font-size:18px;font-weight:700;color:#f8fafc;margin-top:2px;">${sel.title}</div>
+            <div class="mono" style="font-size:12px;color:var(--violet);margin-top:3px;">Squad Owner: ${sel.owner}</div>
+          </div>
+          <span class="verdict-pill mono ${statusClass(selStatus)}">NODE STATE: ${selStatus}</span>
+        </div>
+        <div class="inspector-grid">
+          <div class="panel-box">
+            <div class="panel-label">Execution Mechanism</div>
+            <p style="margin:0 0 10px;font-size:13px;color:#cbd5e1;">${sel.desc}</p>
+            <div class="stage-crypto mono">INVARIANT: ${sel.crypto}</div>
+          </div>
+          <div class="panel-box">
+            <div class="panel-label">Verified Inputs</div>
+            <ul class="io-list">
+              ${sel.inputs.map(x => `<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="panel-box">
+            <div class="panel-label">Cryptographic Output</div>
+            <div class="mono" style="font-size:13px;color:var(--emerald);font-weight:700;padding:10px;border-radius:8px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);">
+              ${sel.output}
+            </div>
+            <div class="fail-note"><b>Fails closed:</b> ${sel.fail}.</div>
+            <div style="margin-top:9px;font-size:11.5px;color:var(--dim);">
+              No model holds verdict authority. A missing proof or a hash discrepancy routes to <span class="mono" style="color:var(--amber);">HOLD</span>.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopologyInspector() {
+      const node = TOPO_NODES[selectedTopo];
+      Object.keys(TOPO_NODES).forEach(k => {
+        const elL = document.getElementById("box-" + k + "-L");
+        const elC = document.getElementById("box-" + k + "-C");
+        const el = document.getElementById("box-" + k);
+        
+        if (elL) elL.setAttribute("stroke-width", k === selectedTopo ? "3" : "1.5");
+        if (elC) elC.setAttribute("stroke-width", k === selectedTopo ? "3" : "1.5");
+        if (el) el.setAttribute("stroke-width", k === selectedTopo ? "3" : "1.5");
+      });
+
+      document.getElementById("topo-inspector").innerHTML = `
+        <div class="panel-label">Selected Node Inspector (${node.zone})</div>
+        <div style="font-size:17px;font-weight:700;color:#f8fafc;">${node.title}</div>
+        <div class="mono" style="font-size:12px;color:var(--sky);margin:4px 0 12px;">Owner: ${node.owner}</div>
+        <ul class="io-list">
+          ${node.items.map(i => `<li>${i}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function setScenario(key) {
+      scenarioKey = key;
+      renderPipeline();
+    }
+
+    function setStage(idx) {
+      activeStage = idx;
+      renderPipeline();
+    }
+
+    function selectTopoNode(name) {
+      selectedTopo = name;
+      renderTopologyInspector();
+    }
+
+    function inspectFromRoster(name) {
+      switchTab("topology");
+      selectTopoNode(name);
+      document.getElementById("view-topology").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const CORRECTIONS = [
+      ["C-1","P0","Sampler mints the origin root hash","Intake Gate mints H0 from a signed envelope; the device holds no minting key","03","OD-47"],
+      ["C-2","P0","H0 = SHA-256(lot · GPS · UTC · photo), flat concatenation","Canonical length-prefixed struct over five attestations, both timestamps inside","03","OD-47"],
+      ["C-3","P0","Clearance date is an engine input","Authenticated digest-backed assertion with a tolerance; drift sets re-evaluation","06","OD-49"],
+      ["C-4","P0","Two parsers must agree on the whole document","Per-field agreement on value, unit and comparator; residual difference escalates","05","OD-50"],
+      ["C-5","P0","Node 0 holds vault, signing and release keys","Three key classes, three holders, hardware-backed; release refused without separation","08","OD-01"],
+      ["C-6","P1","Bundle carries verdict and manifest","Bundle also carries extracted values, extraction method and version","09","OD-43"],
+      ["C-7","P1","Limits read from Regulation (EU) 2019/1793","Limits come from Regulation (EC) 396/2005; 2019/1793 is an increased-checks list","06","—"],
+      ["C-8","P1","No measurement-uncertainty rule","Compared as reported, uncertainty recorded and never netted, per ILAC G8 framing","07","—"],
+      ["C-9","P1","Eight nodes, seven numbered","Roster of seven, stable number each, no implied eighth","—","—"],
+      ["C-10","P2","Stage 01 owner list contradicts the swimlane","One owner per stage: the party who can stop the lot","01","—"],
+      ["C-11","P2","Canary quarantine with no appeal","Scope, duration and appeal path published; each hit logged as an incident","Firewall","—"],
+      ["C-12","P0","PDF names live counterparties","Names redacted before circulation; identity stays in Zone L","—","OD-46"]
+    ];
+
+    const BUILD = [
+      ["P0","Sign D-1 commodity, D-2 destination, D-3 rule source into the register. One corridor, one HS code, no code written.","Manohar MN","A pack can be named"],
+      ["P1","Stages 01–04 with no verdict: envelope, enrolment, H0 minted at the gate, custody chain. Two lots, paper and code in parallel.","Pareekshith","H0 reproducible from a stored envelope"],
+      ["P2","Stages 05–07: WORM lock, per-field extraction with version, pack resolution, verdict table with statutory and policy reason codes.","Rakshith Sindhe E","Verdict replays from the bundle alone"],
+      ["P3","Stages 08–09: separate the three key classes, dual release, bundle, published key, timestamp anchor, verifier page.","Manohar MN + Sayed","A stranger verifies without our servers"],
+      ["P4","Durability and adversarial pass: persistent storage, kill-switch drill, quarantine appeal exercised, two-tenant isolation, foreign-origin rejection.","Trisha JM","All twelve acceptance tests green"]
+    ];
+
+    const EDITS = [
+      ["U-1","governance/OD_REGISTER.md","Mint D-1, D-2, D-3, then OD-47 to OD-50. Nothing else starts until this exists.","Manohar MN"],
+      ["U-2","2D architecture v8.0","Replace the stage-01 formula and owner; relabel five stages as nine; drop the eighth-node claim; replace the whole-document parser rule.","Manohar MN"],
+      ["U-3","Adjudication/LOT_BINDING_SPEC_v1","Add the capture-envelope section and the canonical H0 form; state that the app mints nothing.","Manohar MN"],
+      ["U-4","invictus-contracts/models/","Add extraction_record, clearance_date_assertion and key_class to the five objects.","Trisha JM"],
+      ["U-5","verdict.py","Implement four-state evaluation, the statutory and policy reason split, and the uncertainty field.","Rakshith Sindhe E"],
+      ["U-6","pack registry","Store the citation per rule and a marker where no statute exists (OD-45).","Trisha JM"],
+      ["U-7","verdict bundle template","Print extraction method and version, pack hash, assertion digest, policy versus statutory reason, related-party disclosure.","Rakshith Sindhe E"],
+      ["U-8","/verify and methodology page","Publish the verification key, the timestamp anchor, the sampling plan and the replay instructions.","Sayed Abdul Rahman"],
+      ["U-9","quarantine runbook","Publish scope, duration and appeal path; log every hit as an incident.","Pareekshith"],
+      ["U-10","Node 3 storage","Move DOM snapshots and audit records to persistent storage before any citation is used.","Thanushree M N"],
+      ["U-11","outbound pack checklist","Add the vocabulary sweep and the name-redaction sweep before anything leaves (OD-38, OD-46).","AEGIS drafts, Node 0 signs"]
+    ];
+
+    const ODS = [
+      ["OD-47","H0 is minted at the Intake Gate by the server from the signed capture envelope. No field device mints a root hash; field order fixed in the schema.","Every LOT verdict"],
+      ["OD-48","The surveyor app is a Zone L client entering through Node 4. It emits a signed envelope only; names, coordinates and photographs stay in Zone L.","Stages 01–02"],
+      ["OD-49","The clearance date is an authenticated, digest-backed assertion with a tolerance; drift or a superseded pack sets REEVALUATION_REQUIRED.","Stage 06"],
+      ["OD-50","The extraction record carries method, version, per-field comparator and agreement result; a residual difference escalates and never averages.","Stage 05"]
+    ];
+
+    function renderCorrections() {
+      document.getElementById("corr-body").innerHTML = CORRECTIONS.map(c => `
+        <tr>
+          <td class="id mono">${c[0]}</td>
+          <td><span class="sev sev-${c[1].toLowerCase()}">${c[1]}</span></td>
+          <td style="color:#94a3b8">${c[2]}</td>
+          <td style="color:#e2e8f0">${c[3]}</td>
+          <td class="mono" style="color:#a78bfa">${c[4]}</td>
+          <td class="mono" style="color:#22d3ee;font-size:10.5px">${c[5]}</td>
+        </tr>`).join("");
+    }
+
+    function renderBuild() {
+      document.getElementById("build-body").innerHTML = BUILD.map(b => `
+        <tr><td class="id mono">${b[0]}</td><td style="color:#cbd5e1">${b[1]}</td>
+        <td class="mono" style="color:#a78bfa">${b[2]}</td><td class="gate">${b[3]}</td></tr>`).join("");
+      document.getElementById("edits-body").innerHTML = EDITS.map(e => `
+        <tr><td class="id mono">${e[0]}</td><td class="mono" style="color:#e2e8f0">${e[1]}</td>
+        <td style="color:#cbd5e1">${e[2]}</td><td class="mono" style="color:#a78bfa">${e[3]}</td></tr>`).join("");
+      document.getElementById("od-body").innerHTML = ODS.map(o => `
+        <tr><td class="id mono">${o[0]}</td><td style="color:#cbd5e1">${o[1]}</td>
+        <td class="mono" style="color:#fbbf24">${o[2]}</td></tr>`).join("");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["pipeline", "topology", "corrections", "build"].forEach(k => {
+        const v = document.getElementById("view-" + k);
+        const b = document.getElementById("tab-" + k);
+        if (v) v.classList.toggle("hidden", k !== tab);
+        if (b) b.classList.toggle("active", k === tab);
+      });
+    }
+
+    function escXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function buildExportSVG() {
+      if (activeTab === "topology") {
+        const topo = document.getElementById("topology-svg");
+        const clone = topo.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("width", "1120");
+        clone.setAttribute("height", "620");
+        clone.setAttribute("viewBox", "0 -40 1120 620");
+        const header = `
+          <rect x="0" y="-40" width="1120" height="620" fill="#070b14"/>
+          <style>.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;} text{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;}</style>
+          <text x="20" y="-12" fill="#f8fafc" font-size="15" font-weight="700">INVICTUS-CORE v8.1 — Zone Partitioning &amp; Seven-Node Topology</text>
+          <text x="1100" y="-12" text-anchor="end" fill="#38bdf8" font-size="11" class="mono">CORRIDOR_01: IN -&gt; EU/GB/NI</text>
+        `;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 -40 1120 620">${header}${clone.innerHTML}</svg>`;
+      }
+
+      const s = SCENARIOS[scenarioKey];
+      const vCol = s.verdict === "PASS" ? "#34d399" : s.verdict === "HOLD" ? "#fbbf24" : "#fb7185";
+      let body = `
+        <rect x="0" y="0" width="1560" height="370" fill="#070b14"/>
+        <style>.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;} text{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;}</style>
+        <text x="24" y="34" fill="#f8fafc" font-size="17" font-weight="700">INVICTUS-CORE v8.1 — Nine-Stage Adjudication Architecture</text>
+        <text x="24" y="54" fill="#94a3b8" font-size="12">Governing Law: "AI assists, deterministic code verifies, evidence proves, humans release."</text>
+        <rect x="24" y="70" width="1092" height="44" rx="8" fill="#0d1424" stroke="#1e293b"/>
+        <rect x="36" y="80" width="128" height="24" rx="5" fill="#090f1d" stroke="${vCol}"/>
+        <text x="100" y="96" text-anchor="middle" fill="${vCol}" font-size="11" font-weight="700" class="mono">VERDICT: ${escXml(s.verdict)}</text>
+        <text x="180" y="96" fill="#e2e8f0" font-size="11" class="mono">${escXml(s.reason)} — ${escXml(s.label)}</text>
+        <defs>
+          <marker id="ex-ok" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#34d399"/></marker>
+          <marker id="ex-warn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#fbbf24"/></marker>
+          <marker id="ex-bad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#fb7185"/></marker>
+          <marker id="ex-dim" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/></marker>
+        </defs>
+      `;
+
+      const boxW = 150;
+      const gap = 12;
+      const startX = 24;
+      for (let i = 0; i < STAGES.length - 1; i++) {
+        const x1 = startX + i * (boxW + gap) + boxW;
+        const x2 = x1 + gap - 3;
+        const nextSt = s.nodeStatus[i + 1];
+        const col = segmentColor(nextSt);
+        const mk = col === "#34d399" ? "ex-ok" : col === "#fbbf24" ? "ex-warn" : col === "#fb7185" ? "ex-bad" : "ex-dim";
+        body += `<line x1="${x1}" y1="224" x2="${x2}" y2="224" stroke="${col}" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#${mk})"/>`;
+      }
+
+      STAGES.forEach((st, idx) => {
+        const x = startX + idx * (boxW + gap);
+        const status = s.nodeStatus[idx];
+        const col = segmentColor(status);
+        body += `
+          <rect x="${x}" y="132" width="${boxW}" height="206" rx="10" fill="#0d1424" stroke="${col}" stroke-width="1.5"/>
+          <text x="${x + 12}" y="154" fill="#38bdf8" font-size="11" font-weight="700" class="mono">STAGE ${st.step}</text>
+          <rect x="${x + boxW - 96}" y="140" width="84" height="19" rx="4" fill="#090f1d" stroke="${col}"/>
+          <text x="${x + boxW - 54}" y="153" text-anchor="middle" fill="${col}" font-size="10" font-weight="700" class="mono">${escXml(status)}</text>
+          <text x="${x + 12}" y="174" fill="#64748b" font-size="9" class="mono">${escXml(st.zone.slice(0, 24))}</text>
+          <text x="${x + 12}" y="190" fill="#a78bfa" font-size="9.5" font-weight="700" class="mono">${escXml(st.owner.slice(0, 22))}</text>
+          <text x="${x + 12}" y="212" fill="#f8fafc" font-size="13" font-weight="700">${escXml(st.title.slice(0, 18))}</text>
+          <text x="${x + 12}" y="227" fill="#94a3b8" font-size="11">${escXml(st.title.slice(18, 34))}</text>
+          <rect x="${x + 12}" y="242" width="${boxW - 24}" height="46" rx="6" fill="#090f1d" stroke="#1e293b"/>
+          <text x="${x + 18}" y="260" fill="#22d3ee" font-size="9.5" class="mono">${escXml(st.crypto.slice(0, 22))}</text>
+          <text x="${x + 18}" y="276" fill="#22d3ee" font-size="9.5" class="mono">${escXml(st.crypto.slice(22, 44))}</text>
+          <text x="${x + 12}" y="314" fill="#34d399" font-size="11" font-weight="700" class="mono">OUT: ${escXml(String(st.output).slice(0, 22))}</text>
+        `;
+      });
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="370" viewBox="0 0 1560 370">${body}</svg>`;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadActiveSVG() {
+      const svgText = buildExportSVG();
+      const name = activeTab === "topology" ? "invictus-btree-topology-2d-v8.svg" : `invictus-evidence-pipeline-v8-${scenarioKey}.svg`;
+      triggerDownload(new Blob([svgText], { type: "image/svg+xml;charset=utf-8" }), name);
+    }
+
+    function downloadActivePNG() {
+      const svgText = buildExportSVG();
+      const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const scale = 2;
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((pngBlob) => {
+          const name = activeTab === "topology" ? "invictus-btree-topology-2d-v8.png" : `invictus-evidence-pipeline-v8-${scenarioKey}.png`;
+          triggerDownload(pngBlob, name);
+        }, "image/png");
+      };
+      img.src = url;
+    }
+
+    function downloadSelfHTML() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      triggerDownload(new Blob([html], { type: "text/html;charset=utf-8" }), "invictus-core-2d-architecture-v8.1.html");
+    }
+
+    renderPipeline();
+    renderTopologyInspector();
+    renderCorrections();
+    renderBuild();
+  </script>
+</body>
+</html>

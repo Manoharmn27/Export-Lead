@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>INVICTUS-CORE — Operating Model (2D)</title>
+<style>
+  :root{
+    --bg:#070B14; --panel:#0B1220; --panel2:#0E1626; --line:#1E293B; --line2:#273449;
+    --ink:#E2E8F0; --muted:#94A3B8; --dim:#64748B;
+    --amber:#F59E0B; --blue:#3B82F6; --emerald:#10B981; --cyan:#06B6D4; --rose:#EF4444; --violet:#8B5CF6;
+    --mono:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      linear-gradient(rgba(30,41,59,.25) 1px,transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg,rgba(30,41,59,.25) 1px,transparent 1px) 0 0/28px 28px,
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    font-size:14px; line-height:1.45;
+    padding:18px 18px 40px;
+  }
+  .wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+  /* ---------- header ---------- */
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    background:rgba(11,18,32,.92);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:34px;height:34px;border-radius:10px;border:1px solid rgba(245,158,11,.5);
+    background:rgba(245,158,11,.12);display:grid;place-items:center;flex:none}
+  h1{font-size:13px;letter-spacing:.14em;margin:0;font-weight:800}
+  .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px}
+  .tag{font-size:12px;color:#FDE68A;background:rgba(245,158,11,.10);
+    border:1px solid rgba(245,158,11,.28);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .keys{display:flex;gap:10px;font-family:var(--mono);font-size:10.5px}
+  .keys span{display:flex;align-items:center;gap:5px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+  /* ---------- section shell ---------- */
+  section{background:rgba(11,18,32,.88);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .head h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0;color:var(--amber);font-weight:800}
+  .head .hint{font-family:var(--mono);font-size:10px;color:var(--dim)}
+
+  /* ---------- control plane ---------- */
+  .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .card{border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:10px 12px;cursor:pointer;
+    transition:border-color .15s,transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-1px);border-color:var(--line2)}
+  .card.active{box-shadow:0 0 0 1px var(--amber) inset,0 0 18px rgba(245,158,11,.12)}
+  .card .who{font-weight:700;font-size:13px}
+  .card .role{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px}
+  .card .badge{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    border-radius:999px;padding:2px 7px;border:1px solid;display:inline-block;margin-top:8px}
+  .b-r{color:#FCA5A5;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.10)}
+  .b-a{color:#FDE68A;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10)}
+  .b-g{color:#6EE7B7;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.10)}
+
+  /* ---------- zones ---------- */
+  .zones{display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;gap:10px}
+  .zone{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(14,22,38,.6)}
+  .zone .zhead{display:flex;align-items:center;justify-content:space-between;gap:6px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;font-weight:700;padding-bottom:7px;
+    border-bottom:1px solid var(--line);margin-bottom:8px}
+  .z-l{border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.06)}
+  .z-l .zhead{color:#93C5FD;border-bottom-color:rgba(59,130,246,.28)}
+  .z-r{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.06)}
+  .z-r .zhead{color:#FCD34D;border-bottom-color:rgba(245,158,11,.28)}
+  .z-c{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.06)}
+  .z-c .zhead{color:#6EE7B7;border-bottom-color:rgba(16,185,129,.28)}
+  .z-g{border-color:rgba(6,182,212,.5);background:rgba(6,182,212,.07)}
+  .z-g .zhead{color:#67E8F9;border-bottom-color:rgba(6,182,212,.3)}
+  .touch{font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:999px;
+    border:1px solid var(--line2);color:var(--muted);font-weight:600}
+  .names{display:flex;flex-direction:column;gap:6px}
+  .nm{border:1px solid var(--line);border-radius:8px;background:rgba(7,11,20,.65);padding:6px 8px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:12px}
+  .nm:hover{border-color:var(--line2)}
+  .nm .id{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .nm.active{border-color:var(--amber);box-shadow:0 0 0 1px rgba(245,158,11,.5) inset}
+  .forb{font-size:10.5px;color:#FCA5A5;margin-top:8px;line-height:1.35}
+  .forb b{color:#F87171}
+  .gatebox{display:flex;flex-direction:column;gap:6px}
+  .gapline{font-family:var(--mono);font-size:10.5px;color:#A5F3FC;background:rgba(6,182,212,.08);
+    border:1px solid rgba(6,182,212,.25);border-radius:7px;padding:6px 8px;line-height:1.35}
+
+  /* ---------- flow ---------- */
+  .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:0;align-items:stretch}
+  .step{position:relative;border:1px solid var(--line);background:var(--panel2);border-radius:10px;
+    padding:9px 10px;margin-right:16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .step:last-child{margin-right:0}
+  .step:hover{border-color:var(--line2)}
+  .step.active{border-color:var(--amber);box-shadow:0 0 0 1px rgba(245,158,11,.45) inset}
+  .step:after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:1px;background:var(--line2)}
+  .step:before{content:"";position:absolute;right:-14px;top:calc(50% - 3px);width:6px;height:6px;
+    border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:rotate(45deg)}
+  .step:last-child:after,.step:last-child:before{display:none}
+  .step .n{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.1em}
+  .step .t{font-weight:700;font-size:12px;margin:2px 0 4px}
+  .step .d{font-size:10.5px;color:var(--muted);line-height:1.3}
+  .step .tag2{font-family:var(--mono);font-size:9px;color:var(--amber);margin-top:6px;display:block}
+  .s-in{border-color:rgba(59,130,246,.4)}
+  .s-core{border-color:rgba(139,92,246,.45)}
+  .s-out{border-color:rgba(16,185,129,.45)}
+
+  /* ---------- relay ---------- */
+  .relay{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+  .st{border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:8px;cursor:pointer;
+    transition:border-color .15s,box-shadow .15s}
+  .st:hover{border-color:var(--line2)}
+  .st.active{border-color:var(--emerald);box-shadow:0 0 0 1px rgba(16,185,129,.45) inset}
+  .st .g{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .st .g b{color:var(--rose)}
+  .st .s{font-weight:700;font-size:11.5px;margin-top:3px}
+  .st .o{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px}
+
+  /* ---------- detail ---------- */
+  .detail{background:rgba(7,11,20,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    min-height:118px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+  .detail h3{margin:0 0 4px;font-size:13.5px}
+  .detail .zone-tag{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.08em}
+  .detail p{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .detail ul{margin:4px 0 0;padding-left:16px;font-size:11.5px;color:#CBD5E1;line-height:1.55}
+  .detail li{margin:2px 0}
+  .kv{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:8px}
+  .kv b{color:var(--ink);font-weight:600}
+
+  /* ---------- state board ---------- */
+  .state{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .col{border:1px solid var(--line);border-radius:11px;padding:10px;background:rgba(14,22,38,.5)}
+  .col h4{margin:0 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .col.done h4{color:#6EE7B7} .col.now h4{color:#FCD34D} .col.next h4{color:#93C5FD}
+  .col ul{margin:0;padding-left:15px;font-size:11.5px;color:#CBD5E1;line-height:1.55}
+  .col li{margin:5px 0}
+  .col li b{color:#fff;font-weight:600}
+
+  /* ---------- footer ---------- */
+  footer{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(11,18,32,.9);
+    display:grid;grid-template-columns:1.4fr 1fr;gap:14px;font-size:12px}
+  .claim{font-family:var(--mono);font-size:11.5px;color:#FDE68A;line-height:1.6}
+  .ban{font-family:var(--mono);font-size:10.5px;color:#FCA5A5;line-height:1.6}
+  .note{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:8px;letter-spacing:.05em}
+
+  @media (max-width:1100px){
+    .zones{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr 1fr;row-gap:10px}
+    .relay{grid-template-columns:repeat(4,1fr)}
+    .ctrl{grid-template-columns:repeat(2,1fr)}
+    .detail{grid-template-columns:1fr}
+    .state{grid-template-columns:1fr}
+    footer{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .zones,.flow{grid-template-columns:1fr}
+    .relay{grid-template-columns:repeat(2,1fr)}
+    .step{margin-right:0}
+    .step:before,.step:after{display:none}
+  }
+  @media print{
+    body{background:#fff;color:#111;padding:0}
+    section,header,footer,.card,.zone,.step,.st,.col,.detail{background:#fff;border-color:#bbb}
+    .head h2{color:#000}.detail p,.step .d,.col ul{color:#333}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8">
+          <path d="M12 2 3 6v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V6l-9-4z"/>
+          <path d="m8.5 12 2.3 2.3L15.5 9.5" stroke="#10B981"/>
+        </svg>
+      </div>
+      <div>
+        <h1>INVICTUS-CORE — OPERATING MODEL</h1>
+        <div class="sub">Evidence adjudication layer · turmeric 0910 30 00 · India → UK / EU · v1.0 · 30 Nov 2026</div>
+      </div>
+    </div>
+    <div class="tag">AI assists · code verifies · evidence proves · humans release</div>
+    <div class="keys">
+      <span><i class="dot" style="background:#F59E0B"></i>R · keys</span>
+      <span><i class="dot" style="background:#3B82F6"></i>L · names</span>
+      <span><i class="dot" style="background:#10B981"></i>C · prices &amp; proof</span>
+    </div>
+  </header>
+
+  <!-- 1 · CONTROL PLANE -->
+  <section>
+    <div class="head">
+      <h2>1 · Control plane — who may do what</h2>
+      <span class="hint">click a card</span>
+    </div>
+    <div class="ctrl">
+      <div class="card" data-k="n0">
+        <div class="who">Manohar MN</div>
+        <div class="role">Node 0 · founder · exporter of record</div>
+        <div class="badge b-a">signs rule packs · one release key</div>
+      </div>
+      <div class="card" data-k="dep">
+        <div class="who">Sayed Abdul Rahman</div>
+        <div class="role">Deputy · Node 6 · timers &amp; /verify/</div>
+        <div class="badge b-a">co-signs R1 money · R2 title</div>
+      </div>
+      <div class="card" data-k="aegis">
+        <div class="who">AEGIS</div>
+        <div class="role">AI co-founder · read-only</div>
+        <div class="badge b-g">drafts &amp; audits · never signs</div>
+      </div>
+      <div class="card" data-k="kill">
+        <div class="who">Kill switch</div>
+        <div class="role">hardware keys · hardware release</div>
+        <div class="badge b-r">anyone pulls · two clear</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · ZONES -->
+  <section>
+    <div class="head">
+      <h2>2 · Partition — three rooms, one gate</h2>
+      <span class="hint">no name in C · no price in L</span>
+    </div>
+    <div class="zones">
+      <div class="zone z-l">
+        <div class="zhead"><span>ROOM L · NAMES</span><span class="touch">zero prices</span></div>
+        <div class="names">
+          <div class="nm" data-k="bhavana"><span>Bhavana S Yadgir</span><span class="id">L1/L2</span></div>
+          <div class="nm" data-k="thanu"><span>Thanushree M N</span><span class="id">N3</span></div>
+          <div class="nm" data-k="pareek"><span>Pareekshith</span><span class="id">N1/N4</span></div>
+        </div>
+        <div class="forb"><b>Forbidden:</b> quotes, margins, L/C amounts, currency digits — except published aggregate customs statistics.</div>
+      </div>
+
+      <div class="zone z-g">
+        <div class="zhead"><span>BOUNDARY</span><span class="touch">fail closed</span></div>
+        <div class="gatebox">
+          <div class="gapline">ALLOW-LIST REDACTION<br>real name → lock in Room R<br>emit <b>BUY-014</b> to Room C</div>
+          <div class="gapline">INTAKE GATE<br>hash → WORM Object Lock<br>tokenised derivative</div>
+          <div class="gapline">MT700 ENCLAVE<br>5 fields only enter Zone C<br>amount · ccy · expiry · terms · discrepancies</div>
+        </div>
+      </div>
+
+      <div class="zone z-c">
+        <div class="zhead"><span>ROOM C · PRICES &amp; PROOF</span><span class="touch">tokens only</span></div>
+        <div class="names">
+          <div class="nm" data-k="trisha"><span>Trisha JM</span><span class="id">N2 · ledger</span></div>
+          <div class="nm" data-k="raksh"><span>Rakshith Sindhe E</span><span class="id">N5 · checks</span></div>
+          <div class="nm" data-k="sayedc"><span>Sayed Abdul Rahman</span><span class="id">N6 · timers</span></div>
+          <div class="nm" data-k="verify"><span>Public verify page</span><span class="id">/verify/&lt;token&gt;</span></div>
+        </div>
+        <div class="forb"><b>Forbidden:</b> counterparty names, UBOs, emails, phones, tax/customs IDs. Own-entity identity is allowed.</div>
+      </div>
+
+      <div class="zone z-r">
+        <div class="zhead"><span>ROOM R · KEYS</span><span class="touch">no export</span></div>
+        <div class="names">
+          <div class="nm" data-k="vault"><span>Identity vault</span><span class="id">tokens</span></div>
+          <div class="nm" data-k="packs"><span>Signed rule packs</span><span class="id">hash + dates</span></div>
+          <div class="nm" data-k="worm"><span>WORM raw custody</span><span class="id">lock</span></div>
+        </div>
+        <div class="forb"><b>Forbidden:</b> unredacted cross-zone export. Only Node 0 and the Deputy hold release keys — on hardware, never in Git.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PIPELINE -->
+  <section>
+    <div class="head">
+      <h2>3 · Pipeline — one report, one verdict, one bundle</h2>
+      <span class="hint">click a step · <button id="modeBtn" style="font:inherit;font-family:var(--mono);font-size:10px;color:#FDE68A;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:999px;padding:2px 9px;cursor:pointer">show HOLD path</button></span>
+    </div>
+    <div class="flow">
+      <div class="step s-in" data-k="issuer">
+        <div class="n">01 IN</div>
+        <div class="t">Issuer artefact</div>
+        <div class="d">Lab report, seal record, certificate, BL, COA</div>
+        <span class="tag2">bytes + issuer id</span>
+      </div>
+      <div class="step s-in" data-k="intake">
+        <div class="n">02 IN</div>
+        <div class="t">Intake gate</div>
+        <div class="d">Hash, WORM lock, derivative with identical digits</div>
+        <span class="tag2">no raw name leaves R</span>
+      </div>
+      <div class="step s-core" data-k="extract">
+        <div class="n">03 CORE</div>
+        <div class="t">Extraction</div>
+        <div class="d">Values + method + method version, recorded</div>
+        <span class="tag2">AI extracts, never decides</span>
+      </div>
+      <div class="step s-core" data-k="eval">
+        <div class="n">04 CORE</div>
+        <div class="t">Rule pack</div>
+        <div class="d">Version · hash · effective dates · signer</div>
+        <span class="tag2">limits only live here</span>
+      </div>
+      <div class="step s-core" data-k="verdict">
+        <div class="n">05 CORE</div>
+        <div class="t">Verdict</div>
+        <div class="d">Outcome + STATUTORY / POLICY reason codes</div>
+        <span class="tag2">append-only</span>
+      </div>
+      <div class="step s-out" data-k="bundle">
+        <div class="n">06 OUT</div>
+        <div class="t">Bundle</div>
+        <div class="d">PDF + JSON + manifest + signature + TSA</div>
+        <span class="tag2">key published</span>
+      </div>
+      <div class="step s-out" data-k="page">
+        <div class="n">07 OUT</div>
+        <div class="t">Verify</div>
+        <div class="d">Buyer, broker, border, bank — no login</div>
+        <span class="tag2">replay without our servers</span>
+      </div>
+    </div>
+    <div class="detail" id="detail" style="margin-top:12px"></div>
+  </section>
+
+  <!-- 4 · RELAY -->
+  <section>
+    <div class="head">
+      <h2>4 · The export relay — eight stages, five gates</h2>
+      <span class="hint">done = shipped: LEO + on-board BL + documents presented</span>
+    </div>
+    <div class="relay">
+      <div class="st" data-k="s1"><div class="g"><span>G0/G1</span><b>D1</b></div><div class="s">1 · Get ready</div><div class="o">Manohar · AEGIS</div></div>
+      <div class="st" data-k="s2"><div class="g"><span>G0</span><b>D1</b></div><div class="s">2 · Find buyers</div><div class="o">Bhavana · Thanushree</div></div>
+      <div class="st" data-k="s3"><div class="g"><span>pre-sample</span><b>D3</b></div><div class="s">3 · Screen</div><div class="o">Pareekshith · Trisha</div></div>
+      <div class="st" data-k="s4"><div class="g"><span>G2</span><b>W1–2</b></div><div class="s">4 · Sample</div><div class="o">Rakshith · Manohar</div></div>
+      <div class="st" data-k="s5"><div class="g"><span>G3</span><b>D18</b></div><div class="s">5 · Agree deal</div><div class="o">Manohar · Sayed</div></div>
+      <div class="st" data-k="s6"><div class="g"><span>legal</span><b>W3</b></div><div class="s">6 · Make &amp; test</div><div class="o">Rakshith · Spices Board</div></div>
+      <div class="st" data-k="s7"><div class="g"><span>G4 pre</span><b>W4</b></div><div class="s">7 · Clear &amp; ship</div><div class="o">Sayed · CHA</div></div>
+      <div class="st" data-k="s8"><div class="g"><span>G4 sign</span><b>21d</b></div><div class="s">8 · Get paid</div><div class="o">Manohar + Deputy</div></div>
+    </div>
+  </section>
+
+  <!-- 5 · STATE -->
+  <section>
+    <div class="head">
+      <h2>5 · Where the work stands</h2>
+      <span class="hint">one document, no codes</span>
+    </div>
+    <div class="state">
+      <div class="col done">
+        <h4>Done</h4>
+        <ul>
+          <li><b>Spec settled:</b> one canonical version; the older narrative line archived with its three defects recorded</li>
+          <li><b>Decision log:</b> 46 recorded, 8 in force for the pilot, 32 awaiting signature, 6 open</li>
+          <li><b>Market arithmetic:</b> ceiling restated on the India-origin basis — €347k / ~964 containers</li>
+          <li><b>Competitive survey:</b> 12 Indian players, 4 global rings, fundability 4.7/10</li>
+          <li><b>Position:</b> adjudication of evidence sufficiency; first-mover claim retired; 22 banned terms</li>
+          <li><b>External review:</b> 21 findings adjudicated; three arithmetic and citation corrections cascaded</li>
+        </ul>
+      </div>
+      <div class="col now">
+        <h4>Now</h4>
+        <ul>
+          <li><b>Signature:</b> the 15 decisions on the table — nothing below starts without them</li>
+          <li><b>Sampling trade-off:</b> pass through at cost, or absorb — decides the price and the sale</li>
+          <li><b>Chilli re-check:</b> aflatoxin entry deleted in 2026, before confirming the second vertical</li>
+          <li><b>Claim string:</b> adopt the corrected wording in every template; banned-word grep as a release gate</li>
+        </ul>
+      </div>
+      <div class="col next">
+        <h4>Next</h4>
+        <ul>
+          <li><b>Contracts v1:</b> five objects, four scopes, one verdict table in Decimal, tenant id everywhere</li>
+          <li><b>Intake gate:</b> hash → WORM → derivative, proven by the numeric-preservation diff test</li>
+          <li><b>Bundle:</b> manifest, signature, published key, timestamp anchor — verified by a stranger offline</li>
+          <li><b>One container:</b> sealed sample, real verdict, LEO + on-board BL, then one €300 invoice</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="claim">"Submitted evidence is consistent with rule set &lt;hash&gt; effective &lt;date&gt; for destination &lt;regime&gt; as evaluated on &lt;UTC&gt;, for the analytes tested."</div>
+      <div class="note">THE ONLY SENTENCE A VERDICT PAGE MAY PRINT AS ITS CLAIM.</div>
+    </div>
+    <div>
+      <div class="ban">NEVER: safe · certified · approved · guaranteed · zero-ETO · tamper-proof · Zero-Rejection · escrow · 100% · bank-grade · first · only · unique · nobody · unoccupied · white space · end-to-end · blockchain · deterministic (external)</div>
+      <div class="note">A GREP OVER EVERY OUTBOUND ARTEFACT MUST RETURN ZERO.</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+const DETAIL = {
+  n0: {title:"Manohar MN — Node 0", tag:"ROOM R · AUTHORITY",
+    p:"Founder, closer, and the only person who sees both real legal names and prices. Signs rule packs and holds one of the two release keys.",
+    li:["Issues releases only with the Deputy — money out (R1) and title documents (R2)","Holds the token map: BUY-014 ↔ real buyer","May pull the kill switch; may clear it only with the Deputy and a documented root cause"],
+    kv:"signs · <b>rule packs</b> · holds · <b>identity vault</b>"},
+  dep: {title:"Sayed Abdul Rahman — Deputy", tag:"ROOM R · AUTHORITY",
+    p:"Appointed Deputy. Already runs the timers and release support, and holds neither the identity vault nor the ledger keys — separation of duties stays intact.",
+    li:["Co-signs R1 and R2; no unilateral movement of money or title","Clears a kill switch only with Node 0 after root-cause sign-off","Owns L/C expiry, 21-day presentation and shipping cut-offs"],
+    kv:"co-signs · <b>R1 + R2</b> · clears · <b>with Node 0</b>"},
+  aegis: {title:"AEGIS — AI co-founder", tag:"READ-ONLY",
+    p:"Drafts, audits, specifies, writes tests, challenges by default. Runs cloud-safe: no live names, prices, bank details or COAs pass through it.",
+    li:["May not sign a rule pack, issue or alter a verdict, clear a sanctions hit or a HOLD","May not release funds or documents, touch the vault, or pull the kill switch","May not approve or merge its own pull request"],
+    kv:"may · <b>draft, audit, refuse</b> · never · <b>sign, decide, release</b>"},
+  kill: {title:"Kill switch", tag:"ROOM R · HARDWARE",
+    p:"Any squad member can pull it with zero friction. Clearing requires Node 0 plus the Deputy after documented root-cause sign-off.",
+    li:["Release keys live on hardware tokens or an offline HSM — never in Git","Tested before the first release (gate G4)","A pulled switch halts releases, not the evidence store: verdicts stay append-only"],
+    kv:"pull · <b>anyone</b> · clear · <b>two people</b>"},
+  bhavana:{title:"Bhavana S Yadgir", tag:"ROOM L · L1/L2",
+    p:"Buyer discovery, outreach (email plus manual LinkedIn), sample and document tracker, 17:30 daily handoff.",
+    li:["Builds the 60–150 target list from TDB, SSA, ESA and CBI","Stores names, ports and shipment counts — never a price beside a name","Never builds a PI or CI"],
+    kv:"owns · <b>outreach</b> · boundary · <b>no prices</b>"},
+  thanu:{title:"Thanushree M N — Node 3", tag:"ROOM L · INTAKE",
+    p:"Daily lead intake with a provenance record for every fact: where it came from, when, and from which page.",
+    li:["Strips unit-value columns before anything enters Room L","Uses 8-digit HS codes: 09103030 powder, 09103020 whole","Deduplicates before screening"],
+    kv:"owns · <b>provenance</b> · boundary · <b>no prices</b>"},
+  pareek:{title:"Pareekshith — Nodes 1 & 4", tag:"ROOM L · KYB",
+    p:"Registry, tax and sanctions screening with a signed result per counterparty.",
+    li:["UK Companies House, EU VIES, EORI, OpenSanctions","Maintains the do-not-contact and opt-out suppression list","Blind to unit pricing and lab reports"],
+    kv:"owns · <b>KYB + sanctions</b> · boundary · <b>no COAs</b>"},
+  trisha:{title:"Trisha JM — Node 2", tag:"ROOM C · LEDGER",
+    p:"Keeps the signed, append-only deal ledger and maintains the shared contracts repo.",
+    li:["Operates on tokens only — never sees a real buyer name","Builds the tests that catch a recycled lab report","Final release signature stays with Node 0"],
+    kv:"owns · <b>ledger + contracts</b> · boundary · <b>tokens only</b>"},
+  raksh:{title:"Rakshith Sindhe E — Node 5", tag:"ROOM C · CHECKS",
+    p:"Reads accredited pre-check and Spices Board reports against the signed rule pack.",
+    li:["117-pesticide panel, ETO, aflatoxin, Sudan I–IV","A failed check is a HOLD; the test is never edited to pass","A borderline result goes to a fresh accredited re-test on a newly sealed sample"],
+    kv:"owns · <b>rule checks</b> · boundary · <b>no override</b>"},
+  sayedc:{title:"Sayed — Node 6", tag:"ROOM C · TIMERS",
+    p:"Runs every deadline and the public proof page.",
+    li:["L/C expiry, 21-day presentation, shipping cut-offs, LEO","Publishes /verify/ with the approved claim string only","Cannot move money or title documents"],
+    kv:"owns · <b>timers + verify</b> · boundary · <b>no release</b>"},
+  verify:{title:"/verify/&lt;token&gt;", tag:"ROOM C · PUBLIC",
+    p:"The distribution channel: a link attached to cargo the importer has already bought. No login, no account, no dependency on our servers.",
+    li:["Prints the claim string, rule hash, effective date and the analytes tested","Any importer may replay any verdict, free, forever","Free forever by design — this page replaces a sales team"],
+    kv:"cost · <b>zero</b> · reach · <b>every buyer</b>"},
+  vault:{title:"Identity vault", tag:"ROOM R",
+    p:"The only place a real legal name lives next to its token. Never exported, never queried by Room C.",
+    li:["SUP- / BUY- / CHA- token namespaces","Resolution is a Node 0 action with an audit entry","A leak is a quarantine and a security incident"],
+    kv:"holds · <b>names ↔ tokens</b>"},
+  packs:{title:"Signed rule packs", tag:"ROOM R",
+    p:"Every threshold, fee, percentage and borderline floor. The single source of limits — never prose, never a prompt, never a constant.",
+    li:["Keyed by product class × destination regime × document class","Semantic version, content hash, effective-from / to, signer","Statutory or policy: declared, with a citation or an explicit no-statute marker"],
+    kv:"signed by · <b>Node 0</b> · cited by · <b>hash</b>"},
+  worm:{title:"WORM custody", tag:"ROOM R",
+    p:"Object Lock in compliance mode over the raw artefact, plus a tokenised derivative with byte-identical numbers.",
+    li:["Raw bytes hashed on arrival; the hash enters the manifest","A derivative may not round, reformat or re-unit a number","Proven by an automated diff test in CI"],
+    kv:"mode · <b>write-once</b> · test · <b>numeric diff</b>"},
+  issuer:{title:"Issuer artefact", tag:"STEP 01 · INPUT",
+    p:"What the trade already produces: an accredited analytical report, a seal and custody record, the official certificate, a bill of lading, a processor COA.",
+    li:["Each artefact carries an issuer identity and an accreditation reference","Trust in an issuer key is explicit, not assumed","A signed report is worthless if the issuer key is untrusted"],
+    kv:"carries · <b>hash · issuer · accreditation</b>"},
+  intake:{title:"Intake gate", tag:"STEP 02 · CONTAIN",
+    p:"Hash, lock, then tokenise. This is where a document becomes evidence instead of an attachment.",
+    li:["WORM Object Lock in compliance mode, before any parsing","Allow-list redaction: only named fields leave the room","MT700 stays in the Node 0 enclave; five fields enter Zone C"],
+    kv:"output · <b>hash + derivative</b>"},
+  extract:{title:"Extraction", tag:"STEP 03 · NORMALISE",
+    p:"Values are read from hostile PDFs and recorded with the method and its version, so replay covers extraction and not only evaluation.",
+    li:["'Not detected' is not the same as 'below LOQ' — the distinction is preserved","Unit conventions and detection limits are normalised explicitly","Forty labs, forty layouts: extraction variance is the silent failure mode"],
+    kv:"records · <b>value + method + version</b>"},
+  eval:{title:"Rule evaluation", tag:"STEP 04 · DECIDE",
+    p:"A pure function over five immutable objects. Decimal only: no floating point, no wall clock, no locale-dependent parsing, no live rule lookup.",
+    li:["Every threshold comes from the pack, never from code","The pack in force at evaluation is the pack cited in the verdict","A rule change is a new release and a new append-only record"],
+    kv:"input · <b>rule pack</b> · output · <b>verdict</b>"},
+  verdict:{title:"Verdict", tag:"STEP 05 · APPEND-ONLY",
+    p:"PASS, HOLD, FAIL or BLOCKED, with reason codes split into statutory and policy, plus the rule hash and bundle hash.",
+    li:["Fail closed: missing, expired, conflicting, unsigned or ambiguous ⇒ HOLD or BLOCKED","BLOCKED is terminal — no override, no re-sign, a new sample or pack creates a new record","A refund is never conditional on the outcome"],
+    kv:"never · <b>mutated</b> · always · <b>citable</b>"},
+  bundle:{title:"Evidence bundle", tag:"STEP 06 · OUTPUT",
+    p:"The product. A file that survives the company: PDF, JSON, hash manifest, signature, published verification key, timestamp anchor.",
+    li:["Carries extracted values and the extraction method, so the decision can be re-derived","State 'without our servers', never 'without trusting us' — the key is still ours","Prints the related-party disclosure when the trading book is involved"],
+    kv:"verified · <b>offline</b> · anchored · <b>RFC 3161</b>"},
+  page:{title:"Verify page", tag:"STEP 07 · DISTRIBUTION",
+    p:"One link to the buyer. They open it without an account and can re-run the decision years later and get the same answer.",
+    li:["No login, no account, no dependency on our infrastructure","Demo beats deck: this is the 90-second proof","The importer is acquired here, not by a sales team"],
+    kv:"promise · <b>same answer, later</b>"},
+  s1:{title:"1 · Get ready", tag:"GATE G0/G1 · DAY 1",
+    p:"Constitute the exporter of record and lock the supply side.",
+    li:["IEC, AD code, GST LUT, FSSAI, Spices Board CRES","Two processors and one accredited lab with a verified scope","Gate G1: accreditation valid for the panel, turmeric pack drafted, tenant id enforced"],
+    kv:"owner · <b>Manohar</b> · exit · <b>CRES + lab locked</b>"},
+  s2:{title:"2 · Find buyers", tag:"GATE G0 · DAY 1",
+    p:"Sixty to one hundred and fifty repeat buyers, named and evidenced, not a scraped list.",
+    li:["TDB for India shipping bills at HS 0910 30 30/20, three or more shipments in 12 months","SSA (UK), ESA (EU), CBI, RASFF for requirements and alerts","Company addresses only; opt-out in every message; no cold bulk WhatsApp"],
+    kv:"owner · <b>Bhavana</b> · exit · <b>60–150 named</b>"},
+  s3:{title:"3 · Screen them", tag:"PRE-SAMPLE · DAY 3",
+    p:"Deduplicate, verify and screen before a single sample ships.",
+    li:["Companies House, VIES, EORI, OpenSanctions","Signed screening note; suppression list updated","Redaction emits the token that Room C will use"],
+    kv:"owner · <b>Pareekshith</b> · exit · <b>signed note</b>"},
+  s4:{title:"4 · Sample", tag:"GATE G2 · WEEK 1–2",
+    p:"Predict the official result before spending on a courier.",
+    li:["Accredited pre-check: 117 pesticides, ETO, aflatoxin, Sudan I–IV","Destination sample and courier rules checked first","Sample tied to batch and proof record; 5–10 days budgeted"],
+    kv:"owner · <b>Rakshith</b> · exit · <b>pre-check + receipt</b>"},
+  s5:{title:"5 · Agree the deal", tag:"GATE G3 · DAY 18",
+    p:"Quote, proforma invoice and contract on the payment ladder; L/C terms reviewed before production.",
+    li:["Order #1: 100% advance","Orders #2–3 under the threshold: 50% advance, 50% against scanned on-board BL with ECGC cover","Standard container: irrevocable L/C at sight"],
+    kv:"owner · <b>Manohar + Sayed</b> · exit · <b>signed PI</b>"},
+  s6:{title:"6 · Make and test", tag:"LEGAL · WEEK 3",
+    p:"Produce the lot, intimate the Board, and let an independent officer sample and seal it.",
+    li:["ESS intimation; official sampling and sealing","Mandatory panel runs at the accredited lab","Our pre-check is the prediction; the Official Certificate is the border document"],
+    kv:"owner · <b>Rakshith</b> · exit · <b>certificate</b>"},
+  s7:{title:"7 · Clear and ship", tag:"GATE G4 PRE · WEEK 4",
+    p:"Pack, file, clear, sail.",
+    li:["Shipping bill on the AD code; Let Export Order","On-board bill of lading, not a received-for-shipment copy","Importer files CHED in TRACES; 20% check risk applies"],
+    kv:"owner · <b>Sayed + CHA</b> · exit · <b>LEO + on-board BL</b>"},
+  s8:{title:"8 · Get paid", tag:"GATE G4 SIGN · 21 DAYS",
+    p:"Present a clean set inside the L/C window and publish the proof.",
+    li:["Dual release: R1 money out, R2 title documents","Gate G4: Deputy named with hardware keys, kill switch tested, zero open HOLD","/verify/ published with the approved claim string"],
+    kv:"owner · <b>Manohar + Deputy</b> · exit · <b>paid + verified</b>"}
+};
+
+const detailEl = document.getElementById('detail');
+let current = 'verdict';
+let holdMode = false;
+
+const HOLD_VIEW = {
+  title:"HOLD — the product working",
+  tag:"STEP 05 · FAIL CLOSED",
+  p:"A three-bag sample cannot release an eighteen-tonne lot. The verdict is HOLD with reason codes, the rule hash, and the specific evidence that would clear it.",
+  li:["Reason codes say whether the rule is statutory or policy — 'our policy' is printed as policy","A fresh accredited re-test on a newly sealed sample is the only exit","Nothing is amended: the next verdict is a new append-only record"],
+  kv:"outcome · <b>HOLD</b> · fee · <b>not refunded</b>"
+};
+
+function render(key){
+  const d = (holdMode && key === 'verdict') ? HOLD_VIEW : DETAIL[key];
+  if(!d) return;
+  detailEl.innerHTML = `
+    <div>
+      <div class="zone-tag">${d.tag}</div>
+      <h3>${d.title}</h3>
+      <p>${d.p}</p>
+      <div class="kv">${d.kv}</div>
+    </div>
+    <div><ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+
+function select(el, key){
+  document.querySelectorAll('[data-k]').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('[data-k="'+key+'"]').forEach(n=>n.classList.add('active'));
+  current = key; render(key);
+}
+
+document.querySelectorAll('[data-k]').forEach(el=>{
+  el.addEventListener('click', ()=> select(el, el.dataset.k));
+});
+
+document.getElementById('modeBtn').addEventListener('click', e=>{
+  holdMode = !holdMode;
+  e.target.textContent = holdMode ? 'show PASS path' : 'show HOLD path';
+  e.target.style.color = holdMode ? '#FCA5A5' : '#FDE68A';
+  e.target.style.borderColor = holdMode ? 'rgba(239,68,68,.5)' : 'rgba(245,158,11,.4)';
+  e.target.style.background = holdMode ? 'rgba(239,68,68,.12)' : 'rgba(245,158,11,.12)';
+  render(current === 'verdict' ? 'verdict' : current);
+});
+
+render(current);
+</script>
+</body>
+</html>

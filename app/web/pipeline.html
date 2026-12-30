@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>Invictus · 9-stage gate</title>
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app/style.css">
+<link rel="stylesheet" href="/app/pipeline.css">
+</head>
+<body class="console">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" id="gateDot" aria-hidden="true"></span>
+    <strong>Invictus · 9-stage gate</strong>
+    <span class="gate" id="gateState">gate: checking…</span>
+  </div>
+  <nav class="topnav">
+    <span class="m tiny">Corridor 01 · IN → Rotterdam · HS 0910 30 00</span>
+    <a class="navlink" href="/app/gate.html">v8.1 Workbench</a>
+    <a class="navlink" href="/app/">Sampler app</a>
+  </nav>
+</header>
+
+<div class="controlbar">
+  <label class="inline">Lot <input id="lotId" autocomplete="off" spellcheck="false"></label>
+  <button class="ghost" id="newLotBtn" type="button">New lot</button>
+  <button class="primary small" id="runAllBtn" type="button">Run all 9 stages</button>
+  <span class="state" id="runAllState"></span>
+</div>
+
+<div class="layout">
+  <aside class="rail" id="rail" aria-label="Stages"></aside>
+
+  <main class="stagepane" id="stagepane">
+
+    <!-- ------------------------------------------------------------ 01 -->
+    <article class="card stage" data-stage="1">
+      <header class="stagehead">
+        <div class="stagenum m">01</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone L · Identity · Node 4 — Pareekshith</div>
+          <h2>Lot identity</h2>
+        </div>
+        <span class="chip" data-chip="1">pending</span>
+      </header>
+      <p class="desc">One lot starts as one production record. The gate reads the quantity from that record, not from the order. The real supplier name stays in Zone L. The lot carries a one-way token instead.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Production record (quantity, bags, date)</li>
+            <li>Supplier name and id</li>
+            <li>Order quantity, origin</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p>Lot record with <span class="m">supplier_token</span> and <span class="m">production_record_hash</span>.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>LOT_ID_REUSED</li>
+            <li>LOT_QTY_NO_BASIS</li>
+            <li>NO_PRODUCTION_BASIS</li>
+            <li>LOT_QTY_INVALID</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · supplier_token = SUP- + SHA-256(vault_salt : supplier_id)[:16] · record hash = SHA-256(canonical JSON)</div>
+      <div class="fields">
+        <label>Supplier name (Zone L) <input id="s1Supplier" value="Example Exports" autocomplete="off"></label>
+        <label>Origin <input id="s1Origin" value="IN" autocomplete="off"></label>
+        <label>Production date <input id="s1ProdDate" type="date"></label>
+        <label>Lot quantity, t <input id="s1LotQty" value="18.000" inputmode="decimal"></label>
+        <label>Order quantity, t <input id="s1OrderQty" value="18.000" inputmode="decimal"></label>
+        <label>Bags in the lot <input id="s1Bags" value="500" inputmode="numeric"></label>
+        <label>Refusal test
+          <select id="s1Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="qty">production record says another quantity</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="1">Run stage 01</button>
+        <span class="state" data-state="1"></span>
+      </div>
+      <div class="result" data-result="1" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 02 -->
+    <article class="card stage" data-stage="2" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">02</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone L · Screen and plan · Node 4 — Pareekshith</div>
+          <h2>Screen, enrolment and written plan</h2>
+        </div>
+        <span class="chip" data-chip="2">pending</span>
+      </header>
+      <p class="desc">The gate screens the sampler before any bag opens. The sampler must be on the active allow-list, hold the named accreditation, and not be a supplier contact or a lab employee. The device is enrolled. The written plan is fixed: increments, jar count, jar mass and author.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Sampler id and accreditation ref</li>
+            <li>Active allow-list entry</li>
+            <li>Enrolled device id</li>
+            <li>Screening assertion with expiry</li>
+            <li>Written sampling plan</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p><span class="m">plan_hash</span>, enrolled device, assertion with a time limit.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>SAMPLER_NOT_INDEPENDENT</li>
+            <li>SAMPLER_AT_TESTING_LAB</li>
+            <li>SAMPLER_NOT_ALLOW_LISTED</li>
+            <li>ACCRED_REF_MISMATCH</li>
+            <li>DEVICE_NOT_ENROLLED</li>
+            <li>SCREEN_ASSERTION_EXPIRED</li>
+            <li>PLAN_INCOMPLETE · PLAN_JAR_COUNT</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · plan_hash = SHA-256(canon-envelope(plan)) · one jar per sub-sample: BUYER, LAB, REFERENCE</div>
+      <div class="fields">
+        <label>Sampler id <input id="s2Sampler" value="SMP-IN-014" autocomplete="off"></label>
+        <label>Accreditation ref <input id="s2Accred" value="ACCR-2291" autocomplete="off"></label>
+        <label>Device id <input id="s2Device" value="DEV-KEY-8812" autocomplete="off"></label>
+        <label>Increments in the plan <input id="s2Increments" value="15" inputmode="numeric"></label>
+        <label>Jar mass, kg <input id="s2JarMass" value="1.000" inputmode="decimal"></label>
+        <label>Refusal test
+          <select id="s2Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="contact">sampler is a supplier contact</option>
+            <option value="expired">screen assertion expired yesterday</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="2">Run stage 02</button>
+        <span class="state" data-state="2"></span>
+      </div>
+      <div class="result" data-result="2" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 03 -->
+    <article class="card stage" data-stage="3" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">03</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone L · Capture → Node 1 — Sampler (allow-list) with Pareekshith</div>
+          <h2>Draw, seal and signed capture</h2>
+        </div>
+        <span class="chip" data-chip="3">pending</span>
+      </header>
+      <p class="desc">The sampler draws the composite sample under the plan and puts one single-use numbered seal on each jar. Each jar gives one signed envelope. The phone signs the envelope with its device key. The phone cannot mint a root hash.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Three seal ids (buyer, lab, reference)</li>
+            <li>Coordinates of the capture</li>
+            <li>Capture time and server receive time</li>
+            <li>Seal photo digest for each jar</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p>Three signed envelopes: BUYER, LAB, REFERENCE. Each carries a clock skew and flags.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>DUPLICATE_SEAL_ID</li>
+            <li>DUPLICATE_PHOTO_DIGEST</li>
+            <li>DEVICE_SIGNATURE_INVALID</li>
+            <li>JAR_MASS_MISMATCH</li>
+            <li>CLOCK_OUTSIDE_WINDOW</li>
+            <li>GPS_SPLIT</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · envelope = Sign_device(canon-envelope(plan_hash, seal_id, gps, captured_at)) · the device holds no minting key</div>
+      <div class="fields">
+        <label>Seal · BUYER jar <input id="s3SealBuyer" autocomplete="off" spellcheck="false"></label>
+        <label>Seal · LAB jar <input id="s3SealLab" autocomplete="off" spellcheck="false"></label>
+        <label>Seal · REFERENCE jar <input id="s3SealRef" autocomplete="off" spellcheck="false"></label>
+        <label>Latitude <input id="s3Lat" value="13.08241" inputmode="decimal"></label>
+        <label>Longitude <input id="s3Lon" value="80.27054" inputmode="decimal"></label>
+        <label>Refusal test
+          <select id="s3Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="dup">two jars carry the same seal</option>
+            <option value="clock">device clock 10 minutes behind the gate</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="3">Run stage 03</button>
+        <span class="state" data-state="3"></span>
+      </div>
+      <div class="result" data-result="3" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 04 -->
+    <article class="card stage" data-stage="4" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">04</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone R · Intake gate · Node 0 — Manohar MN</div>
+          <h2>The gate mints the root hash H0</h2>
+        </div>
+        <span class="chip" data-chip="4">pending</span>
+      </header>
+      <p class="desc">The gate checks the three device signatures, then builds the root from 11 fixed fields with length prefixes. H0 exists for the first time on the gate. A phone cannot name evidence. The gate anchors H0 with a timestamp token.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Three signed envelopes from stage 03</li>
+            <li>Plan hash, supplier token, lot quantity</li>
+            <li>Server receive time</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p><span class="m">H0</span>, canonical byte count, timestamp anchor.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>H0_NOT_MINTED_AT_INTAKE (a device sends its own root)</li>
+            <li>NO_ENVELOPE</li>
+            <li>DUPLICATE_SEAL_ID</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · H0 = SHA-256(INVICTUS_LOT_ROOT_v1 | field₀ | … | field₁₀), length-prefixed</div>
+      <p class="hint">11 fields: supplier_token, lot_id, plan_hash, sampler_id, accred_ref, quantity_mt, gps, captured_at, received_at, seal_set, photo_set.</p>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="4">Run stage 04</button>
+        <span class="state" data-state="4"></span>
+      </div>
+      <div class="result" data-result="4" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 05 -->
+    <article class="card stage" data-stage="5" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">05</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone L · Custody · Node 4 — Pareekshith</div>
+          <h2>Custody chain to the lab desk</h2>
+        </div>
+        <span class="chip" data-chip="5">pending</span>
+      </header>
+      <p class="desc">Every handover appends one link. Each link carries the digest of the link before it, so a missing or reordered link shows at once. The chain ends at the lab desk. The lab receipt and the certificate must carry the seal that arrived.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Handoff events: actor, time, seal, ref</li>
+            <li>Lab desk receipt</li>
+            <li>Intact seal photo digest</li>
+            <li>Certificate seal id and scope</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p>Chain <span class="m">H1…Hn</span>, lab receipt, certificate seal anchor.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>SEAL_CHANGED_IN_TRANSIT</li>
+            <li>LAB_SEAL_MISMATCH</li>
+            <li>TIME_GOES_BACKWARDS</li>
+            <li>SEAL_BROKEN · COA_SEAL_MISSING</li>
+            <li>LAB_SCOPE_MISSING</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · Hn = SHA-256(INVICTUS_HANDOFF_v1 | link, actor, at, seal, ref, prev = H(n-1))</div>
+      <p class="hint">Seal on the jar sent to the lab: <span class="m" id="s5SealView">—</span> (taken from stage 03, LAB jar)</p>
+      <div class="fields">
+        <label>Courier waybill ref <input id="s5Ref" value="WB-77120" autocomplete="off"></label>
+        <label>Refusal test
+          <select id="s5Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="desk">seal at lab desk differs from seal in transit</option>
+            <option value="back">handoff time goes backwards</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="5">Run stage 05</button>
+        <span class="state" data-state="5"></span>
+      </div>
+      <div class="result" data-result="5" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 06 -->
+    <article class="card stage" data-stage="6" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">06</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone C · Evidence custody · Node 5 — Rakshith Sindhe E</div>
+          <h2>Lock the original · read it twice</h2>
+        </div>
+        <span class="chip" data-chip="6">pending</span>
+      </header>
+      <p class="desc">The raw certificate is locked in WORM storage before a parser reads it. Two parsers read every field. They must agree per field on value, unit and state. A difference escalates; the values are never averaged. Uncertainty is kept and never netted.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Certificate file (text here)</li>
+            <li>Object Lock mode and retention</li>
+            <li>Output of two parsers</li>
+            <li>Authenticity grade A to D</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p>ExtractionRecord, artifact digest, <span class="m">extraction_hash</span>.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>PARSER_COUNT</li>
+            <li>WORM_NOT_LOCKED</li>
+            <li>WORM_RETENTION_LAPSED</li>
+            <li>EXTRACTION_CONFLICT</li>
+            <li>COA_SEAL_MISMATCH</li>
+            <li>GRADE_D_AT_LOT_SCOPE</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · extraction_hash = SHA-256(INVICTUS_EXTRACTION_v1 | artifact, parsers, analytes, grade, scope)</div>
+      <div class="fields">
+        <label>analyte_a value, mg/kg <input id="s6ValA" value="0.120" inputmode="decimal"></label>
+        <label>analyte_b value, mg/kg <input id="s6ValB" value="0.000" inputmode="decimal"></label>
+        <label>Refusal test
+          <select id="s6Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="unit">extractors disagree on the unit of analyte_a</option>
+            <option value="gradeD">authenticity grade D, lot scope</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Analyte names stay neutral. Limits live in the pack at stage 07.</p>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="6">Run stage 06</button>
+        <span class="state" data-state="6"></span>
+      </div>
+      <div class="result" data-result="6" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 07 -->
+    <article class="card stage" data-stage="7" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">07</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone C · Governance gate · Node 2 — Trisha JM</div>
+          <h2>Resolve the rule pack on the clearance date</h2>
+        </div>
+        <span class="chip" data-chip="7">pending</span>
+      </header>
+      <p class="desc">A limit is a function of the date. The gate picks the signed pack that is in force on the clearance date. The date comes as an assertion with a source digest, not from a free input. The gate checks every pack signature before it selects one.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Signed packs with effective windows</li>
+            <li>Clearance-date assertion with digest</li>
+            <li>Recorded tolerance</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p><span class="m">pack_hash</span>, regime, effective window, clearance assertion.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>PACK_SIGNATURE_INVALID</li>
+            <li>PACK_NOT_RULE_CLASS</li>
+            <li>NO_PACK_FOR_DATE</li>
+            <li>ASSERTION_WITHOUT_DIGEST</li>
+            <li>PACK_WINDOW_INVALID</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · resolve(regime, hs_code, t_clearance) → pack_hash · limit source: Reg. (EC) 396/2005</div>
+      <div class="fields">
+        <label>Clearance date, UTC <input id="s7Clearance" value="2027-02-14T00:00:00Z" autocomplete="off" spellcheck="false"></label>
+        <label>Limit A, mg/kg (stand-in) <input id="s7LimitA" value="0.500" inputmode="decimal"></label>
+        <label>Limit B, mg/kg (stand-in) <input id="s7LimitB" value="0.100" inputmode="decimal"></label>
+        <label>Refusal test
+          <select id="s7Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="nodigest">clearance assertion has no source digest</option>
+            <option value="nopack">clearance date after every pack (2029)</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">These limits are stand-in demo values, not legal limits. A real pack is signed by the rule key before the lot is checked.</p>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="7">Run stage 07</button>
+        <span class="state" data-state="7"></span>
+      </div>
+      <div class="result" data-result="7" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 08 -->
+    <article class="card stage" data-stage="8" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">08</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone C · Verdict · Nodes 5 &amp; 2 — Rakshith Sindhe E + Trisha JM</div>
+          <h2>Exact-decimal evaluation</h2>
+        </div>
+        <span class="chip" data-chip="8">pending</span>
+      </header>
+      <p class="desc">One table compares each extracted value with the limit in the resolved pack, using exact decimals. Four states: not detected, below LOQ, equal, present. PASS, HOLD and BLOCKED only. BLOCKED is terminal. A value is never rounded to make it pass.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Extracted analytes from stage 06</li>
+            <li>Resolved pack from stage 07</li>
+            <li>Rule type per analyte</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p>Verdict (PASS / HOLD / BLOCKED), reason codes, rows, <span class="m">verdict_hash</span>.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>ANALYTE_WITHOUT_COMPARATOR → HOLD</li>
+            <li>UNIT_NOT_CONVERTIBLE → HOLD</li>
+            <li>RESIDUE_ABOVE_LIMIT → BLOCKED, terminal</li>
+            <li>VERDICT_INPUTS_MISSING</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · verdict_hash = SHA-256(INVICTUS_VERDICT_v1 | pack_hash, extraction_hash, clearance, evaluated_at, outcome, reasons, rows)</div>
+      <p class="hint" id="s8Preview">Values and limits are set at stages 06 and 07.</p>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="8">Run stage 08</button>
+        <span class="state" data-state="8"></span>
+      </div>
+      <div class="result" data-result="8" hidden></div>
+    </article>
+
+    <!-- ------------------------------------------------------------ 09 -->
+    <article class="card stage" data-stage="9" hidden>
+      <header class="stagehead">
+        <div class="stagenum m">09</div>
+        <div class="stagetitle">
+          <div class="eyebrow m">Zone R then C · Release + verifier · Node 0 + Named Deputy · verifier Node 6 — Sayed Abdul Rahman</div>
+          <h2>Dual-human release and the offline bundle</h2>
+        </div>
+        <span class="chip" data-chip="9">pending</span>
+      </header>
+      <p class="desc">Only a PASS may release. Two signatures from two separate key classes are required: release and deputy. A pulled kill switch closes the path. The bundle carries the verdict, the manifest, the extracted values, the parsers and the pack. A third party checks it offline against the published keys.</p>
+      <div class="details">
+        <div>
+          <h3>Inputs</h3>
+          <ul>
+            <li>Verdict record and manifest</li>
+            <li>Release key and deputy key</li>
+            <li>Related-party disclosure</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Output</h3>
+          <p>Bundle JSON, <span class="m">bundle_hash</span>, deal token, <span class="m">/verify/&lt;token&gt;</span> report.</p>
+        </div>
+        <div>
+          <h3>Fails closed when</h3>
+          <ul class="refuses">
+            <li>RELEASE_REQUIRES_PASS</li>
+            <li>TWO_SIGNATURES_REQUIRED</li>
+            <li>KEY_CLASSES_NOT_SEPARATED</li>
+            <li>KILL_SWITCH_PULLED</li>
+          </ul>
+        </div>
+      </div>
+      <div class="invariant m">INVARIANT · bundle_hash = SHA-256(INVICTUS_BUNDLE_v1 | canonical manifest) · Ed25519(release) + Ed25519(deputy)</div>
+      <p class="hint">This build runs on test keys. The rule pack signature and the Deputy designation are open decisions.</p>
+      <div class="fields">
+        <label class="wide">Related-party disclosure
+          <textarea id="s9Disclosure" rows="2">No related party holds an interest in this lot.</textarea>
+        </label>
+        <label>Refusal test
+          <select id="s9Fault" data-fault>
+            <option value="">— none: run clean —</option>
+            <option value="single">one signer only</option>
+            <option value="kill">kill switch pulled</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary small" type="button" data-run="9">Run stage 09</button>
+        <span class="state" data-state="9"></span>
+      </div>
+      <div class="result" data-result="9" hidden></div>
+    </article>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <p>Nine stages, fail-closed. A stage that cannot check its input stops the lot. This build signs nothing for a real lot, clears no hold and releases no funds.</p>
+</footer>
+
+<script src="/app/sha256.js"></script>
+<script src="/app/pipeline.js"></script>
+</body>
+</html>

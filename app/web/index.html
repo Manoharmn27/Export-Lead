@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>Invictus sampler</title>
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot" id="gateDot" aria-hidden="true"></span>
+    <strong>Invictus sampler</strong>
+  </div>
+  <div class="topright">
+    <div class="gate" id="gateState">gate: checking…</div>
+    <a class="navlink" href="/app/gate.html">Workbench</a>
+    <a class="navlink" href="/app/pipeline.html">9 stages →</a>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="sample" class="on">Sample</button>
+  <button role="tab" data-tab="lab">COA desk</button>
+  <button role="tab" data-tab="verify">Verify</button>
+</nav>
+
+<main>
+  <!-- ------------------------------------------------------------- SAMPLE -->
+  <section id="tab-sample">
+    <div class="card" id="pairCard">
+      <h2>0 · This phone</h2>
+      <p class="hint">The phone gets its own key. The gate keeps only the public half.
+        The transfer code stays on this phone.</p>
+      <label>Phone label <input id="pairLabel" value="sampler phone" autocomplete="off"></label>
+      <button class="primary" id="pairBtn">Pair this phone</button>
+      <p class="state" id="pairState">not paired</p>
+    </div>
+
+    <div class="card">
+      <h2>1 · The lot</h2>
+      <label>Lot id <input id="lotId" value="LOT-TURM-01" autocomplete="off"></label>
+      <label>Supplier name <input id="supplierName" value="Turmeric supplier" autocomplete="off"></label>
+      <label>Quantity in the lot, tonnes <input id="lotQty" value="18.000" inputmode="decimal"></label>
+      <label>Quantity on the order, tonnes <input id="orderQty" value="18.000" inputmode="decimal"></label>
+      <label>Bags in the lot <input id="bags" value="500" inputmode="numeric"></label>
+      <label>Production date <input id="prodDate" type="date"></label>
+      <button class="primary" id="lotBtn">Register this lot</button>
+      <p class="state" id="lotState">no lot yet</p>
+    </div>
+
+    <div class="card">
+      <h2>2 · The plan</h2>
+      <p class="hint">The plan is fixed before the first bag opens. Three jars: buyer,
+        lab, reference. One jar per sub-sample.</p>
+      <label>Sampler id <input id="samplerId" value="SMP-IN-014" autocomplete="off"></label>
+      <label>Accreditation ref <input id="accred" value="ACCR-2291" autocomplete="off"></label>
+      <label>Jar mass, kg <input id="jarMass" value="1.000" inputmode="decimal"></label>
+      <label>Increments per jar <input id="increments" value="5" inputmode="numeric"></label>
+      <button class="primary" id="planBtn">Fix the plan</button>
+      <p class="state" id="planState">no plan yet</p>
+    </div>
+
+    <div class="card">
+      <h2>3 · Take the sample</h2>
+      <p class="hint">Start the camera before you open the bag. Photograph the closed seal,
+        then type the seal number that is on it. The photo stays on this phone; only its
+        fingerprint goes to the gate.</p>
+      <div id="captureCards"></div>
+      <div id="gpsManual" hidden>
+        <p class="hint">This page cannot read the phone's location: plain http blocks it.
+          Open the page over https, or type the coordinates from a second device.</p>
+        <label>Latitude <input id="gpsLat" inputmode="decimal" placeholder="13.08241"></label>
+        <label>Longitude <input id="gpsLon" inputmode="decimal" placeholder="80.27054"></label>
+        <label>Accuracy, metres <input id="gpsAcc" inputmode="numeric" value="50"></label>
+      </div>
+      <label>Time on this phone, UTC <input id="capturedAt" readonly></label>
+      <button class="primary big" id="sealBtn">Seal all three jars and send the hashes</button>
+      <p class="state" id="sealState">nothing sealed yet</p>
+    </div>
+
+    <div class="card" id="receiptCard" hidden>
+      <h2>4 · Receipt from the gate</h2>
+      <p class="hint">This is the root hash of your sample. It was minted at the gate,
+        not on this phone. Save it or read it out.</p>
+      <pre class="mono" id="receipt"></pre>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- LAB -->
+  <section id="tab-lab" hidden>
+    <div class="card">
+      <h2>COA desk · custody</h2>
+      <p class="hint">The reference jar goes to the lab. Photograph the certificate, type
+        the seal number printed on it, and type the values. The gate reads the file twice.</p>
+      <label>Lot <input id="labLot" value="LOT-TURM-01" autocomplete="off"></label>
+      <label>Seal number on the certificate <input id="labSeal" autocomplete="off"></label>
+      <label>Certificate file (PDF or photo) <input id="coaFile" type="file" accept="application/pdf,image/*"></label>
+      <label>Analyte A value, mg/kg <input id="valueA" value="0.120" inputmode="decimal"></label>
+      <label>Analyte B value, mg/kg <input id="valueB" value="0.000" inputmode="decimal"></label>
+      <label>Pack limit A, mg/kg <input id="limitA" value="0.500" inputmode="decimal"></label>
+      <label>Pack limit B, mg/kg <input id="limitB" value="0.100" inputmode="decimal"></label>
+      <label>Clearance date, UTC <input id="clearance" value="2027-02-14T00:00:00Z"></label>
+      <p class="hint">Pack limits are a stand-in for the signed pack. A real pack is
+        signed by the rule key before any lot is checked.</p>
+      <button class="primary" id="labBtn">Send certificate and run the gate</button>
+      <p class="state" id="labState">waiting</p>
+      <pre class="mono small" id="labLog"></pre>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- VERIFY -->
+  <section id="tab-verify" hidden>
+    <div class="card">
+      <h2>Check a bundle</h2>
+      <label>Token <input id="token" autocomplete="off" placeholder="16 hex characters"></label>
+      <button class="primary" id="verifyBtn">Check it</button>
+      <p class="state" id="verifyState">no token checked yet</p>
+      <div id="verifyOut"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>This build shows the method. It signs nothing for a real lot, clears no hold and
+    releases no funds.</p>
+</footer>
+
+<script src="/app/tweetnacl.js"></script>
+<script src="/app/sha256.js"></script>
+<script src="/app/phone.js"></script>
+<script src="/app/app.js"></script>
+</body>
+</html>

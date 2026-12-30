@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU 45-day plan</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>EU 45-day plan — courses, links and weekly work</h1>
+<p><strong>Date:</strong> 20 December 2026. Companion to <code>EU_BACKUP_PLAN_v1.md</code>.</p>
+<p><strong>Goal:</strong> on day 45 you are interview-ready, with a small portfolio and applications sent.</p>
+<h2>Start today (about 2 hours)</h2>
+<ol><li>Make an EU Login account. You need it for TRACES. Turn on two-factor authentication.</li><li>Ask the SANTE TRACES helpdesk for training profiles. Say which documents you want to train on: CHED-D and COI. Use the help page: https://webgate.ec.europa.eu/imsoc-guide/tracesnt-help/Content/en/index.html . The training site is https://webgate.training.ec.europa.eu/tracesnt/login . Do not put real data there.</li><li>Enrol in the free ITC EUDR course: https://learning.intracen.org/course/info.php?id=2781 . It takes 6 hours over 3 weeks. You get a certificate of completion.</li><li>Enrol in the free atingi course: https://online.atingi.org/enrol/index.php?id=6527 . You get a certificate of participation.</li><li>Make a folder named <code>EU_PORTFOLIO</code>. Put six files in it as you go: dossier, mapping table, COI practice, EUDR note, GS1 note, Invictus-Core case study.</li></ol>
+<h2>Courses</h2>
+<h3>Free — do these first</h3>
+<table><thead><tr><th>Course</th><th>Provider</th><th>Time</th><th>Certificate</th><th>Link</th></tr></thead><tbody><tr><td>Complying with the EU Regulation on Deforestation-free Products</td><td>ITC SME Trade Academy</td><td>6 h over 3 weeks</td><td>Yes</td><td>https://learning.intracen.org/course/info.php?id=2781</td></tr><tr><td>Traceability &amp; Digital Skills for EUDR</td><td>atingi (EU-funded)</td><td>self-paced</td><td>Certificate of participation</td><td>https://online.atingi.org/enrol/index.php?id=6527</td></tr><tr><td>Deforestation-Free Supply Chain Management &amp; EUDR Compliance</td><td>Wageningen University e-academy</td><td>self-paced</td><td>Free track: no certificate. Paid premium track: WUR certificate + final project.</td><td>https://e-academy.wur.nl/courses/course-v1:WUR+FNP90040+2026_10/about</td></tr><tr><td>TRACES NT help guides: CHED-D, COI</td><td>European Commission</td><td>self-study</td><td>No</td><td>https://webgate.ec.europa.eu/imsoc-guide/tracesnt-help/Content/en/index.html</td></tr><tr><td>EUDR Information System user guide</td><td>European Commission</td><td>self-study</td><td>No</td><td>https://agrinfo.eu/book-of-reports/eu-deforestation-regulation-publications-and-resources</td></tr></tbody></table>
+<p>Also read the EUDR due diligence guidance (ECF, Oct 2026): https://www.ecf-coffee.org/wp-content/uploads/2025/05/ECF_EUDR_Due_Diligence_Guidance_Oct2026_FINAL.pdf</p>
+<h3>Paid — choose no more than two</h3>
+<table><thead><tr><th>Course</th><th>Provider</th><th>Time</th><th>Price</th><th>Note</th><th>Link</th></tr></thead><tbody><tr><td>EUDR foundation training</td><td>Soil Association Certification (UK organic certifier)</td><td>3–5 h, self-paced, 12 months access</td><td>£175 + VAT = £210</td><td>Best short paid pick</td><td>https://www.soilassociation.org/for-business/soil-association-certification/eudr-for-business/eudr-foundation-training</td></tr><tr><td>EUDR Compliance: Due Diligence, Geolocation &amp; Risk</td><td>Udemy (Ganesh Ravikumar)</td><td>4 h 56 m, 34 lectures, updated 11/2026</td><td>Price on page</td><td>New course; 100 students at check</td><td>https://www.udemy.com/course/eudr-compliance-due-diligence-geolocation-risk</td></tr><tr><td>EU Deforestation Regulation (EUDR): Business Compliance</td><td>Udemy</td><td>Check page</td><td>Price on page</td><td>4.6 stars, 17 ratings</td><td>https://www.udemy.com/course/mastering-the-eu-deforestation-regulation-eudr</td></tr><tr><td>EUDR Add-on Training</td><td>ISCC</td><td>Self-paced, 6 months access</td><td>€350 + VAT</td><td>Attestation; aimed at auditors</td><td>https://iscc-system.org/event/eudr-training</td></tr><tr><td>EUDR Compliance Officer</td><td>Cognicert</td><td>Self-study, or live 5 days</td><td>£500 self-study; £1,200 live</td><td>Exam included</td><td>https://cognicert.com/eudr-compliance-officer</td></tr><tr><td>EU Deforestation Regulation</td><td>TÜV SÜD Academy</td><td>0.5 day virtual</td><td>from US$430</td><td>Certificate</td><td>https://www.tuvsud.com/en-us/store/academy-us/general-industry/sustainability-corporate-social-responsibility/11-28-25-0003</td></tr><tr><td>GS1 Standards for Food Traceability</td><td>GS1 US</td><td>About 4 h</td><td>$450</td><td>Badge; useful for DPP roles</td><td>https://www.gs1us.org/education-and-events/gs1-us-university/certificate-and-workshop-education/traceability-certificate-course</td></tr><tr><td>Using EPCIS for Supply Chain Visibility</td><td>GS1 US</td><td>Recorded webinar</td><td>$79</td><td>Low-cost EPCIS intro</td><td>https://www.gs1us.org/education-and-events/gs1-us-university/basic-education/using-gs1-standards-for-supply-chain-visibility</td></tr></tbody></table>
+<p>Caution: IIENSTITU lists an "EUDR Supply Chain Compliance" course ($199, shown free for a limited number of spots): https://www.iienstitu.com/en/online-courses/eudr-supply-chain-compliance-certification-course . The seller is a general online course provider. Check the content before you rely on it.</p>
+<p><strong>My pick:</strong> take the free courses first. If you pay, take Soil Association (£210) for a known name. Take GS1 US ($450) only if you target traceability or DPP roles. Paid path total: about $700–750.</p>
+<h3>Free reading for your exact niche</h3>
+<ul><li>Reg. (EU) 2019/1793, consolidated text: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF?uri=CELEX%3A02019R1793-20260218</li><li>Amendment 2026/1206 (June 2026; spices split by CN code): https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601206</li><li>Spices Board India: circulars and mandatory tests: https://indianspices.org.in/ESS_V2/mapping_list.php</li><li>Guide to turmeric export to the EU: https://exportvidhi.com/guides/how-to-export-turmeric-to-eu</li><li>TRACES CHED-D Part I guide: https://webgate.ec.europa.eu/imsoc-guide/tracesnt-help/Content/en/documents-certificates/ched/ched-d/part-i.html</li><li>Organic COI guide: https://webgate.ec.europa.eu/imsoc-guide/tracesnt-help/Content/en/documents-certificates/coi/general-user-guide/complete-and-submit.html</li></ul>
+<h2>Week by week</h2>
+<p>About 2 to 3 hours a day, 6 days a week.</p>
+<h3>Week 1 (days 1–7): TRACES and the border rule</h3>
+<ul><li>Start the ITC EUDR course.</li><li>Set up EU Login with 2FA. Ask the TRACES helpdesk for training profiles.</li><li>Read the CHED-D guide and the organic COI guide.</li><li>Start the spice mapping table: CN code → Annex → hazard → check rate → document needed. Begin with turmeric 0910 30 00, cumin, ginger, cardamom, nutmeg, coriander, fenugreek, curry, pepper and chilli. Use the current consolidated text. Check every line yourself; rates and hazards change.</li><li>Output: <code>02_spice_mapping_table</code> (version 1).</li><li>Checkpoint: mapping table v1 done.</li></ul>
+<h3>Week 2 (days 8–14): Build the Annex II dossier</h3>
+<ul><li>In the TRACES training site, create one organic COI and one CHED-D Part I for a practice consignment.</li><li>Build a mock Annex II dossier from a real past shipment. Include: invoice, packing list, official certificate (Annex IV model), lab report from an ISO/IEC 17025 lab, consignment identification code, labels (every bag carries the code).</li><li>Check the certificate rules: valid up to 4 months from issue and no more than 6 months from the lab results. It must be issued before the consignment leaves the control of the authority.</li><li>Output: <code>01_annexII_dossier</code> and <code>03_coi_practice</code> with screenshots.</li><li>Checkpoint: dossier and COI practice done.</li></ul>
+<p>Note on roles: in real life the EU importer is "Responsible for the Load" and files CHED-D Part I. An exporter can start an organic COI. The EU importer, as operator, files the EUDR due diligence statement. You can practise all of this. You cannot file for a real shipment without an EU partner. That is fine for a portfolio.</p>
+<h3>Week 3 (days 15–21): EUDR and the due diligence statement</h3>
+<ul><li>Finish the ITC course. Get the certificate.</li><li>Finish the atingi course.</li><li>Read the EUDR articles: scope (Annex I), roles (operator, downstream operator, trader), the three due diligence steps (information, risk assessment, risk mitigation), the due diligence statement, records kept for 5 years.</li><li>Make one practice due diligence file for coffee or cocoa. Spices are out of scope. This shows you can read the rule.</li><li>Output: <code>04_eudr_note</code> — one page: scope, roles, dates, and where the statement is filed (EUDR Information System on TRACES).</li><li>Checkpoint: ITC certificate done; EUDR note done.</li></ul>
+<h3>Week 4 (days 22–28): Traceability data</h3>
+<ul><li>GS1 and EPCIS week. If you pay, take the GS1 US certificate ($450). If not, take the $79 EPCIS webinar or read the free EPCIS 2.0 standard summary.</li><li>Learn the EPCIS event types: object, aggregation, transaction, transformation. Write one spice lot example: commissioning, shipping, receiving.</li><li>Output: <code>05_gs1_epcis_note</code> — one page with the lot example.</li><li>Checkpoint: GS1 note done.</li></ul>
+<h3>Week 5 (days 29–35): CV, LinkedIn and case studies</h3>
+<ul><li>Rewrite CV and LinkedIn headline: "Origin and evidence verification for agri imports."</li><li>Write 3 case studies, one page each: Annex II dossier, organic COI, Invictus-Core lot verifier. For Invictus-Core, state the real status: working copy, test keys, demo file checks in under a second, not in a live supply chain yet.</li><li>Take the optional paid EUDR course this week if you chose one (Soil Association or Udemy). Add the certificate to LinkedIn.</li><li>Output: <code>06_invictus_case_study</code>, new CV, new LinkedIn.</li><li>Checkpoint: CV, LinkedIn and 3 case studies done.</li></ul>
+<h3>Week 6 (days 36–42): Apply</h3>
+<ul><li>Send 25–30 applications. Send 10 direct messages to people in these teams.</li><li>Search these job titles: EUDR compliance specialist; import compliance analyst; trade compliance analyst; customs compliance analyst; supply chain compliance specialist; traceability specialist; food regulatory specialist; regulatory affairs assistant (spice or ingredient companies).</li><li>Target these employers: spice and ingredient importers in Rotterdam, Hamburg, Antwerp, Barcelona and Valencia; customs brokers; labs (Eurofins, SGS, Bureau Veritas, Intertek); certification bodies (Control Union, Ecocert, Soil Association); software vendors (osapiens in Mannheim and Madrid, EcoVadis in Barcelona and Warsaw, TraceX).</li><li>Live examples from Dec 2026: Volcafe EUDR GIS and Compliance Support Specialist (Amsterdam, 12-month contract); Avery Dennison EUDR Compliance Officer (Netherlands); osapiens onboarding consultant (Mannheim, Madrid).</li><li>Prepare answers for 3 questions. Are spices in EUDR? (No. Explain what is.) What does an Annex II consignment need? (Official certificate, lab report, identification code, CHED-D.) What is Invictus-Core? (A working copy that checks sample-to-report evidence; test keys; pilot open.)</li><li>Checkpoint: 25–30 applications sent.</li></ul>
+<h3>Days 43–45: Review</h3>
+<ul><li>Count replies. Fix the CV headline and the case studies.</li><li>Keep applying. Plan the next 30 days.</li><li>If no replies: widen to freight forwarders, customs brokers and certification bodies. Also look at India-based roles that serve EU clients.</li><li>Checkpoint: review done; next 30-day plan written.</li></ul>
+<h2>What you can and cannot do yet</h2>
+<table><thead><tr><th>Item</th><th>Can you do it now?</th></tr></thead><tbody><tr><td>Read TRACES guides and use the training site</td><td>Yes. Free. Ask the helpdesk for training profiles</td></tr><tr><td>Create a practice CHED-D Part I and organic COI</td><td>Yes, in the training site</td></tr><tr><td>File a real CHED-D or a due diligence statement</td><td>No. The EU importer does this</td></tr><tr><td>Build a full Annex II dossier from your own shipment</td><td>Yes</td></tr><tr><td>Show a working lot verifier</td><td>Yes. It is a working copy with test keys</td></tr><tr><td>Talk to an EU buyer about their documents</td><td>Yes</td></tr></tbody></table>
+<h2>Budget</h2>
+<ul><li>Free path: $0. EU Login, TRACES training site, ITC, atingi, Wageningen free track.</li><li>Recommended paid path: Soil Association £210 + GS1 US $450 ≈ $730.</li><li>Do not buy more than two paid courses before day 45.</li></ul>
+</div>
+</body>
+</html>

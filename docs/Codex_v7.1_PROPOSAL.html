@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invictus-Core Master Codex v7.1 — PROPOSAL</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>INVICTUS-CORE MASTER CODEX v7.1 — PROPOSAL</h1>
+<p><strong>The Adjudication Layer for Global Trade</strong> <strong>Status:</strong> <code>PROPOSAL</code> — <strong>unsigned, not effective, not binding.</strong> <strong>Supersedes:</strong> <code>Codex V7.0.md</code> (to be archived on ratification, not before). <strong>Does not supersede:</strong> <code>INVICTUS_MASTER_CODEX_v6_2</code> until Node 0 names the binding text (§0.1). <strong>Classification:</strong> CLOUD-SAFE · TENANT T0 · zero secrets · <strong>zero live data</strong>. <strong>Prepared by:</strong> AEGIS (AI Chief of Staff &amp; Systems Architect) — drafts and audits. Holds no authority. <strong>For:</strong> Manohar MN (ELITE-MANU), Founder &amp; Node 0 Lead — the sole party who may ratify this. <strong>Companion required:</strong> <code>governance/OD_REGISTER.md</code> (<code>OD-46</code>). This document cites decision ids; it is defective and must not be circulated without it.</p>
+<hr>
+<h2>How to read this diff</h2>
+<p>Every change from v7.0 carries a marker and a citation to the authority it restores.</p>
+<table><thead><tr><th>Marker</th><th>Meaning</th></tr></thead><tbody><tr><td><code>[+ Cn]</code></td><td>Added in v7.1</td></tr><tr><td><code>[~ Cn]</code></td><td>Modified from v7.0</td></tr><tr><td><code>[− Cn]</code></td><td>Removed from v7.0</td></tr><tr><td>↳</td><td>The canonical clause or defect this change answers</td></tr></tbody></table>
+<p>Section numbering is <strong>identical to v7.0</strong> so the two can be read side by side.</p>
+<hr>
+<h2>0. CHANGE REGISTER</h2>
+<table><thead><tr><th>#</th><th>§</th><th>Change</th><th>Restores / answers</th><th>Severity</th></tr></thead><tbody><tr><td>C-01</td><td>0.1</td><td>Binding-text status made an explicit, unresolved Node 0 decision</td><td><code>AEGIS.md</code> §1 (canonical = v6.2; all else archive) · Invariant 3</td><td><strong>P0</strong></td></tr><tr><td>C-02</td><td>1</td><td>Invariants expanded 5 → 8</td><td><code>AEGIS.md</code> §1.1, 1.6, 1.7, 1.8</td><td><strong>P0</strong></td></tr><tr><td>C-03</td><td>1</td><td>Zero-LLM retained as Invariant 8</td><td><code>Aegis_Boot_V2.md</code> §5.5</td><td>P1</td></tr><tr><td>C-04</td><td>2</td><td>Zone L carve-out for published aggregate customs statistics restored verbatim</td><td><code>AEGIS.md</code> §2</td><td><strong>P0</strong></td></tr><tr><td>C-05</td><td>2</td><td>Zone C carve-out for own-entity identity restored verbatim</td><td><code>AEGIS.md</code> §2</td><td><strong>P0</strong></td></tr><tr><td>C-06</td><td>3.2</td><td>Verdict record gains <code>rule_pack_valid_to</code> and <code>evaluated_at_utc</code></td><td>Invariant 5 · enables <code>EXPIRED</code></td><td>P1</td></tr><tr><td>C-07</td><td>3.3, 5</td><td>"proving the bundle was not altered" downgraded to its actual scope; <code>DETERMINISTIC</code> removed from the §5 heading</td><td>overclaim · §3.3.4 limit note · verifier absent</td><td>P1</td></tr><tr><td>C-08</td><td>3.3</td><td>Verifier marked <code>PROPOSAL</code> — no verifier exists in any repo</td><td>v7.0 claimed a delivered artefact</td><td>P1</td></tr><tr><td>C-09</td><td>4</td><td>Deputy gap marked <strong>blocking</strong>; AEGIS zone corrected to Zone R (RO)</td><td><code>Aegis_Boot_V2.md</code> §4, §6</td><td>P1</td></tr><tr><td>C-10</td><td>4</td><td>Bhavana's price access conflict resolved as a <code>PROPOSAL</code> requiring Node 0 signature</td><td>v7.0 §4 vs Boot v2.0 §4 contradiction</td><td><strong>P0</strong></td></tr><tr><td>C-11</td><td>5</td><td>Five-verdict enum <code>D-3</code> restored (v7.0 had three)</td><td><code>Aegis_Boot_V2.md</code> §5.3</td><td><strong>P0</strong></td></tr><tr><td>C-12</td><td>5</td><td>Destination / regime dimension added to the decision plane</td><td><code>AEGIS.md</code> §5 claim string · Boot v2.0 §8.3</td><td><strong>P0</strong></td></tr><tr><td>C-13</td><td>5</td><td><code>CUSTOMER_SPEC</code> row added</td><td><code>AEGIS.md</code> §4 (five rule types)</td><td>P1</td></tr><tr><td>C-14</td><td>5</td><td><code>EXPIRED</code> rows added</td><td><code>D-3</code> · Invariant 5 effective dates</td><td>P1</td></tr><tr><td>C-15</td><td>5</td><td><code>CONFLICT_ESCALATE</code> rows added</td><td><code>D-3</code> · Invariant 3</td><td>P1</td></tr><tr><td>C-16</td><td>6</td><td><code>BLOCKED</code> and <code>EXPIRED</code> states added to the lifecycle</td><td>Invariant 7 · <code>D-3</code></td><td><strong>P0</strong></td></tr><tr><td>C-17</td><td>6</td><td><code>SETTLED</code> made conditional on <code>OD-01</code> closure</td><td>Deputy unnamed in both source docs</td><td><strong>P0</strong></td></tr><tr><td>C-18</td><td>6</td><td>"no price leaks" moved from deal gate to incident trigger</td><td>category error in v7.0 §6.1</td><td>P1</td></tr><tr><td>C-19</td><td>7</td><td>Live counterparty payload removed to Zone L; §7 de-identified</td><td><code>AEGIS.md</code> §3 (no live Zone L payloads)</td><td><strong>P0</strong></td></tr><tr><td>C-20</td><td>7</td><td>Commodity conflict declared an open decision blocking rule-pack signature</td><td>v7.0 §7 vs Boot v2.0 §2</td><td><strong>P0</strong></td></tr><tr><td>C-21</td><td>8</td><td>Banned list restored to the full set; <code>"deterministic adjudication"</code> removed as a suggested replacement</td><td><code>AEGIS.md</code> §5 · <code>OD-38</code></td><td><strong>P0</strong></td></tr><tr><td>C-22</td><td>8</td><td>Liability rules extended: no exclusivity claims, no forecasts about third-party conduct</td><td>v7.0 §7 line 103 breached its own §8</td><td>P1</td></tr><tr><td>C-23</td><td>0</td><td><code>OD-46</code> companion requirement stated</td><td><code>OD-46</code></td><td>P1</td></tr><tr><td>C-24</td><td>9</td><td>Change control: who may ratify, how supersession works</td><td>Invariant 3 · no-self-merge</td><td>P1</td></tr></tbody></table>
+<hr>
+<h2>0.1 BINDING-TEXT STATUS — <code>[+ C-01]</code> — <strong>UNRESOLVED, BLOCKS RATIFICATION</strong></h2>
+<p>↳ <strong>Restores:</strong> <code>AEGIS.md</code> §1 — <em>"Canonical spec: <code>INVICTUS_MASTER_CODEX_v6_2</code> only. Every other specification is archive."</em> · <strong>Invariant 3</strong> — if two documents disagree that is a P0 defect, and the disagreement is logged, never resolved silently.</p>
+<p><strong>Fact as audited on 2 Dec 2026:</strong> <code>INVICTUS_MASTER_CODEX_v6_2</code> exists as a <strong>reference, not as a file</strong>, anywhere in the workspace. 81 citations across 11 documents defer to it. <code>Codex V7.0.md</code> sits at repository root, where a canonical specification would live.</p>
+<p><strong>Consequence:</strong> until Node 0 names the binding text, every audit is unauditable and this document is a draft among drafts.</p>
+<p><strong>Node 0 must choose exactly one:</strong></p>
+<table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody><tr><td><strong>A.</strong> Land v6.2 as a file</td><td>v7.1 becomes a proposal against a present authority. Cleanest.</td></tr><tr><td><strong>B.</strong> Ratify v7.1 as canonical</td><td>v6.2 is archived as narrative; 81 citations must be re-pointed.</td></tr><tr><td><strong>C.</strong> Neither</td><td>Status quo continues; no merge may be approved on a specification conflict.</td></tr></tbody></table>
+<p><code>ASSUMPTION</code> — Option A is the cheaper route and is what this document presumes.</p>
+<hr>
+<h2>1. SYSTEM INVARIANTS <code>[~ C-02]</code> <code>[+ C-03]</code></h2>
+<p>↳ <strong>Restores:</strong> <code>AEGIS.md</code> §1 in full (eight invariants). v7.0 held five and had dropped Invariants 1, 6, 7 and 8 — including <code>BLOCKED is terminal</code>, without which the outcome enum has no meaning.</p>
+<ol><li><strong>Governing law.</strong> <em>AI assists, deterministic code verifies, evidence proves, humans release.</em> <code>[+ C-02]</code></li><li><strong>Fail closed.</strong> Missing, unverified, expired, conflicting, unsigned or ambiguous input resolves to <code>HOLD</code> or <code>BLOCKED</code>. Never <code>PASS</code>.</li><li><strong>One verdict per condition.</strong> If two services, documents or schemas produce different outcomes for the same condition, that is a <strong>P0 defect — halt the merge.</strong></li><li><strong>Partition integrity.</strong> Counterparty identity never enters Zone C. Price, margin or freight rate never enters Zone L. A leak is a quarantine <strong>and</strong> a security incident.</li><li><strong>Single source of limits.</strong> Every threshold, fee, percentage and borderline floor lives in a signed, effective-dated rule pack. Never in prose, prompts, documents or constants.</li><li><strong>No bypass.</strong> T0 proprietary trades and <code>TN-*</code> CaaS tenants execute the same Intake Gate, engine, rule packs and verdict table. <code>[+ C-02]</code></li><li><strong><code>BLOCKED</code> is terminal.</strong> No exit, no override, no re-sign. A new sample or new rule version creates a new append-only record; prior verdicts are never mutated. <code>[+ C-02]</code></li><li><strong>Borderline results are never human-overridden.</strong> Only a fresh accredited re-test on a newly sealed sample clears a <code>HOLD</code>. <code>[+ C-02]</code></li><li><strong>Zero LLM authority.</strong> LLMs hold zero authority over MRL verdicts, unit conversions, rule arithmetic, sanctions clearance or the assignment of any value in §5. <code>[+ C-03]</code></li></ol>
+<hr>
+<h2>2. ZERO-TRUST TOPOLOGY &amp; REPOSITORIES <code>[~ C-04]</code> <code>[~ C-05]</code></h2>
+<p>↳ <strong>Restores:</strong> <code>AEGIS.md</code> §2 — the two carve-outs v7.0 deleted. Both deletions silently outlawed nodes already assigned:</p>
+<ul><li>Without the Zone L carve-out, <strong>Node 3 is non-compliant by charter</strong>: its entire dataset is published aggregate customs statistics.</li><li>Without the Zone C carve-out, <strong>Node 6 cannot hold an MT700</strong>: the message carries our own legal name, our bank and our AD Code.</li></ul>
+<table><thead><tr><th>Zone</th><th>Repo</th><th>Authorized access</th><th>Permitted</th><th>Strictly forbidden</th></tr></thead><tbody><tr><td><strong>R</strong> Root Control</td><td><code>invictus-node0</code></td><td>Elite_Manu + Deputy</td><td>Identity vault (<code>SUP-</code>/<code>BUY-</code>/<code>CHA-</code> tokens), signed rule packs, kill switch, hardware release policy, WORM raw custody</td><td>Unredacted cross-zone export</td></tr><tr><td><strong>L</strong> Discovery &amp; KYB</td><td><code>invictus-left</code></td><td>Bhavana, Thanushree, Pareekshith</td><td>Real legal names, UBOs, tax/customs IDs, registry scrapes, DOM/WARC snapshots, SHA-256 snapshots, sanctions screening, <code>CounterpartyAssertion</code></td><td>Any price, quote, margin, L/C amount, currency digit — <strong>except published aggregate customs statistics (HMRC/Eurostat), which are permitted</strong> <code>[~ C-04]</code></td></tr><tr><td><strong>C</strong> Compliance &amp; Deal Graph</td><td><code>invictus-right</code></td><td>Trisha, Rakshith, Sayed</td><td>Tokens only (<code>BUY-XXX</code>), prices, redacted COA derivatives, verdicts, deal state, AD Code, LEO, UTC timers</td><td>Counterparty names, UBOs, emails, phone, tax/customs IDs — <strong>own-entity identity (Invictus, its CHA, its bank) is permitted</strong> <code>[~ C-05]</code></td></tr><tr><td><strong>Shared Core</strong></td><td><code>invictus-contracts</code></td><td>Read-only for all</td><td>Pydantic v2 schemas (<code>tenant_id</code> enforced), rules engine, allow-list redaction, CI golden + canary suite</td><td>Secrets, keys, live deal data</td></tr></tbody></table>
+<p><code>[− C-04/C-05]</code> The words <strong>"ZERO"</strong> as absolutes, unqualified, are removed from both rows. An absolute rule with no named exception is how a node becomes illegal overnight.</p>
+<hr>
+<h2>3. THE CRYPTOGRAPHIC MOAT</h2>
+<h3>3.1 Pillar 1 — Binding sample to report <em>(unchanged)</em></h3>
+<ol><li>Immutable sample ID: UUIDv4 minted at the sampling event.</li><li>Custody chain: every transfer (sampler → courier → lab) logged as a JSON event (<code>from</code>, <code>to</code>, <code>timestamp_utc</code>, <code>photo_hash</code>) and hash-chained.</li><li>Golden thread: the report manifest embeds <code>sample_id</code>, physical <code>seal_id</code> and <code>custody_chain_root_hash</code>. The report is invalid without the matching chain.</li></ol>
+<h3>3.2 Pillar 2 — Exact law evaluation <code>[~ C-06]</code></h3>
+<p>↳ <strong>Restores:</strong> Invariant 5 (effective-dated limits) and creates the state <code>EXPIRED</code> needs.</p>
+<ol><li>Versioned rule packs: immutable YAML, <code>valid_from</code> / <code>valid_to</code>.</li><li>The "as-of" evaluator accepts <code>evaluation_date</code> and selects the pack where <code>valid_from &lt;= evaluation_date &lt;= valid_to</code>.</li><li>The verdict record <strong>must</strong> carry all five fields — v7.0 carried three:</li></ol>
+<pre><code>outcome              # one of the five in §5
+rule_pack_id
+rule_pack_hash
+effective_date
+rule_pack_valid_to   # [+] C-06 — without this a bundle cannot detect lapse
+evaluated_at_utc     # [+] C-06 — the timestamp the claim string asserts
+destination_regime   # [+] C-12 — the claim string asserts this, so the record must hold it</code></pre>
+<h3>3.3 Pillar 3 — Offline-verifiable bundle <code>[~ C-07]</code> <code>[~ C-08]</code></h3>
+<ol><li>Canonical bundle: ZIP containing <code>verdict.json</code>, <code>manifest.json</code> (hashes of all files), original lab PDF, custody chain JSON.</li><li>Ed25519 signature over the manifest; public key published.</li><li>RFC 3161 timestamp from an independent third party over the manifest hash.</li><li>Verification: an open verifier re-calculates hashes, checks signatures and re-runs the evaluation.</li></ol>
+<p><code>[~ C-07]</code> <strong>Scope correction.</strong> v7.0 §3.3.4 said the verifier proves <em>"the bundle was not altered."</em> It does not, and saying so reintroduces a banned claim in different words.</p>
+<blockquote>The verifier proves the hashed bytes are <strong>unaltered since sealing at <code>&lt;UTC timestamp&gt;</code></strong>, and that the verdict follows from the stated rule pack for the stated destination. It does <strong>not</strong> prove the laboratory told the truth, that the sample was representative of the lot, or that any border authority will act in any particular way.</blockquote>
+<p><code>[+ C-08]</code> <strong>Status of the verifier:</strong> <code>PROPOSAL</code>. No verifier exists in <code>invictus-contracts</code> or any zone repository as at 2 Dec 2026. v7.0 described it in the present tense. Until one is published and tested against a sealed bundle, the phrase "a third party can verify offline" is a design intent, not a capability.</p>
+<hr>
+<h2>4. SQUAD ROSTER &amp; RACI <code>[~ C-09]</code> <code>[~ C-10]</code></h2>
+<table><thead><tr><th>Member</th><th>Node / Zone</th><th>Mandate</th></tr></thead><tbody><tr><td><strong>Manohar (Elite_Manu)</strong></td><td>Node 0 · Zone R</td><td>Architect; identity vault; rule-pack signing; kill-switch release; dual-human release</td></tr><tr><td><strong>AEGIS</strong></td><td><strong>Zone R (RO)</strong> <code>[~ C-09]</code></td><td>Drafts, audits, writes tests, refuses non-compliant instructions. <strong>No authority</strong></td></tr><tr><td><strong>Bhavana S Yadgir</strong></td><td>Zone L <code>[~ C-10]</code></td><td>Buyer discovery; outreach; CHA freight quotes <strong>as tokens only</strong> — see §4.1</td></tr><tr><td><strong>Thanushree M N</strong></td><td>Node 3 · Zone L</td><td>Directory &amp; RASFF extractor; SHA-256 DOM snapshots; prompt-injection sanitisation</td></tr><tr><td><strong>Pareekshith</strong></td><td>Nodes 1 &amp; 4 · Zone L</td><td>Ingest vault; price-leak quarantine; counterparty memory; sanctions screening</td></tr><tr><td><strong>Trisha JM</strong></td><td>Node 2 · Zone C</td><td>Governance gate; Ed25519 ledger; RFC 3161 anchoring; uniqueness indices; CI gate</td></tr><tr><td><strong>Rakshith Sindhe E</strong></td><td>Node 5 · Zone C</td><td>WORM intake; dual-parser (Docling + pdfplumber); graded lab authenticity; MRL engine</td></tr><tr><td><strong>Sayed Abdul Rahman</strong></td><td>Node 6 · Zone C</td><td>UTC timers; MT700/707 parser; ICEGATE AD Code / LEO; <code>/verify/</code> page</td></tr><tr><td><strong>Named Deputy</strong></td><td>Zone R</td><td><strong><code>OD-01</code> OPEN — BLOCKING.</strong> No dual-human release exists until this is signed <code>[~ C-09]</code></td></tr></tbody></table>
+<p><code>[~ C-09]</code> AEGIS's zone is corrected to <strong>Zone R (RO)</strong> per <code>Aegis_Boot_V2.md</code> §4. v7.0 said "Orchestration (RO)", which names no zone and therefore no partition to be audited against.</p>
+<h3>4.1 Bhavana's price access — <code>[~ C-10]</code> — <strong>CONTRADICTION LOGGED, DECISION REQUIRED</strong></h3>
+<p>Two documents dated the same day assign opposite permissions:</p>
+<table><thead><tr><th>Source</th><th>Assignment</th></tr></thead><tbody><tr><td><code>Codex V7.0.md</code> §4</td><td><em>"Ops (Zone L + <strong>C Quotes</strong>)"</em> — buyer discovery, outreach, CHA freight quotes via <code>BUY-XXX</code></td></tr><tr><td><code>Aegis_Boot_V2.md</code> §4</td><td><em>"Zone L … Names/ports only, <strong>no prices</strong>"</em></td></tr></tbody></table>
+<p>Both cannot be true, and the roster is what people build against. This is the same question that produced Node 3's unit-price filter.</p>
+<p><strong><code>PROPOSAL</code> — default to the stricter reading:</strong> Bhavana operates in <strong>Zone L only</strong>. She collects CHA quotes and writes them as opaque tokens (<code>QUOTE-XXX</code>) with no currency digits; the token resolves to a value in Zone C, where the price is held. She never sees a price. Rationale: fail-closed, least privilege, and it keeps the one person with the widest supplier contact list outside the price partition.</p>
+<p><strong>Node 0 must sign or reverse this.</strong> Until signed, v7.1 is not implementable at the roster.</p>
+<hr>
+<h2>5. DECISION PLANE &amp; VERDICT TABLE <code>[~ C-07]</code> <code>[~ C-11]</code> <code>[+ C-12]</code> <code>[+ C-13]</code> <code>[+ C-14]</code> <code>[+ C-15]</code></h2>
+<p>↳ <strong>Restores:</strong> <code>Aegis_Boot_V2.md</code> §5.3 <code>D-3</code> — <code>PASS</code>, <code>HOLD</code>, <code>BLOCKED</code>, <code>CONFLICT_ESCALATE</code>, <code>EXPIRED</code>. v7.0 defined three and had lost two. A specification with a smaller outcome space than the engine is an Invariant 3 defect.</p>
+<p><code>[~ C-07]</code> <strong>Heading narrowed.</strong> v7.0 titled this section <em>"DETERMINISTIC DECISION PLANE"</em>. The verdict path is deterministic once a signed rule pack and hash are present, and it is <strong>not</strong> deterministic before that, because §3.3 has no published verifier and §5 row 9 refuses to evaluate an unsigned pack. A heading that asserts the property unconditionally is the same overclaim as §3.3.4.</p>
+<p><strong>Enum <code>D-3</code> (five values, exhaustive, no extensions without a signed amendment):</strong></p>
+<p><code>PASS</code> · <code>HOLD</code> · <code>BLOCKED</code> · <code>CONFLICT_ESCALATE</code> · <code>EXPIRED</code></p>
+<p><strong>Engine rules:</strong> pure Python; <code>Decimal</code> only; ND-first; <code>&lt;LOQ</code> is <code>LT</code>, never <code>ND</code>; one comparator per rule type; no LLM in the path.</p>
+<table><thead><tr><th>#</th><th>Evaluated condition</th><th>Outcome</th><th>Notes</th></tr></thead><tbody><tr><td>1</td><td><code>ND</code> / absent on a required analyte</td><td><code>PASS</code> (analyte)</td><td></td></tr><tr><td>2</td><td><code>PRESENT</code> on a zero-tolerance analyte (Sudan dyes, *Salmonella`)</td><td><code>BLOCKED</code></td><td>Terminal</td></tr><tr><td>3</td><td>Numeric result exceeds the limit after the uncertainty rule</td><td><code>BLOCKED</code></td><td>Terminal</td></tr><tr><td>4</td><td>Numeric result between borderline floor and limit</td><td><code>HOLD</code></td><td>Fresh accredited re-test on a newly sealed sample</td></tr><tr><td>5</td><td><code>LT</code> reading where <code>LOQ &gt; limit</code></td><td><code>HOLD</code></td><td>Requires a method with <code>LOQ &lt;= limit</code></td></tr><tr><td>6</td><td>Dual-parser numeric mismatch</td><td><code>HOLD</code></td><td>Human verification against WORM original</td></tr><tr><td>7</td><td>Lab authenticity Method D (unverified)</td><td><code>HOLD</code></td><td>Upgrade required</td></tr><tr><td>8</td><td>Sanctions screening confirmed hit</td><td><code>BLOCKED</code></td><td>Terminal</td></tr><tr><td>9</td><td>Unsigned rule pack, or <code>rule_pack_hash</code> mismatch</td><td><code>HOLD</code></td><td>Engine refuses to evaluate</td></tr><tr><td>10</td><td><strong>No rule pack effective for <code>destination_regime</code> on <code>evaluation_date</code></strong></td><td><strong><code>EXPIRED</code></strong> <code>[+ C-14]</code></td><td></td></tr><tr><td>11</td><td><strong><code>evaluation_date</code> after <code>rule_pack_valid_to</code></strong></td><td><strong><code>EXPIRED</code></strong> <code>[+ C-14]</code></td><td></td></tr><tr><td>12</td><td><strong>Two rule packs simultaneously effective for one (<code>analyte</code>, <code>destination_regime</code>)</strong></td><td><strong><code>CONFLICT_ESCALATE</code></strong> <code>[+ C-15]</code></td><td>Invariant 3; halt, do not pick</td></tr><tr><td>13</td><td><strong>Cross-parser <code>destination_regime</code> mismatch (e.g. NI vs GB)</strong></td><td><strong><code>CONFLICT_ESCALATE</code></strong> <code>[+ C-15]</code></td><td></td></tr><tr><td>14</td><td><strong><code>CUSTOMER_SPEC</code> stricter than law, and exceeded</strong></td><td><strong><code>BLOCKED</code></strong> (claim-level) <code>[+ C-13]</code></td><td>Blocks the claim made, not a statutory breach; reason code <code>CUSTOMER_SPEC</code></td></tr></tbody></table>
+<p><code>[+ C-12]</code> <strong>Destination is a dimension of the decision plane.</strong> The claim string in §8.2 asserts <em>"for destination <code>&lt;regime&gt;</code>"</em>. v7.0's decision plane had no regime column at all, while <code>Aegis_Boot_V2.md</code> §8.3 requires verification of Node 5's destination mapping. Rows 10–13 exist because of that gap. Without them the engine cannot produce the sentence the company publishes.</p>
+<p><code>[+ C-13]</code> <code>CUSTOMER_SPEC</code> is one of the five rule types in <code>AEGIS.md</code> §4 and the only one that makes a commercial promise reproducible rather than aspirational. It was absent from v7.0.</p>
+<p><strong><code>HOLD</code> is not a soft pass.</strong> <code>HOLD</code> blocks dispatch. It is cleared only by a fresh accredited re-test on a newly sealed sample, never by a human override (Invariant 8).</p>
+<hr>
+<h2>6. DEAL LIFECYCLE <code>[~ C-16]</code> <code>[~ C-17]</code> <code>[~ C-18]</code></h2>
+<p><strong>States:</strong> <code>DISCOVERED</code> · <code>SCREENED</code> · <code>EVIDENCE_LOCKED</code> · <code>VERIFIED</code> · <code>SETTLEMENT_READY</code> · <code>SETTLED</code> · <code>BLOCKED</code> (terminal) <code>[+ C-16]</code> · <code>EXPIRED</code> <code>[+ C-16]</code></p>
+<table><thead><tr><th>Transition</th><th>Gate</th></tr></thead><tbody><tr><td><code>DISCOVERED → SCREENED</code></td><td>Valid KYB assertion + zero sanctions hits <code>[~ C-18]</code></td></tr><tr><td><code>SCREENED → EVIDENCE_LOCKED</code></td><td>Raw lab PDF hashed and WORM-locked + Method A/B/C verified + seal not previously used</td></tr><tr><td><code>EVIDENCE_LOCKED → VERIFIED</code></td><td>Dual parsers agree + every analyte below the borderline floor → <code>PASS</code></td></tr><tr><td><code>VERIFIED → SETTLEMENT_READY</code></td><td>AD Code active, MT700 parsed, UTC timers armed, rule pack effective at dispatch</td></tr><tr><td><code>SETTLEMENT_READY → SETTLED</code></td><td>Valid Ed25519 signatures from Manohar <strong>and the named Deputy</strong> — <strong>blocked while <code>OD-01</code> is open</strong> <code>[~ C-17]</code></td></tr><tr><td><code>ANY_ACTIVE → REEVALUATION_REQUIRED</code></td><td>Node 0 publishes a new rule pack</td></tr><tr><td><code>ANY_ACTIVE → EXPIRED</code></td><td>The governing rule pack lapses before settlement <code>[+ C-16]</code></td></tr><tr><td><code>ANY_ACTIVE → BLOCKED</code></td><td>Any terminal <code>BLOCKED</code> verdict in §5 <code>[+ C-16]</code></td></tr></tbody></table>
+<p><code>[~ C-17]</code> <strong>The terminal edge was unreachable.</strong> v7.0 required a Deputy signature while <code>OD-01</code> is open in both source documents. As written, the first successful pilot could not be marked <code>SETTLED</code>. The transition is now explicitly conditional, so the blocker is visible in the state machine rather than discovered at close.</p>
+<p><code>[+ C-16]</code> v7.0's lifecycle had no <code>BLOCKED</code> state, although §5 and Invariant 7 both make <code>BLOCKED</code> terminal. A lot that blocks had nowhere to go.</p>
+<p><code>[~ C-18]</code> <strong>"No price leaks" is removed as a deal gate.</strong> A price leak is a defect in our middleware, not a property of the counterparty. As a gate, our own bug blocks a buyer's progression; the correct response is a <strong>security incident and a quarantine</strong>, which is what now happens. Deal-state transitions describe the counterparty; incidents describe us.</p>
+<hr>
+<h2>7. PILOT &amp; EXECUTION STATUS <code>[− C-19]</code> <code>[+ C-20]</code></h2>
+<p><code>[− C-19]</code> <strong>REMOVED — live counterparty payload.</strong></p>
+<p>↳ <strong>Restores:</strong> <code>AEGIS.md</code> §3 — <em>"no live Zone R, L or C payloads — no real counterparty names, UBOs, bank details, tax IDs, COAs or prices."</em></p>
+<p>v7.0 §7 carried a real trading name, its jurisdiction, the fact that physical samples had shipped, the order quantity and the product mix — inside a document whose line 3 prints <code>CLOUD-SAFE · … zero live data</code>. <strong>A master codex is the most-copied artefact in the system and is pasted into third-party models.</strong> All live status is moved to Zone L: <code>invictus-left</code> → pilot status record, access-restricted to Bhavana, Thanushree, Pareekshith and Node 0.</p>
+<p>This document carries, at most, a pointer and an unresolved decision. It never carries a name.</p>
+<p><code>[+ C-20]</code> <strong>OPEN DECISION — blocks rule-pack signature.</strong></p>
+<table><thead><tr><th>Source</th><th>Statement</th></tr></thead><tbody><tr><td><code>Aegis_Boot_V2.md</code> §2</td><td>Commodity: <strong>turmeric (HS 0910 30 00) only</strong></td></tr><tr><td><code>Codex V7.0.md</code> §7</td><td><strong>8 metric tons, mixed spices</strong></td></tr><tr><td>Earlier execution set</td><td><strong>1–5 metric tons</strong></td></tr></tbody></table>
+<p>Three values for the same pilot. The commodity decides the rule pack, the analyte list, the MRL set and the border regime. Until Node 0 states which, no rule pack can be signed and no verdict is meaningful — a verdict evaluated against the wrong analyte list is worse than no verdict.</p>
+<p><strong>Also unresolved in the same section, and not to be restated as fact:</strong> whether the counterparty has cleared customs, and whether any downstream supplier will adopt the <code>/verify/</code> standard. Both are forecasts about third parties, and §8 forbids publishing forecasts.</p>
+<hr>
+<h2>8. EXTERNAL COMMUNICATION RULES <code>[~ C-21]</code> <code>[~ C-22]</code></h2>
+<h3>8.1 The Grep Check <code>[~ C-21]</code></h3>
+<p>↳ <strong>Restores:</strong> <code>AEGIS.md</code> §5 and <code>OD-38</code>. v7.0's list held nine terms of twenty-two. A <strong>weaker</strong> grep check is worse than none, because it certifies non-compliant copy as clean.</p>
+<p><strong>Forbidden in code, UI, certificates, outreach and any document leaving the ecosystem:</strong></p>
+<blockquote>safe · certified · certified compliant · approved · guaranteed · zero-ETO · tamper-proof · escrow · 100% · bank-grade · Trojan Horse · Whale · first · only · unique · nobody · white space · without trusting us · deterministic <em>(external, until bundle replay is byte-for-byte)</em> · end-to-end · blockchain · Zero-Rejection</blockquote>
+<p><code>[− C-21]</code> <strong>Removed suggestion:</strong> v7.0 §8 offered <em>"deterministic adjudication"</em> as the replacement for <em>"AI-powered compliance"</em>. That substitutes one banned term for another. Because a reader cannot see which use of <em>adjudication</em> is meant, the replacement is the claim string in §8.2, which asserts what happened and nothing more.</p>
+<h3>8.2 Claim string <em>(unchanged in wording)</em></h3>
+<p>The canonical §5 heading for this string contains a term that §8.1 bans in external copy. This document uses the short name for that reason; the string itself is unchanged, and it is the wording to use for anything leaving the ecosystem.</p>
+<blockquote>"Submitted evidence is consistent with rule set <code>&lt;hash&gt;</code> effective <code>&lt;date&gt;</code> for destination <code>&lt;regime&gt;</code> as evaluated on <code>&lt;UTC_timestamp&gt;</code>, for the analytes tested."</blockquote>
+<h3>8.3 Liability rules <code>[~ C-22]</code></h3>
+<ul><li>Never state or imply that a border officer will skip, reduce or avoid an inspection.</li><li>Never promise a <code>Zero-Rejection</code> outcome, or any rejection rate.</li><li>Never claim exclusivity, primacy or that no comparable service exists.</li><li>Never state a forecast about a third party's future conduct as fact — <em>"will adopt"</em>, <em>"will move"</em>, <em>"will require"</em> are all forbidden.</li><li>Never describe the bundle as unalterable or the sample as representative of the lot.</li><li>Pricing never appears in prose; it lives in signed rate cards.</li><li>State strictly: <em>"We adjudicate evidence sufficiency against the rule pack prior to dispatch."</em></li></ul>
+<hr>
+<h2>9. CHANGE CONTROL <code>[+ C-24]</code></h2>
+<ol><li><strong>Ratification.</strong> Only Node 0 may ratify this or any codex. AEGIS drafts; AEGIS never signs, and never merges its own PR.</li><li><strong>Supersession.</strong> A version becomes binding only when Node 0 states so in writing and the prior version is moved to <code>archive/</code>. A file placed at repository root is <strong>not</strong> ratification — that is how v7.0 arrived at root while v6.2 was still named canonical.</li><li><strong>Contradiction log.</strong> Where two live documents disagree, log the contradiction with both citations. Do not silently pick one (Invariant 3).</li><li><strong>Numbering.</strong> One binding codex version at a time. Proposals live in <code>docs/</code> with <code>_PROPOSAL</code> in the filename.</li><li><strong>Companion.</strong> Any circulating copy citing decision ids carries <code>governance/OD_REGISTER.md</code> (<code>OD-46</code>).</li></ol>
+<hr>
+<h2>10. RATIFICATION BLOCK — what is waiting on Node 0</h2>
+<table><thead><tr><th>#</th><th>Decision</th><th>Blocks</th></tr></thead><tbody><tr><td><strong>D-0</strong></td><td>Name the binding text: land v6.2, or ratify v7.1 (§0.1)</td><td>Everything. No merge may be approved on a spec conflict</td></tr><tr><td><strong>D-1</strong></td><td>Commodity and quantity of the pilot: turmeric only, or mixed spice, and what tonnage (§7)</td><td>Rule pack signing; analyte list; MRL set</td></tr><tr><td><strong>D-2</strong></td><td>Bhavana's price access: Zone L restricted, or C-quote access (§4.1)</td><td>Roster; Node 3 price-filter design</td></tr><tr><td><strong>D-3</strong></td><td>Whether the Zone L carve-out for published aggregate customs statistics stands (§2)</td><td>Node 3's lawfulness; its entire dataset</td></tr><tr><td><strong>D-4</strong></td><td>Deputy nomination — <code>OD-01</code> (§4)</td><td><code>SETTLED</code> is unreachable; dual-human release does not exist</td></tr><tr><td><strong>D-5</strong></td><td>Whether v7.1 becomes canonical or is returned for amendment</td><td>All 24 changes above</td></tr></tbody></table>
+<p><strong>Signed:</strong> ______________________  <strong>Manohar MN, Node 0</strong>  <strong>Date:</strong> ____________</p>
+<p><em>— End of Codex v7.1 PROPOSAL. Prepared by AEGIS. Not signed, not effective. AEGIS holds no authority to sign this document, to issue or alter any verdict, to clear a <code>HOLD</code>, or to merge it.</em></p>
+</div>
+</body>
+</html>

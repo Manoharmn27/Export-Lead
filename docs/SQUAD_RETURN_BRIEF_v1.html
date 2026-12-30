@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad return brief — week of 23 December 2026</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Squad return brief — week of 23 December 2026</h1>
+<p><strong>For:</strong> Node 0 (Manohar) and the squad: Bhavana, Thanushree, Pareekshith, Trisha, Rakshith, Sayed <strong>Date:</strong> 22 December 2026 <strong>Read with:</strong> <code>docs/ADJUDICATION_RUNBOOK_v1.md</code>, <code>docs/ADJUDICATION_THESIS_v1.0.md</code>, <code>docs/BUFFALO_MEAT_EXPORT_ANALYSIS_v1.md</code>, <code>docs/CIS_MEAT_MARKETS_AND_ARCHITECTURE_v1.md</code></p>
+<h2>1. Where we stopped, in five lines</h2>
+<ol><li>Spice pilot: Lot 1 turmeric is with the Dutch importer; Lot 2 is in preparation with a lab.</li><li>Verifier: <code>python -m app.demo</code> passes 16 of 16. It uses <strong>test keys</strong> and a <strong>fixture bundle</strong>. No signed rule pack. <code>D-1</code>, <code>D-2</code>, <code>D-3</code> are open.</li><li><strong>Lot 1 status is contradictory in our own files.</strong> One note says the Dutch importer holds Lot 1 with quality findings. An earlier note says Lot 1 is not in a supply chain yet. Both cannot be true.</li><li>New work: buffalo meat analysis and the six-market brief are written. The recommended first move is a service to APEDA meat plants, not trading. First market to test: Oman.</li><li>GIBA form is not filed. <code>docs/REPLY_GIBA_v3.md</code> is a draft. The profile copy is ready in <code>docs/PROFILE_COPY_v1.md</code>.</li></ol>
+<h2>2. Node 0 decisions due before the squad starts (Day 1)</h2>
+<table><thead><tr><th>#</th><th>Decision</th><th>Why it blocks</th></tr></thead><tbody><tr><td>1</td><td><strong>Lot 1: which statement is true?</strong> Write one sentence that the whole company uses, and delete the other version from every file</td><td>Bhavana cannot write to a buyer or a programme with two versions. The GIBA reply in <code>REPLY_GIBA_v3.md</code> depends on it</td></tr><tr><td>2</td><td><strong>Course track: free or premium?</strong></td><td>Decides whether the Wageningen line says "in progress" or "completed, certificate held". The profile copy is ready for both</td></tr><tr><td>3</td><td><strong>This week's priority: spices or meat?</strong></td><td>One destination, one commodity. Two tracks with six part-time people will finish neither</td></tr><tr><td>4</td><td><strong>Name the Deputy.</strong> The seat is open since OD-01</td><td>Two-key release does not exist until a second person holds a key. No outside buyer record can be issued without it</td></tr><tr><td>5</td><td><strong>Sign or reject the three open decisions.</strong> For spices: turmeric, EU, FSSAI/EU rule source. For meat: buffalo (0202 30 00), Oman, FSSAI + MAFWR + i-CAS</td><td>No pack, no check. The engine refuses to evaluate without a pack, and that is correct</td></tr></tbody></table>
+<h2>3. Week 1 tasks by owner</h2>
+<p>"Done when" is the test. If the test fails, the task is not done.</p>
+<h3>Bhavana — buyers and documents (Zone L, then C for figures)</h3>
+<ol><li><strong>Write the Lot 1 sentence</strong> with Node 0, put it in <code>docs/LOT1_STATUS_v1.md</code>, and remove the other version.</li><li><strong>Chase the GIBA form.</strong> List exactly what is missing: partner details, financial note, commitment letter. Put it in <code>docs/GIBA_CHECKLIST_v1.md</code>. Do not send. Give the list to Node 0.</li><li><strong>Buyer one-pager for spices.</strong> One page, plain text: the lot, the file, the check. No claim outside the approved sentence. Use the buyer-trust order: lot documents first, credentials last.</li><li><strong>Buffalo plant list.</strong> Call 3 plants: Fair Exports Kalaburagi (APEDA/244), Taj Cold Storage Kalaburagi (APEDA/243), Al Kabeer (Sangareddy, APEDA/16). Ask the quality head one question: "For your Russia or Egypt shipments, who checks the sample-to-container link before the container leaves?" Log name, role, answer. Do not sell on the first call.</li></ol>
+<p><strong>Done when:</strong> Lot 1 has one sentence; the GIBA checklist has every open item with an owner; three plants are logged with a named person and an answer.</p>
+<h3>Thanushree — Node 3, directory and storage</h3>
+<ol><li><strong>Move snapshots and audit records to persistent storage.</strong> Today Node 3 runs on an ephemeral disk. Done when a redeploy keeps a snapshot and an audit row.</li><li><strong>Build the Oman input sheet</strong>: MAFWR permit, halal by i-CAS, product registration with FSQC, Arabic label, CEPA certificate of origin. Add the Oman halal rule date of 1 July 2027 to the watch list.</li><li><strong>Build the Russia watch list</strong>: the 15 approved plants, the 2 restricted, the suspensions from Rosselkhoznadzor letters. Check the list weekly and log the date of each check.</li></ol>
+<p><strong>Done when:</strong> storage survives redeploy; the Oman sheet has a source URL and a date for every row; the Russia list has a "last checked" date.</p>
+<h3>Pareekshith — Node 1/4, screening and custody</h3>
+<ol><li><strong>Device enrolment test on a real phone.</strong> Enrol one sampler device, capture one envelope, and show the gate refuses a second envelope on the same seal number.</li><li><strong>Fix the custody chain check</strong>: the lab report must carry the seal number, or the chain stops. Write the fail case as a test.</li><li><strong>Sanctions and identity screen</strong> for one sample plant (KYB) as a run-through. No real buyer data in Zone L.</li></ol>
+<p><strong>Done when:</strong> three tests pass and one of them is a refusal (the system says HOLD, not PASS).</p>
+<h3>Trisha — Node 2, governance</h3>
+<ol><li><strong>Rule pack skeleton for the chosen destination.</strong> Signed fields: commodity, HS code, destination, effective from, effective to, analyte list, limit, unit, source citation. Unsigned draft is fine for this week.</li><li><strong>CI gate check</strong>: confirm that no path exists from BLOCKED to any other state.</li><li><strong>Publish the claim string</strong> for the <code>/verify/</code> page: "Manual review — ledger anchoring and signed rule packs not yet active." One sentence, used everywhere.</li></ol>
+<p><strong>Done when:</strong> the pack skeleton has a date and a source for every limit; the CI refusal test is in the repo; the claim string is in one file.</p>
+<h3>Rakshith — Node 5, intake and lab read</h3>
+<ol><li><strong>Lab letter of intent (draft for Node 0 to send):</strong> seal number printed on the report; photo of the sealed sample on receipt; ISO/IEC 17025 scope stated on the report.</li><li><strong>Dual-parser refusal test</strong>: two parsers disagree on a value or unit → HOLD. Include a lab result whose detection limit is above the legal limit → HOLD, not PASS.</li><li><strong>Species test plan for meat:</strong> DNA species check recorded against the same lot name, if the destination or buyer asks.</li></ol>
+<p><strong>Done when:</strong> the refusal tests pass; the lab letter is ready for signature.</p>
+<h3>Sayed — Node 6, timers and the verify page</h3>
+<ol><li><strong>MT700 / document pack parser dry run</strong> with a sample set (invoice, packing list, BL, health certificate). No real names in Zone C.</li><li><strong>Timer check</strong>: a release timer starts only on a PASS. It never starts on HOLD.</li><li><strong>Verify page stub</strong>: one page per lot, with the approved claim string and the bundle link.</li></ol>
+<p><strong>Done when:</strong> the timer test passes; the page opens from a local URL and shows the claim string.</p>
+<h2>4. Rules that stay in force</h2>
+<ul><li>AI assists, rule code verifies, evidence proves, humans release.</li><li>No stage guesses. Missing record → HOLD.</li><li>Zone L: no prices. Zone C: no counterparty names. Own-entity details allowed in Zone C.</li><li>Agents and I never send mail or messages. Every outbound message is written and sent by a person.</li><li>No claim of "live", "certified", "guaranteed" or "tamper-proof" anywhere a buyer or a programme can read it.</li><li>One status document per fact. If two files disagree, the older one is deleted, not kept.</li></ul>
+<h2>5. Friday check (26 December 2026)</h2>
+<p>Each owner reports one line per task: done, blocked, or not done. Node 0 answers the five decisions in §2. If the priority is meat, the week 2 target is one free lot record offered to one plant for one Oman-approved container. If the priority is spices, the week 2 target is Lot 2 with a lab letter signed and one rule pack signed.</p>
+</div>
+</body>
+</html>

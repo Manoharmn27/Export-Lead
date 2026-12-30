@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invictus-Core v8.1 - Adjudication Architecture</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>INVICTUS-CORE — 2D ADJUDICATION ARCHITECTURE v8.1</h1>
+<p><strong>Status:</strong> <code>PROPOSAL</code> — requires Node 0 signature. Supersedes v8.0 as a specification; v8.0 remains the reference narrative. <strong>Owner:</strong> Manohar MN (ELITE-MANU), Node 0 · <strong>Drafted by:</strong> AEGIS · <strong>Date:</strong> 5 December 2026 <strong>Circulate with:</strong> <code>governance/OD_REGISTER.md</code>. A set that cites OD ids without the register is defective (<code>OD-46</code>). <strong>Companion:</strong> <code>docs/INVICTUS_2D_ARCH_v8.1.html</code> (interactive; nine stages, topology, corrections ledger, build sequence).</p>
+<hr>
+<h2>0. The answer</h2>
+<p>v8.1 is v8.0 with twelve named defects corrected and five stages expanded to nine, so that every stage has one owner, one output and one condition that stops it. The architecture does not change shape: physical sample, signed envelope, custody chain, locked certificate, resolved pack, verdict, dual release, bundle. What changes is <strong>where the root hash is minted</strong> (server, not device), <strong>how the address is computed</strong> (canonical struct, not concatenation), <strong>how the clearance date is authenticated</strong>, <strong>how two extractors are reconciled</strong> (per field, not per document), and <strong>who holds which key</strong> (three classes, not one human). Nothing here is a new feature. Each item is a condition the current design states but does not enforce.</p>
+<hr>
+<h2>1. Corrections carried into v8.1</h2>
+<table><thead><tr><th>#</th><th>v8.0 said</th><th>v8.1 condition</th><th>Severity</th><th>Where</th></tr></thead><tbody><tr><td>C-1</td><td>Sampler mints the origin root hash</td><td>Intake Gate mints H0 from a signed envelope; the device holds no minting key</td><td>P0</td><td>Stage 03</td></tr><tr><td>C-2</td><td><code>H0 = SHA-256(lot · GPS · UTC · photo)</code></td><td>Canonical length-prefixed struct over five attestations, both timestamps inside</td><td>P0</td><td>Stage 03</td></tr><tr><td>C-3</td><td>Clearance date is an engine input</td><td>Authenticated, digest-backed assertion with a recorded tolerance</td><td>P0</td><td>Stage 06</td></tr><tr><td>C-4</td><td>Two parsers must agree on the whole document</td><td>Per-field agreement on value, unit and comparator; residual difference escalates</td><td>P0</td><td>Stage 05</td></tr><tr><td>C-5</td><td>Node 0 holds vault, rule-signing and release keys</td><td>Three key classes, three holders, hardware-backed (<code>OD-01</code>)</td><td>P0</td><td>Stage 08</td></tr><tr><td>C-6</td><td>Bundle carries verdict and manifest</td><td>Bundle also carries extracted values, extraction method and version (<code>OD-43b</code>)</td><td>P1</td><td>Stage 09</td></tr><tr><td>C-7</td><td>Limits read from Regulation (EU) 2019/1793</td><td>Limits are set in Regulation (EC) 396/2005; 2019/1793 is an increased-checks list</td><td>P1</td><td>Stage 06</td></tr><tr><td>C-8</td><td>No measurement-uncertainty rule</td><td>Compared as reported; uncertainty recorded and never netted, per ILAC G8 framing</td><td>P1</td><td>Stage 07</td></tr><tr><td>C-9</td><td>Eight nodes, seven numbered</td><td>Roster of seven, stable number each, no implied eighth</td><td>P1</td><td>§3</td></tr><tr><td>C-10</td><td>Stage 01 owner list contradicts the swimlane</td><td>One owner per stage: the party who can stop the lot</td><td>P2</td><td>Stage 01</td></tr><tr><td>C-11</td><td>Canary quarantine with no appeal</td><td>Scope, duration and appeal path published; each hit logged as an incident</td><td>P2</td><td>Topology</td></tr><tr><td>C-12</td><td>PDF names live counterparties</td><td>Names redacted before circulation; identity stays in Zone L</td><td>P0</td><td>Document control</td></tr></tbody></table>
+<p>C-12 is not a missing feature. It is a partition breach inside a document written for reviewers.</p>
+<hr>
+<h2>2. The nine stages</h2>
+<p>Each row is a stage, its zone, its owner, the artefact it must produce, and the single condition that halts it. "Halts" means <code>HOLD</code>, <code>CONFLICT_ESCALATE</code>, <code>REEVALUATION_REQUIRED</code> or <code>BLOCKED</code>; never <code>PASS</code>.</p>
+<table><thead><tr><th>#</th><th>Stage</th><th>Zone</th><th>Owner</th><th>Output</th><th>Fails closed when</th></tr></thead><tbody><tr><td>01</td><td>Sealed sampling under a recorded plan</td><td>L</td><td>Sampler (allow-list)</td><td>Signed capture envelope</td><td>No allow-listed sampler, no signed plan, or device clock outside the server window</td></tr><tr><td>02</td><td>Counterparty screen and device enrolment</td><td>L</td><td>Pareekshith</td><td>Assertion with TTL, enrolled device key</td><td>Expired assertion, unresolved identity, unenrolled device</td></tr><tr><td>03</td><td>Intake Gate mints H0</td><td>R</td><td>Manohar MN</td><td>H0 + attestation record</td><td>Any attestation missing, duplicated or out of order; H0 re-mint attempted</td></tr><tr><td>04</td><td>Hash-chained custody handoffs</td><td>L</td><td>Pareekshith</td><td>Chain Hn to lab receipt</td><td>Seal id on the certificate differs from the chain; link missing</td></tr><tr><td>05</td><td>WORM lock and per-field extraction</td><td>C</td><td>Rakshith Sindhe E</td><td>ExtractionRecord</td><td>Value, unit or comparator disagreement; authenticity grade D</td></tr><tr><td>06</td><td>Pack resolution and authenticated clearance date</td><td>C</td><td>Trisha JM</td><td>Pack hash + effective window</td><td>No pack effective on that date; unsigned pack; assertion without digest</td></tr><tr><td>07</td><td>Verdict evaluation</td><td>C</td><td>Rakshith Sindhe E + Trisha JM</td><td>Verdict + reason codes + rule hash</td><td>Required analyte absent; unit not convertible; pack expired</td></tr><tr><td>08</td><td>Dual-human release under three key classes</td><td>R</td><td>Manohar MN + Named Deputy</td><td>Released verdict record</td><td>One signature, one key class, kill switch pulled, amendment attempted</td></tr><tr><td>09</td><td>Offline-verifiable bundle and verifier</td><td>C</td><td>Sayed Abdul Rahman</td><td>PDF + JSON + manifest, <code>/verify</code></td><td>Unpublished key, missing extraction record, PDF and JSON disagree</td></tr></tbody></table>
+<h3>2.1 What each stage is really defending</h3>
+<p><strong>01 to 04 defend the sample.</strong> The verdict is about a sealed physical object, not a PDF. If the seal cannot be tied to the certificate, stages 05 onward are adjudicating a document of unknown provenance. This is why C-1 matters more than it looks: a device-minted H0 makes a falsified certificate indistinguishable from an honest one, and the whole rest of the chain inherits the lie.</p>
+<p><strong>05 defends the number.</strong> Two extractors reading the same locked PDF will diverge on units, comparators and decimal separators. Whole-document equality is unimplementable, so the check has to be per field, and the residual difference has to escalate rather than resolve itself. The ExtractionRecord is what lets a replay cover extraction and not just comparison.</p>
+<p><strong>06 defends the date.</strong> A limit is a function of the pack effective on the clearance date. If the date is a free input, the pack is chosen by whoever types it. It must be an assertion with a digest and a tolerance, and drift must produce a re-evaluation rather than silence.</p>
+<p><strong>07 defends the comparison.</strong> One table, Python <code>Decimal</code>, generated from the signed pack, with statutory and policy reason codes separated (<code>OD-45</code>). Four states, not two: non-detect, below limit of quantification, equal, present.</p>
+<p><strong>08 defends the release.</strong> Separation of vault, rule signing and release is the control. A single human holding all three is a ratings agency with one employee.</p>
+<p><strong>09 defends the claim.</strong> The bundle is signed with our key, so a verifier still trusts the key; the honest claim is verification without our servers, with the key published and a timestamp anchor. The claim string names what is not proven: that the sample represented the whole lot.</p>
+<hr>
+<h2>3. Zone topology and the seven-node roster</h2>
+<table><thead><tr><th>Zone</th><th>Repo</th><th>Holds</th><th>Forbids</th></tr></thead><tbody><tr><td>R</td><td><code>invictus-node0</code></td><td>Identity vault, signed packs, kill switch, release policy, WORM raw custody, MT700 enclave</td><td>Unredacted cross-zone export</td></tr><tr><td>L</td><td><code>invictus-left</code></td><td>Legal names, UBOs, tax and customs ids, snapshots, screening, capture envelopes</td><td>Price, quote, margin, L/C amount, currency digit (published aggregates excepted, <code>OD-25b</code>)</td></tr><tr><td>C</td><td><code>invictus-right</code></td><td>Tokens, prices, redacted derivatives, verdicts, deal state, timers</td><td>Counterparty identity; own-entity identity permitted (<code>OD-25a</code>)</td></tr><tr><td>Core</td><td><code>invictus-contracts</code></td><td>Five schemas, one verdict table, redaction middleware, replay harness</td><td>Secrets, keys, live deal data</td></tr></tbody></table>
+<table><thead><tr><th>Node</th><th>Function</th><th>Owner</th><th>v8.1 change</th></tr></thead><tbody><tr><td>0</td><td>Root control: vault, pack signing, release</td><td>Manohar MN</td><td>Three key classes separated in the design; <code>OD-01</code> still unimplemented</td></tr><tr><td>—</td><td>Aegis, read-only chief of staff</td><td>AEGIS</td><td>No write credential, no verdict authority, no vault access</td></tr><tr><td>1</td><td>Ingest vault and inbound firewall</td><td>Pareekshith</td><td>Commercial-figure quarantine applied recursively, at the boundary</td></tr><tr><td>3</td><td>Directory and regulatory extractor</td><td>Thanushree M N</td><td>Snapshots move to persistent storage; ephemeral disk voided the citation claim</td></tr><tr><td>4</td><td>Counterparty memory, sanctions, device ingress</td><td>Pareekshith</td><td>Enrols sampler devices; accepts envelopes, mints nothing</td></tr><tr><td>5</td><td>Evidence custody and rule evaluation</td><td>Rakshith Sindhe E</td><td>ExtractionRecord with method, version and per-field comparators</td></tr><tr><td>2</td><td>Governance gate and signed ledger</td><td>Trisha JM</td><td>Pack resolved on an authenticated assertion, digest stored</td></tr><tr><td>6</td><td>Timers, port telemetry, public verifier</td><td>Sayed Abdul Rahman</td><td>MT700 parsed in the Node-0 enclave; summary only enters Zone C (<code>OD-40</code>)</td></tr></tbody></table>
+<p><strong>Seven nodes, numbered 0 to 6.</strong> v8.0's "eight nodes" counted Aegis as a node while numbering seven. Aegis is an orchestrator, not a partition.</p>
+<h3>3.1 Control-plane gaps that survive v8.1</h3>
+<p>These are recorded, not papered over. A revised diagram does not close them.</p>
+<table><thead><tr><th>Gap</th><th>Consequence</th><th>Owner action</th></tr></thead><tbody><tr><td><code>OD-01</code> key split unimplemented</td><td>Vault, pack signing and release resolve to one human; stage 08 cannot refuse a single signature because there is no second holder</td><td>Name the Deputy (<code>OD-21</code>), provision hardware keys</td></tr><tr><td><code>OD-42</code> sampler allow-list unsigned</td><td>No independent sampler can be named, so no <code>LOT</code>-scope verdict can be issued</td><td>Sign the allow-list; complete lab LOI with seal id printed on the certificate</td></tr><tr><td>D-1, D-2, D-3 unminted</td><td>No pack can be signed, so stage 06 has nothing to resolve</td><td>Mint commodity, destination and rule source</td></tr><tr><td>Node 3 on ephemeral disk</td><td>Snapshots and audit records die at redeploy</td><td>Move to persistent storage before any citation is used externally</td></tr></tbody></table>
+<hr>
+<h2>4. What to update — the change list</h2>
+<p>Eleven edits. Each is a file, an exact change, an owner and the gate it unblocks. This is the answer to "clear steps to be updated": work top to bottom, do not start a phase whose gate is red.</p>
+<table><thead><tr><th>#</th><th>Artefact</th><th>The edit</th><th>Owner</th><th>Unblocks</th></tr></thead><tbody><tr><td>U-1</td><td><code>governance/OD_REGISTER.md</code></td><td>Mint D-1, D-2, D-3, then <code>OD-47</code> to <code>OD-50</code></td><td>Manohar MN</td><td>Every pack</td></tr><tr><td>U-2</td><td>2D architecture v8.0</td><td>Replace the stage-01 formula and owner; relabel five stages as nine; drop the eighth-node claim; replace the whole-document parser rule</td><td>Manohar MN</td><td>External circulation</td></tr><tr><td>U-3</td><td><code>Adjudication/INVICTUS_LOT_BINDING_SPEC_v1.md</code></td><td>Add the capture-envelope section and the canonical H0 form; state that the app mints nothing</td><td>Manohar MN</td><td>Stage 01–03</td></tr><tr><td>U-4</td><td><code>invictus-contracts/models/</code></td><td>Add <code>extraction_record</code>, <code>clearance_date_assertion</code>, <code>key_class</code></td><td>Trisha JM</td><td>Stage 05–08</td></tr><tr><td>U-5</td><td><code>verdict.py</code></td><td>Implement four-state evaluation, statutory/policy reason split, uncertainty field</td><td>Rakshith Sindhe E</td><td>Stage 07</td></tr><tr><td>U-6</td><td>Pack registry</td><td>Store the citation per rule and a marker where no statute exists (<code>OD-45</code>)</td><td>Trisha JM</td><td>Stage 06</td></tr><tr><td>U-7</td><td>Bundle template</td><td>Print extraction method and version, pack hash, assertion digest, related-party disclosure</td><td>Rakshith Sindhe E</td><td>Stage 09</td></tr><tr><td>U-8</td><td><code>/verify</code> and methodology page</td><td>Publish the verification key, the timestamp anchor, the sampling plan, replay instructions</td><td>Sayed Abdul Rahman</td><td>Stage 09</td></tr><tr><td>U-9</td><td>Quarantine runbook</td><td>Publish scope, duration and appeal path; log each hit as an incident</td><td>Pareekshith</td><td>C-11</td></tr><tr><td>U-10</td><td>Node 3 storage</td><td>Move snapshots and audit to persistent storage</td><td>Thanushree M N</td><td>C-9, durability</td></tr><tr><td>U-11</td><td>Outbound pack checklist</td><td>Add a banned-vocabulary sweep and a name-redaction sweep before anything leaves</td><td>AEGIS (drafts), Manohar MN (signs)</td><td><code>OD-38</code>, <code>OD-46</code></td></tr></tbody></table>
+<hr>
+<h2>5. Build sequence</h2>
+<table><thead><tr><th>Phase</th><th>Work</th><th>Owner</th><th>Exit gate</th></tr></thead><tbody><tr><td>P0</td><td>Sign D-1, D-2, D-3. One corridor, one HS code, no code written</td><td>Manohar MN</td><td>A pack can be named</td></tr><tr><td>P1</td><td>Stages 01–04 with no verdict: envelope, enrolment, H0 minted at the gate, custody chain</td><td>Pareekshith</td><td>H0 reproducible from a stored envelope</td></tr><tr><td>P2</td><td>Stages 05–07: WORM lock, per-field extraction, pack resolution, verdict table</td><td>Rakshith Sindhe E</td><td>Verdict replays from the bundle alone</td></tr><tr><td>P3</td><td>Stages 08–09: separate key classes, dual release, bundle, published key, verifier</td><td>Manohar MN + Sayed</td><td>A stranger verifies without our servers</td></tr><tr><td>P4</td><td>Durability and adversarial pass: persistent storage, kill-switch drill, quarantine appeal exercised, two-tenant isolation, foreign-origin rejection</td><td>Trisha JM</td><td>All twelve acceptance tests green</td></tr></tbody></table>
+<p><strong>The paper-first pilot runs before P1.</strong> Two lots, one corridor, no code: the sampler draws under the plan, the lab prints the seal id on the certificate, the pack is selected on a date both parties accept, and the verdict is computed by hand. The deciding outcome is the seal id on the certificate. If the lab will not print it, stage 04 has no anchor and the build is premature.</p>
+<hr>
+<h2>6. Acceptance tests</h2>
+<p>Twelve conditions. Each is executable, each is fail-closed, and a green build means nothing until all twelve pass on the same commit.</p>
+<table><thead><tr><th>#</th><th>Test</th><th>Expected</th></tr></thead><tbody><tr><td>T-1</td><td>Submit an envelope claiming a device-minted root</td><td><code>HOLD</code>, reason <code>H0_NOT_MINTED_AT_INTAKE</code>, no H0 written</td></tr><tr><td>T-2</td><td>Re-run the canonical hash with one field shifted</td><td>Different digest; vector test fails loudly</td></tr><tr><td>T-3</td><td>Same seal, second certificate</td><td>Uniqueness violation, <code>CONFLICT_ESCALATE</code></td></tr><tr><td>T-4</td><td>Certificate without a seal id</td><td><code>HOLD</code> at stage 04, before parsing</td></tr><tr><td>T-5</td><td>Two extractors, one field differing in unit only</td><td><code>CONFLICT_ESCALATE</code>, no averaged value</td></tr><tr><td>T-6</td><td>Clearance assertion missing its digest</td><td><code>HOLD</code> at stage 06</td></tr><tr><td>T-7</td><td>Shipment slips past tolerance</td><td><code>REEVALUATION_REQUIRED</code>, prior verdict unamended</td></tr><tr><td>T-8</td><td>Result above the pack limit</td><td><code>BLOCKED</code>, terminal, no override path accepts a signature</td></tr><tr><td>T-9</td><td>Single key holder attempts release</td><td>Release refused by the verifier, not by policy text</td></tr><tr><td>T-10</td><td>Replay from the bundle with the server offline</td><td>Same verdict, byte-identical</td></tr><tr><td>T-11</td><td>Cross-tenant record read</td><td>Denied, logged</td></tr><tr><td>T-12</td><td>Foreign origin on a mutation</td><td>403, logged</td></tr></tbody></table>
+<hr>
+<h2>7. Decisions this document depends on</h2>
+<table><thead><tr><th>ID</th><th>Decision</th><th>State</th></tr></thead><tbody><tr><td><code>OD-47</code></td><td>H0 minted at the Intake Gate; canonical form fixed in the schema</td><td><code>PROPOSAL</code></td></tr><tr><td><code>OD-48</code></td><td>Surveyor app is a Zone L client entering through Node 4</td><td><code>PROPOSAL</code></td></tr><tr><td><code>OD-49</code></td><td>Clearance date is an authenticated assertion with a tolerance; drift triggers re-evaluation</td><td><code>PROPOSAL</code></td></tr><tr><td><code>OD-50</code></td><td>Extraction record carries method, version, comparator and agreement</td><td><code>PROPOSAL</code></td></tr></tbody></table>
+<p>None is in force. Until all four are signed, stages 03, 05 and 06 are rehearsals: they can run and they cannot release.</p>
+<hr>
+<h2>8. Document control</h2>
+<ul><li><strong>Epistemic tags:</strong> <code>CODEX</code> (decided) · <code>RATIFIED-PHASE1</code> (pilot only) · <code>PROPOSAL</code> (needs signature) · <code>ASSUMPTION</code> · <code>UNVERIFIED-REGULATORY</code>.</li><li><strong>Regulatory basis.</strong> Maximum residue levels are set in Regulation (EC) 396/2005 and its annexes. Regulation (EU) 2019/1793 establishes increased official controls and emergency measures; it does not set residue limits. Northern Ireland mapping remains <code>UNVERIFIED-REGULATORY</code> under <code>OD-05</code>.</li><li><strong>No thresholds.</strong> No limit, fee, percentage or currency figure appears in this document. Every one of them lives in a signed, effective-dated pack (<code>Invariant 5</code>).</li><li><strong>Vocabulary.</strong> The word <em>deterministic</em> appears here as part of the governing law and in describing the evaluation path; <code>OD-43</code> bars it from external artefacts until a verdict replays byte-for-byte. No term from the banned list in <code>AEGIS.md</code> §5 and <code>OD-38</code> is used as a claim in this document. The list itself is maintained in the register and is not reproduced here, so a sweep of this file returns nothing to adjudicate.</li><li><strong>Scope of this document.</strong> It specifies adjudication mechanics. It does not specify pricing, commercial terms, or fund movement, and it asserts no regulatory status.</li></ul>
+</div>
+</body>
+</html>

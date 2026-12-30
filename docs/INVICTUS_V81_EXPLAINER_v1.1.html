@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Invictus-Core v8.1 — Adjudication Architecture: Video Explainer (v1.1)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: #1a2230;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 9.7pt; line-height: 1.5;
+  }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+  .cover { border-bottom: 2.5px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; }
+  .kicker { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  h1 { font-size: 24pt; line-height: 1.12; margin: 6px 0 6px; letter-spacing: -.02em; }
+  .sub { font-size: 10.5pt; color: #334155; max-width: 150mm; }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px;
+    font-size: 8pt; color: #475569;
+  }
+  .facts b { color: #0f172a; }
+
+  h2 {
+    font-size: 11.5pt; margin: 17px 0 6px; padding-bottom: 3px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  h2 .n { color: #94a3b8; font-weight: 700; margin-right: 6px; font-family: "Cascadia Mono", Consolas, monospace; }
+  h3 { font-size: 10pt; margin: 11px 0 3px; color: #0f172a; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 3px 0 7px; padding-left: 16px; }
+  li { margin-bottom: 2.5px; }
+  b, strong { color: #0f172a; }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 0 3px; border-radius: 2px; }
+  .lead { font-size: 10pt; color: #0f172a; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 9px; font-size: 8.4pt; }
+  thead th {
+    text-align: left; font-size: 7.2pt; letter-spacing: .07em; text-transform: uppercase;
+    color: #475569; font-weight: 700; border-bottom: 1.4px solid #94a3b8; padding: 4px 6px;
+    background: #f8fafc;
+  }
+  td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fbfcfe; }
+  td.c { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8pt; white-space: nowrap; color: #0369a1; font-weight: 700; }
+  td.small { font-size: 8pt; color: #525f72; }
+
+  .tag {
+    display: inline-block; font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 6.8pt; font-weight: 700; letter-spacing: .05em; padding: 1px 4px;
+    border-radius: 3px; border: 1px solid; white-space: nowrap; vertical-align: 1px;
+  }
+  .t-p0 { color: #be123c; border-color: #fda4af; background: #fff1f2; }
+  .t-p1 { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
+  .t-p2 { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
+  .t-prop { color: #6d28d9; border-color: #c4b5fd; background: #f5f3ff; }
+  .t-reg { color: #0e7490; border-color: #a5f3fc; background: #ecfeff; }
+
+  .note { border-left: 3px solid #38bdf8; background: #f0f9ff; border-radius: 0 4px 4px 0; padding: 8px 11px; margin: 7px 0 10px; }
+  .note .h { font-weight: 700; font-size: 8.8pt; color: #075985; margin-bottom: 2px; }
+  .note p { margin: 0; font-size: 9pt; }
+  .warn { border-left: 3px solid #f59e0b; background: #fffbeb; border-radius: 0 4px 4px 0; padding: 8px 11px; margin: 7px 0 10px; }
+  .warn .h { font-weight: 700; font-size: 8.8pt; color: #92400e; margin-bottom: 2px; }
+  .warn p { margin: 0; font-size: 9pt; }
+
+  .step { border: 1px solid #e2e8f0; border-radius: 5px; padding: 8px 11px; margin-bottom: 8px; }
+  .step .sh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+  .step .sid { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9pt; font-weight: 700; color: #0369a1; }
+  .step .st { font-weight: 700; font-size: 9.6pt; }
+  .step .sz { font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  .step p { margin: 0 0 4px; font-size: 9pt; }
+  .step p:last-child { margin-bottom: 0; }
+  .step .fail { color: #92400e; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two .box { border: 1px solid #e2e8f0; border-radius: 5px; padding: 8px 11px; background: #fbfcfe; }
+  .two .box h3 { margin-top: 0; }
+  .two .box ul { margin-bottom: 0; }
+
+  footer { margin-top: 16px; padding-top: 7px; border-top: 1px solid #cbd5e1; font-size: 7.6pt; color: #64748b; display: flex; justify-content: space-between; gap: 14px; }
+  .pb { page-break-before: always; }
+  .nobreak { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Invictus-Core · architecture explainer · v1.1 · internal</div>
+  <h1>Nine stages, seven nodes, twelve corrections</h1>
+  <div class="sub">A written companion to the film <span class="mono">INVICTUS_CORE_ADJUDICATION_v8.1.mp4</span>: what the adjudication flow does, who owns each step, and what the design does not yet prove.</div>
+  <div class="facts">
+    <div>Version <b>1.1</b> · corrected summary</div>
+    <div>Film <b>5 min 20 s</b>, sixteen scenes</div>
+    <div>Corridor <b>IN → Rotterdam (EU / GB / NI) · HS 0910 30 00</b></div>
+    <div>Rule pack <b>UNSIGNED</b></div>
+    <div>Node 0 · Manohar MN · 9 Dec 2026</div>
+  </div>
+</div>
+
+<h2><span class="n">0</span>What changed in v1.1</h2>
+<p>The first version of this document was a summary of the film written from the picture alone. A review against the film and its source found eight statements to fix. This version fixes them and keeps the rest of the reading. The table below says what changed, so a reader of the first version can see the delta without re-reading.</p>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:33%">First version said</th><th style="width:62%">This version says</th></tr></thead>
+  <tbody>
+    <tr><td class="c">1</td><td>The role of AI is not stated on screen.</td><td>The role is stated twice: clause 01 of the governing law, and the Zone R card (“Aegis reads here. It cannot write, sign, or release”). What does not exist is the AI-use register. Section 11.6.</td></tr>
+    <tr><td class="c">2</td><td>Analyte C escalates because one extractor reads mg/kg and the other ug/kg.</td><td>The film shows a single unit column and never states the cause of the escalation. That is a defect in the film, not a detail to invent. Section 5, step 05.</td></tr>
+    <tr><td class="c">3</td><td>Every stage has one named owner.</td><td>Every stage has one accountable owner and one zone. Stage 08 adds a co-signer by design. The film's chip and correction C-10 still read “one owner per stage”. Section 4.</td></tr>
+    <tr><td class="c">4</td><td>The gate stops a second root for the same seal.</td><td>The gate mints the root in Zone R. The duplicate-seal check is Node 2, in Zone C. The split is now stated, with the open decision. Section 4, finding F-1.</td></tr>
+    <tr><td class="c">5</td><td>A stranger replays the verdict from the bundle.</td><td>The bundle carries the pack hash, not the pack. Replay needs the signed pack beside the bundle, or a published pack store. Section 5, step 09, and F-2.</td></tr>
+    <tr><td class="c">6</td><td>Verification works without our servers in the path.</td><td>That holds only if the verification key is pinned out of band. No channel is named today. Section 5, step 09, and F-3.</td></tr>
+    <tr><td class="c">7</td><td>Node 3 keeps registry snapshots on durable disk.</td><td>It is designed to. Durability is a P4 test, not a property in service. Section 9.</td></tr>
+    <tr><td class="c">8</td><td>The corridor is India to the EU, Great Britain and Northern Ireland.</td><td>In full: IN → Rotterdam (EU / GB / NI) · HS 0910 30 00. Three destination keys, three packs, all unsigned. Section 2 and F-5.</td></tr>
+  </tbody>
+</table>
+<p class="small" style="font-size:8pt;color:#525f72">The wording also changed. This version uses the film's vocabulary: rule code, evidence, attestation, fail closed. It avoids the words the film was re-rendered to remove, and it gives every non-obvious claim an epistemic tag.</p>
+
+<h2><span class="n">1</span>In one paragraph</h2>
+<p class="lead">Invictus-Core v8.1 turns a sealed physical sample of a shipment into a signed verdict that a third party can check without our systems. It has two axes. The first is a nine-stage adjudication flow: the order of work from sampling to release. The second is a three-zone topology of seven nodes: who is allowed to move each piece of data. Version 8.1 is the corrected design, and it closes twelve defects found in v8.0. One rule governs every branch: if an input is missing, unreadable or expired, the lot is held. It is not passed.</p>
+
+<h2><span class="n">2</span>The problem the design answers</h2>
+<p>The whole design answers one sentence: <b>a number without a sample is not evidence about a lot.</b> A shipment produces evidence. A database produces a claim. They are not the same object, and nothing in the current flow forces them to agree.</p>
+<div class="two">
+  <div class="box">
+    <h3>In the physical world</h3>
+    <ul>
+      <li>A lot that can be sampled, sealed and moved</li>
+      <li>A composite sample drawn at origin and closed with a numbered seal</li>
+      <li>Four hand-offs: sampler, courier, laboratory desk, intake</li>
+      <li>A certificate that exists as a PDF: signed, stamped and easy to copy</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>In the digital record</h3>
+    <ul>
+      <li>A row that says the lot passed</li>
+      <li>No link back to the seal, the photograph or the certificate</li>
+      <li>Nothing that a customs officer, a bank or a buyer can check alone</li>
+      <li>No record of which rule was in force on the day it was decided</li>
+    </ul>
+  </div>
+</div>
+<p>The corridor this document describes is <b>CORRIDOR_01: IN → Rotterdam (EU / GB / NI), HS 0910 30 00</b>. The three destinations resolve under different regimes. That means three destination keys and three rule packs. All three are unsigned today, because decisions D-1 (commodity), D-2 (destination) and D-3 (rule source) are not minted. <span class="tag t-reg">RATIFIED-PHASE1</span></p>
+
+<h2><span class="n">3</span>Governing law: four clauses</h2>
+<p class="lead"><b>No model holds verdict authority.</b></p>
+<table>
+  <thead><tr><th style="width:22%">Clause</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b>AI assists</b></td><td>A model reads, drafts, audits and proposes. It never signs a pack, issues or alters a verdict, clears a hold, releases a lot, touches the vault, or pulls the kill switch.</td></tr>
+    <tr><td><b>Rule code verifies</b></td><td>One table, decimal arithmetic, generated from the signed rule pack. No model sits in that path. The same rule gives the same answer, whoever runs it and whenever they run it.</td></tr>
+    <tr><td><b>Evidence proves the scope</b></td><td>Every claim descends from a root minted at intake over a sealed sample. Nothing is asserted into existence later. The bundle proves what was tested, on which sample, under which rule. It does not prove that the sample represented the whole lot.</td></tr>
+    <tr><td><b>Humans release</b></td><td>Two named holders co-sign. No code path releases a lot on its own authority.</td></tr>
+  </tbody>
+</table>
+<p>Three supporting principles sit under the clauses. <b>The default:</b> a missing attestation, an unreadable field or an expired assertion resolves to HOLD, never to pass. <b>Ownership of the stop:</b> each of the nine stages names the party who can stop the lot and the condition under which they must. <b>What is not claimed:</b> the limits of the sample, stated above, and printed in the bundle where a reader will see it.</p>
+
+<h2><span class="n">4</span>The nine stages at a glance</h2>
+<p>Each stage has one zone and one accountable owner. Zone is not decoration: a correct stage executed in the wrong zone is still a breach, and the audit says so. Two stages carry a co-signer or a shared row, and that is by design, not an exception: stage 08 needs two signers to release.</p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:21%">Stage</th><th style="width:6%">Zone</th><th style="width:22%">Owner</th><th style="width:45%">Core operation</th></tr></thead>
+  <tbody>
+    <tr><td class="c">01</td><td>Sealed sampling</td><td class="c">L</td><td>Independent sampler</td><td class="small"><code>Sign_device( canon(plan, seal, place, time) )</code></td></tr>
+    <tr><td class="c">02</td><td>Screen and enrolment</td><td class="c">L</td><td>Pareekshith</td><td class="small"><code>assertion = Sign_ZoneL( entity, list_versions, t_valid )</code></td></tr>
+    <tr><td class="c">03</td><td>Intake gate mints H0</td><td class="c">R</td><td>Manohar MN</td><td class="small"><code>H0 = SHA-256( canon( attest[5], clocks[2] ) )</code></td></tr>
+    <tr><td class="c">04</td><td>Custody chain</td><td class="c">L</td><td>Pareekshith</td><td class="small"><code>Hn = SHA-256( canon(event) || H(n-1) )</code></td></tr>
+    <tr><td class="c">05</td><td>WORM lock and extract</td><td class="c">C</td><td>Rakshith Sindhe E</td><td class="small"><code>record = (method, version, field, unit, agree)</code></td></tr>
+    <tr><td class="c">06</td><td>Pack on the date</td><td class="c">C</td><td>Trisha JM</td><td class="small"><code>resolve(dest, hs, t_clearance) → pack_hash</code></td></tr>
+    <tr><td class="c">07</td><td>Verdict evaluation</td><td class="c">C</td><td>Rakshith, with Trisha</td><td class="small"><code>compare(measured, limit) → outcome, reason</code></td></tr>
+    <tr><td class="c">08</td><td>Dual release</td><td class="c">R</td><td>Manohar, plus a deputy</td><td class="small">Ed25519 over <code>(verdict || manifest)</code>, three key classes</td></tr>
+    <tr><td class="c">09</td><td>Bundle and verifier</td><td class="c">C</td><td>Sayed Abdul Rahman</td><td class="small">RFC 3161(bundle) plus a published Ed25519 key</td></tr>
+  </tbody>
+</table>
+<p><b>Distribution:</b> two stages in Zone L, the intake gate in Zone R, custody back in Zone L, three in Zone C, and release shared between root and evidence.</p>
+
+<div class="warn nobreak">
+  <div class="h">Finding F-1 · where the duplicate-seal check actually sits <span class="tag t-prop">PROPOSAL</span></div>
+  <p>Stage 03 mints H0 in Zone R. The signed ledger that detects a duplicate seal is Node 2, in Zone C, owned by Trisha. So one seal can produce one root at the gate before the ledger refuses the second attempt. The film's line, “a second root for the same seal stops the lot here”, reads as though the gate holds that check. It does not. Three ways out: the gate keeps a replicated head of the ledger and refuses on write; minting moves to Node 2, which weakens the “machine we control” argument for C-1; or the design accepts that detection comes after mint, and states that the lot is held rather than released. Node 0 and Node 2 must choose before P2 is called done.</p>
+</div>
+
+<h2><span class="n">5</span>Step by step</h2>
+
+<div class="step">
+  <div class="sh"><span class="sid">01</span><span class="st">Sealed sampling</span><span class="sz">Zone L · independent sampler</span></div>
+  <p><b>The field device holds no key that can mint a root.</b> An allow-listed sampler draws the composite sample under a published plan and applies a numbered seal. The device captures the signed sampling plan, tagged as policy, the sampler identity token from the allow-list, the seal id, coordinates, device clock and server time. It then signs the capture envelope and stops.</p>
+  <p>Why this is a stage and not a line of code: a falsified device can produce a falsifiable envelope, not a plausible root. The device has no minting authority, so the gate in stage 03 exists as a separate party with its own power to refuse. <b>Correction C-1.</b></p>
+  <p class="fail"><b>Fails closed:</b> no allow-listed sampler, no signed plan, or a device clock outside the server window.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">02</span><span class="st">Screening and enrolment</span><span class="sz">Zone L · Pareekshith</span></div>
+  <p><b>Identity resolves before any fuzzy match.</b> The entity resolves against the registration set: GSTIN, IEC, EORI, LEI. Screening runs against named sanctions-list versions, and those versions are stored with the assertion. The device is enrolled to a sampler identity. The result is a signed assertion over the entity, the list versions and the validity date.</p>
+  <p>An expired assertion forces a hold. It is never reused without a new signature. Zone L holds the names. Zone C receives tokens and the screening result, never the identity behind them.</p>
+  <p class="fail"><b>Fails closed:</b> an expired assertion, an unresolved identity, or an unenrolled device submitting an envelope.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">03</span><span class="st">Intake gate mints the root</span><span class="sz">Zone R · Manohar MN</span></div>
+  <p><b>The root comes into existence on a machine we control.</b> The gate verifies the device signature, re-stamps server time, and mints H0 from five attestations (plan, sampler, seal, place, time) and two clocks (server UTC and device clock). Every later link binds back to H0: custody, extraction, pack resolution and verdict. Lose that binding and the report becomes a document about a document.</p>
+  <p>The gate refuses an envelope that arrives carrying a root hash of its own. It mints its own or refuses; it never adopts one. <b>Correction C-2:</b> the old form was a flat hash of lot, GPS, time and photo; the new form uses length-prefixed fields, so a shifted value cannot collide into the same digest.</p>
+  <p class="fail"><b>Fails closed:</b> an attestation that is missing, duplicated or out of order. A second root for one seal is caught by the Node 2 ledger, in Zone C, after the mint (see F-1).</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">04</span><span class="st">Custody chain</span><span class="sz">Zone L · Pareekshith</span></div>
+  <p><b>The seal id on the certificate is the anchor.</b> Four hash-linked custody events extend the chain: the sampler applies the seal (H1); the courier records the waybill (H2); the laboratory desk photographs the intact seal (H3); intake records the seal id printed on the certificate (H4). Each link carries who held it, where, when, and the seal condition at that boundary. Nothing else enters the hash.</p>
+  <p>The photograph at the laboratory is the last moment a break can still be seen, so it is taken before the seal is opened. With the seal id on the certificate, the report is evidence about a sample. Without it, the report is evidence about a document.</p>
+  <p class="fail"><b>Fails closed:</b> the certificate omits the seal id, the id disagrees with the terminal link, or a link is missing or out of order.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">05</span><span class="st">WORM lock and extraction</span><span class="sz">Zone C · Rakshith Sindhe E</span></div>
+  <p><b>No reading precedes custody.</b> The raw certificate enters object lock before a parser sees it. Authenticity is graded, and a failing grade holds the lot. Two extractors read each field. Agreement is decided per field on value, unit and comparator, not on the whole document agreeing as one blob. <b>Correction C-4.</b></p>
+  <p>The worked example in the film uses seal IND-4471, sampled 2026-11-14. Seal id, date, two analytes and the comparator all agree. The third analyte escalates. The film marks that row ESCALATE and stops there: it does not show which of the two readings caused the conflict, and this document does not invent one. A reviewer will ask, and the answer belongs on the row, in the unit and comparator cells, not in the narration alone.</p>
+  <p>A residual difference escalates to a human who re-extracts from the locked original. It is never averaged, and the lower value never wins. Result values take four states, not two: non-detect, below the limit of quantification, equal, present.</p>
+  <p><b>Correction C-6:</b> the bundle carries the extracted values, the extraction method and its version, so a replay covers extraction and not just comparison.</p>
+  <p class="fail"><b>Fails closed:</b> a field where value, unit or comparator disagrees, or the lowest authenticity grade.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">06</span><span class="st">The rule pack on the clearance date</span><span class="sz">Zone C · Trisha JM</span></div>
+  <p><b>The rule is the one in force on the clearance date.</b> The engine calls <code>resolve(destination, hs_code, t_clearance)</code> and gets a pack hash with its effective window. If the date falls in Pack A's window, Pack A applies. If it falls in Pack B's window, Pack B applies, with a different rule and a different limit. Today's date is not the question being asked.</p>
+  <p>The clearance date is a digest-backed assertion with a recorded tolerance, not a field typed by whoever wants a favourable pack. <b>Correction C-3.</b> Drift, or a superseded pack, sets re-evaluation rather than a silent re-run. <b>Correction C-7:</b> limits come from Regulation (EC) 396/2005. Regulation (EU) 2019/1793 is an increased-checks list and sets none of them.</p>
+  <p class="fail"><b>Fails closed:</b> no pack effective on that date, a pack that is unsigned, or a clearance assertion with no digest.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">07</span><span class="st">Verdict evaluation</span><span class="sz">Zone C · Rakshith, with Trisha</span></div>
+  <p><b>A verdict and a reason code. Never a score.</b> One table, decimal arithmetic, generated from the signed pack. Each analyte is compared with its limit and returns WITHIN or LIMIT_EXCEEDED. Each reason code declares its basis: statutory, resting on a named instrument that the bundle prints, or policy, resting on our own sampling rule and labelled as ours so it is not mistaken for law.</p>
+  <p>Values are compared as reported. Measurement uncertainty is recorded and never netted against the limit. <b>Correction C-8.</b> A result above the limit is BLOCKED and terminal: no override, no re-sign, no discretion on a borderline result. A fresh accredited test on a newly sealed sample is the exit.</p>
+  <p>The verdict carries no score, no confidence figure, and no narrative written by a model. It carries an outcome and a reason that a reader can argue with.</p>
+  <p class="fail"><b>Fails closed:</b> a required analyte is absent, a unit cannot be converted, or the pack has expired.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">08</span><span class="st">Dual release</span><span class="sz">Zone R · Manohar MN, plus a deputy</span></div>
+  <p><b>Three key classes, or no release.</b> Key class 01 is vault custody and decrypts identity; Node 0 holds it. Key class 02 is pack signing and publishes a rule pack; governance holds it. Key class 03 is release and co-signs a verdict; two named people hold it. Release is refused by code until the three classes sit with different holders. <b>Correction C-5.</b></p>
+  <p>Today all three classes resolve to one human. The film says so, and calls it the largest open gap in the design. The kill switch works the other way round: any squad member can pull it, and two named holders clear it after a documented root cause.</p>
+  <p class="fail"><b>Fails closed:</b> one signature, one key class, a pulled kill switch, or an amendment to a prior verdict.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">09</span><span class="st">Bundle and verifier</span><span class="sz">Zone C · Sayed Abdul Rahman</span></div>
+  <p><b>Anchored, then published.</b> The bundle carries the verdict and its reason codes, the manifest, the extracted values, the extraction method and version, the pack hash with the assertion digest, and the sealed-sample binding. An RFC 3161 timestamp anchors the bundle hash, and an Ed25519 signature is made with the published verification key.</p>
+  <p>A stranger checks the bundle against that key and the timestamp. Two conditions apply, and both matter. The bundle carries the pack hash, not the pack, so a replay of the comparison needs the signed pack beside the bundle or a published pack store (finding F-2). And “without our servers in the path” holds only when the key is pinned out of band; no publication channel is named today, and the one published surface in the design is the verifier endpoint on Node 6 (finding F-3).</p>
+  <p>A verdict is never amended. A new sample or a new pack appends a new record, and the old record stays readable.</p>
+</div>
+
+<h2><span class="n">6</span>The topology: three zones, seven nodes, one proxy</h2>
+<p>Zones decide what a node may read, not where it runs. An allow-list proxy sits between the zones. It strips price on the way out to Zone L and strips identity on the way out to Zone C. A canary planted in the payload shows whether anything crossed. A canary hit quarantines the payload, with scope, duration and an appeal path, and the event is logged as an incident. <b>Correction C-11.</b></p>
+<table>
+  <thead><tr><th style="width:8%">Node</th><th style="width:24%">Role</th><th style="width:8%">Zone</th><th style="width:20%">Owner</th><th style="width:40%">Function</th></tr></thead>
+  <tbody>
+    <tr><td class="c">0</td><td>Root control plane</td><td class="c">R</td><td>Manohar MN</td><td class="small">Vault, pack registry, signing keys, kill switch, three key classes</td></tr>
+    <tr><td class="c">1</td><td>Ingest vault</td><td class="c">L</td><td>Pareekshith</td><td class="small">Schema validation and price quarantine on inbound records</td></tr>
+    <tr><td class="c">3</td><td>Directory</td><td class="c">L</td><td>Thanushree M N</td><td class="small">Registry snapshots, designed to persist on durable disk</td></tr>
+    <tr><td class="c">4</td><td>Sanctions</td><td class="c">L</td><td>Pareekshith</td><td class="small">Named list versions and device ingress</td></tr>
+    <tr><td class="c">5</td><td>Evidence custody</td><td class="c">C</td><td>Rakshith Sindhe E</td><td class="small">Object lock and per-field extraction</td></tr>
+    <tr><td class="c">2</td><td>Governance gate</td><td class="c">C</td><td>Trisha JM</td><td class="small">Duplicate-seal check and the signed ledger</td></tr>
+    <tr><td class="c">6</td><td>Port and verifier</td><td class="c">C</td><td>Sayed Abdul Rahman</td><td class="small">Timers, SWIFT messages, the verify endpoint</td></tr>
+  </tbody>
+</table>
+<p>A shared core runs read-only across all three zones: schemas, the one verdict table, redaction and the replay harness. It exists so that seven nodes cannot drift into seven definitions. Aegis sits in Zone R as a read-only client. It reads the registry and the deal graph; it cannot write, sign, release, or act on a verdict.</p>
+
+<h2><span class="n">7</span>The deal lifecycle</h2>
+<p class="mono" style="font-size:8.6pt;background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:8px 10px;line-height:1.7">
+  DISCOVERED → SCREENED → SAMPLED → EVIDENCE_LOCKED → ADJUDICATED → RELEASED → SETTLEMENT_READY → SETTLED
+</p>
+<p>Four exits leave that line. Each has a resolution that is written down before it is used.</p>
+<table>
+  <thead><tr><th style="width:24%">State</th><th style="width:44%">When it happens</th><th style="width:32%">Resolution</th></tr></thead>
+  <tbody>
+    <tr><td><b>HOLD</b></td><td class="small">An attestation is missing, or an assertion has expired</td><td class="small">A human resolves it; the clock keeps running</td></tr>
+    <tr><td><b>CONFLICT_ESCALATE</b></td><td class="small">Two extractors disagree on one field</td><td class="small">Re-extract from the locked original; never split the difference</td></tr>
+    <tr><td><b>BLOCKED</b></td><td class="small">A measured value is above the pack limit</td><td class="small">Terminal; no override path</td></tr>
+    <tr><td><b>REEVALUATION_REQUIRED</b></td><td class="small">A new pack is published, an extraction version is superseded, or the clearance date drifts past tolerance</td><td class="small">Evaluate against the rule now in force; append a new record</td></tr>
+  </tbody>
+</table>
+<p>History is append-only. A prior verdict is never amended. That matters commercially as well as technically: the bundle a buyer or a bank sees names the rule it was decided under, so a later rule change can neither bless nor damn it after the fact.</p>
+
+<h2><span class="n">8</span>The twelve corrections</h2>
+<p>Priority: P0 cannot be deferred, P1 is scheduled inside the next phase, P2 is a wording or appeal fix.</p>
+<table>
+  <thead><tr><th style="width:6%">ID</th><th style="width:6%">Pri</th><th style="width:40%">v8.0 defect</th><th style="width:48%">v8.1 condition</th></tr></thead>
+  <tbody>
+    <tr><td class="c">C-1</td><td><span class="tag t-p0">P0</span></td><td>Sampler mints the origin root</td><td>Gate mints H0 from a signed envelope</td></tr>
+    <tr><td class="c">C-2</td><td><span class="tag t-p0">P0</span></td><td>Flat concatenation of four fields</td><td>Length-prefixed struct, both clocks inside</td></tr>
+    <tr><td class="c">C-3</td><td><span class="tag t-p0">P0</span></td><td>Clearance date is an engine input</td><td>Digest-backed assertion with a tolerance</td></tr>
+    <tr><td class="c">C-4</td><td><span class="tag t-p0">P0</span></td><td>Parsers agree on the whole document</td><td>Per-field agreement; differences escalate</td></tr>
+    <tr><td class="c">C-5</td><td><span class="tag t-p0">P0</span></td><td>One human holds all three keys</td><td>Three key classes; release refused without them</td></tr>
+    <tr><td class="c">C-6</td><td><span class="tag t-p1">P1</span></td><td>Bundle carries verdict and manifest</td><td>Adds values, method and version</td></tr>
+    <tr><td class="c">C-7</td><td><span class="tag t-p1">P1</span></td><td>Limits read from 2019/1793</td><td>Limits from 396/2005; 1793 is a checks list</td></tr>
+    <tr><td class="c">C-8</td><td><span class="tag t-p1">P1</span></td><td>No uncertainty rule</td><td>Recorded, never netted against the limit</td></tr>
+    <tr><td class="c">C-9</td><td><span class="tag t-p1">P1</span></td><td>Eight nodes, seven numbered</td><td>Seven, stable numbers, no implied eighth</td></tr>
+    <tr><td class="c">C-10</td><td><span class="tag t-p2">P2</span></td><td>Stage-owner list contradicts the swimlane</td><td>One accountable owner per stage, with the co-signer named where release needs one</td></tr>
+    <tr><td class="c">C-11</td><td><span class="tag t-p2">P2</span></td><td>Quarantine with no appeal</td><td>Scope, duration, appeal, logged incident</td></tr>
+    <tr><td class="c">C-12</td><td><span class="tag t-p0">P0</span></td><td>PDF names live counterparties</td><td>Redacted before circulation; names stay in Zone L</td></tr>
+  </tbody>
+</table>
+<p>Six of the twelve are P0. A P0 cannot be deferred, and C-12 applies to this document as much as to any other: the squad names above are internal. They come out before the file leaves Node 0.</p>
+
+<h2><span class="n">9</span>Build order: nothing starts until three decisions are minted</h2>
+<p>Current status: <b>RULE PACK: UNSIGNED.</b> D-1 (commodity), D-2 (destination) and D-3 (rule source) are not minted. The pipeline can run. It cannot release.</p>
+<table>
+  <thead><tr><th style="width:6%">Phase</th><th style="width:56%">Work</th><th style="width:38%">Done when</th></tr></thead>
+  <tbody>
+    <tr><td class="c">P0</td><td>Mint D-1, D-2, D-3 in the register. One corridor, one HS code, no code written.</td><td class="small">A pack can be named</td></tr>
+    <tr><td class="c">P1</td><td>Stages 01–04 with no verdict: envelope, enrolment, root at the gate, custody chain.</td><td class="small">The root reproduces from a stored envelope</td></tr>
+    <tr><td class="c">P2</td><td>Stages 05–07: lock, per-field extraction, pack resolution, verdict table.</td><td class="small">The verdict replays from the bundle and the signed pack</td></tr>
+    <tr><td class="c">P3</td><td>Stages 08–09: separate the three key classes, dual release, publish the key, run the verifier.</td><td class="small">A stranger verifies without us</td></tr>
+    <tr><td class="c">P4</td><td>Durability and adversarial pass: storage, drill, appeal, isolation, origin rejection.</td><td class="small">All twelve acceptance tests green</td></tr>
+  </tbody>
+</table>
+<p>Until commodity, destination and rule source are minted, every stage below six is a rehearsal. That is the honest reading of the design, and the film says it in the same words.</p>
+
+<h2><span class="n">10</span>What the design shows, and what it does not</h2>
+<div class="two">
+  <div class="box">
+    <h3>Held</h3>
+    <ul>
+      <li><b>Authority is split.</b> The device captures, the gate mints, rule code judges, humans release. No party can do another's job.</li>
+      <li><b>Fail-closed defaults.</b> Missing, expired or disputed resolves to HOLD.</li>
+      <li><b>Append-only history.</b> A rule change cannot reach back into an old verdict.</li>
+      <li><b>Scoped claims.</b> The bundle names the sample, the method and the rule, and states the limit of the sample.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Not held</h3>
+    <ul>
+      <li><b>Key separation.</b> All three classes resolve to one human today. The release control is drawn, not in force.</li>
+      <li><b>A signed pack.</b> Three destination keys, no signed pack for any of them.</li>
+      <li><b>Replay from the bundle alone.</b> The pack hash is not the pack.</li>
+      <li><b>An independent key channel.</b> Verification depends on a key whose publication is not defined.</li>
+      <li><b>Representativeness.</b> The bundle proves what was tested, not that the sample stood for the lot.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="pb"><span class="n">11</span>Analysis</h2>
+<p>The system works like a chain of custody for data. Each stage binds its output to the one before it, and no single party or model can create a pass on its own authority. What follows is the reading, not a description of the film.</p>
+
+<h3>11.1 The flow in six moves</h3>
+<ol>
+  <li><b>Sample, no root.</b> The device signs an envelope over plan, seal, place and time, and holds no key to mint anything. A compromised device produces something checkable, not something trusted.</li>
+  <li><b>Root at the gate.</b> The gate computes H0 itself from five attestations and two clocks, and refuses an envelope that arrives with a root attached. Every later claim hashes back to H0.</li>
+  <li><b>Custody extends the chain.</b> Four hand-offs append a link each. The seal id on the certificate must equal the terminal link, which is what turns a lab report into evidence about a sample.</li>
+  <li><b>Lock, then read.</b> The certificate is locked before a parser touches it. Two extractors read each field, and a disagreement goes to a human who re-reads the locked original.</li>
+  <li><b>Rule by date.</b> A pack effective on the clearance date supplies the limits, and the date itself is a digest-backed assertion.</li>
+  <li><b>Two humans release.</b> They co-sign with a release key. The bundle carries a timestamp and a signature that a third party can check.</li>
+</ol>
+
+<h3>11.2 How the two axes work together</h3>
+<p>The stages say what happens. The zones say who may see what. Zone L holds identity and never price. Zone C holds certificates and verdicts and never identity. Zone R holds keys. A proxy strips the forbidden fields at each boundary, and a canary shows whether a strip failed. The aim: no single compromised node can both identify a counterparty and see a price, or both create evidence and approve it.</p>
+
+<h3>11.3 Where the design is strong</h3>
+<p>Separation of duties is structural, not procedural: the four acts of capturing, minting, judging and releasing sit with four different parties. The default is the closed branch, so an operator under time pressure does not need to remember to be careful. And the correction ledger is public inside the team, which is why the design keeps improving.</p>
+
+<h3>11.4 Limits that remain</h3>
+<table>
+  <thead><tr><th style="width:7%">ID</th><th style="width:37%">Limit</th><th style="width:56%">Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td class="c">L1</td><td>Key separation is not real yet</td><td class="small">All three classes resolve to one human. The dual-release control exists in the diagram and is refused by code, so nothing can release — which is the correct failure, but it is still not a control in force.</td></tr>
+    <tr><td class="c">L2</td><td>The intake gate concentrates trust</td><td class="small">Whoever controls Zone R controls the foundation of every root, and seals are minted before the duplicate check runs in Zone C (F-1).</td></tr>
+    <tr><td class="c">L3</td><td>The sample is out of scope</td><td class="small">A convenient sample passes cleanly. The bundle states the limit, so a reader is not misled, but the risk is not reduced.</td></tr>
+    <tr><td class="c">L4</td><td>The origin is still human</td><td class="small">Hashing detects a change after capture. It cannot show that the seal was applied honestly at the start.</td></tr>
+    <tr><td class="c">L5</td><td>The pack is unsigned</td><td class="small">The pipeline runs and cannot release. Three destination keys, three packs, none signed.</td></tr>
+    <tr><td class="c">L6</td><td>The AI-use register does not exist</td><td class="small">The boundary is stated on screen and in clause 01: read, draft, audit, propose; never sign, judge, hold or release. What is missing is the per-stage permission list and the log of model inputs and outputs. Without those, “assists” is a principle, not a testable scope.</td></tr>
+  </tbody>
+</table>
+
+<h3>11.5 Three questions the document and the film both leave open</h3>
+<table>
+  <thead><tr><th style="width:7%">ID</th><th style="width:33%">Question</th><th style="width:60%">Why it needs a decision, not a sentence</th></tr></thead>
+  <tbody>
+    <tr><td class="c">F-1</td><td>Where does the duplicate-seal check run?</td><td class="small">The mint is in Zone R; the ledger is Node 2 in Zone C. Either the gate reads a replicated ledger state, or the design accepts post-mint detection. Pick one and write it into stage 03. <span class="tag t-prop">PROPOSAL</span></td></tr>
+    <tr><td class="c">F-2</td><td>Does the bundle carry the pack?</td><td class="small">Today it carries the hash. Replay from the bundle alone therefore fails, and the P2 gate as written cannot be met. Add the signed pack to the bundle, or publish a pack store and change the claim. <span class="tag t-prop">PROPOSAL</span></td></tr>
+    <tr><td class="c">F-3</td><td>Where is the verification key published?</td><td class="small">A key served from our domain keeps our infrastructure in the path. A key printed only on the bundle proves nothing against a forged bundle. Name the channel before “a stranger verifies without us” is used outside the team. <span class="tag t-prop">PROPOSAL</span></td></tr>
+  </tbody>
+</table>
+
+<h3>11.6 The AI boundary, stated precisely</h3>
+<p>Clause 01 of the governing law and the Zone R card both state the boundary: a model reads, drafts, audits and proposes; it never signs a pack, issues or alters a verdict, clears a hold, releases a lot, touches the vault, or pulls the kill switch. Aegis reads the registry and the deal graph through typed read-only endpoints. It runs outside Node 0, so it works on schemas, specifications and synthetic fixtures, and sees no live names, certificates or prices. <span class="tag t-p0">P0</span> What is still missing is the register: for each stage, what a model may do, which permissions it holds, and a log of every model input and output used in extraction or drafting, with the model version. The bundle claims an “extraction method and version”; that claim is true only if the log exists.</p>
+
+<h2><span class="n">12</span>Recommendations</h2>
+<p>Each recommendation closes one limit. The tag says whether it is decided, a proposal, or needs regulatory review.</p>
+<table>
+  <thead><tr><th style="width:7%">Closes</th><th style="width:47%">Action</th><th style="width:46%">How you know it worked</th></tr></thead>
+  <tbody>
+    <tr><td class="c">L5</td><td>Mint D-1, D-2 and D-3 for one corridor and one HS code. Sign the first pack, with a citation on every limit, under the governance key. <span class="tag t-p1">P1</span></td><td class="small">A named pack resolves on a chosen date, and a fixed test vector set passes at the boundaries of its window.</td></tr>
+    <tr><td class="c">L1</td><td>Give the three key classes to three different holders, in hardware-backed storage with a separate partition per class. Refuse release in code unless the signer identities differ from the pack and vault holders. <span class="tag t-p1">P1</span></td><td class="small">The release path fails when one person holds two classes, and the failure is logged.</td></tr>
+    <tr><td class="c">F-1</td><td>Decide where the duplicate-seal check runs. If it stays in Node 2, the gate reads a replicated ledger head and refuses on write. <span class="tag t-prop">PROPOSAL</span></td><td class="small">A second envelope for one seal is refused at the gate, or the lot holds after the mint, and the test says which.</td></tr>
+    <tr><td class="c">F-2</td><td>Put the signed pack in the bundle, or publish a content-addressed pack store and restate the replay claim. <span class="tag t-prop">PROPOSAL</span></td><td class="small">A machine that has never seen the system reproduces the outcome from the bundle alone.</td></tr>
+    <tr><td class="c">F-3</td><td>Name the key channel: pinned out of band, a key list, or a transparency log. Say what a verifier does with an unknown key. <span class="tag t-prop">PROPOSAL</span></td><td class="small">Verification succeeds on a clean machine with our network unreachable.</td></tr>
+    <tr><td class="c">L6</td><td>Write the AI-use register: per stage, permitted acts, permissions, and the model log with versions. Keep the two extractors different in kind, so they do not share one failure mode. <span class="tag t-p0">P0</span></td><td class="small">An automated test shows no model call in the verdict, signing or release path.</td></tr>
+    <tr><td class="c">L3</td><td>Write the sampling standard into the signed plan: increments, positions, combination, and a retained duplicate sample. Record lot size and container numbers in the envelope. <span class="tag t-reg">UNVERIFIED-REGULATORY</span></td><td class="small">Two lots, drawn by two samplers, produce envelopes a reviewer accepts as describing an identifiable lot.</td></tr>
+    <tr><td class="c">L4</td><td>Pre-register serialised seals with a machine-readable identity, and cross-check waybill, container, weight and port records against the custody links. <span class="tag t-prop">PROPOSAL</span></td><td class="small">A duplicated seal id is refused, and a mismatched weight holds the lot at intake.</td></tr>
+  </tbody>
+</table>
+
+<div class="note nobreak">
+  <div class="h">One caution about the transparency-log idea</div>
+  <p>A published log of roots looks attractive against L2, and it needs a zone review first. A root hash descends from identity-bearing attestations. Publishing it next to Zone C evidence creates a correlation surface between the two partitions, which is the channel the proxy exists to close. If the log is built, publish it per zone with the same redaction rules, or publish only aggregate heads.</p>
+</div>
+
+<h2><span class="n">13</span>Order of work</h2>
+<table>
+  <thead><tr><th style="width:7%">Rank</th><th style="width:53%">Action</th><th style="width:40%">Closes</th></tr></thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Mint D-1 to D-3. Sign and test the first pack.</td><td class="small">L5</td></tr>
+    <tr><td class="c">2</td><td>Separate the three key classes, in hardware, with a documented ceremony and drill.</td><td class="small">L1</td></tr>
+    <tr><td class="c">3</td><td>Write the AI-use register and test the verdict path for model-free execution.</td><td class="small">L6</td></tr>
+    <tr><td class="c">4</td><td>Decide F-1 and add the seal check where it can refuse a mint.</td><td class="small">L2, F-1</td></tr>
+    <tr><td class="c">5</td><td>Settle the bundle contents and the key channel.</td><td class="small">F-2, F-3</td></tr>
+    <tr><td class="c">6</td><td>Define the sampling plan standard, the retained duplicate and the witnessed capture.</td><td class="small">L3</td></tr>
+    <tr><td class="c">7</td><td>Add pre-registered seals, cross-document checks, and the availability and red-team pass.</td><td class="small">L4, additional risk</td></tr>
+  </tbody>
+</table>
+<p>The technical chain is the easier half. It is code, and code can be tested. The harder work is organisational, meaning who holds which key, and physical, meaning whether the sample and the seal were honest. The steps above make cheating costly and detectable. They do not make it impossible, and no document should say otherwise.</p>
+
+<h2><span class="n">14</span>Sources and what this document rests on</h2>
+<ul>
+  <li><b>Film:</b> <span class="mono">INVICTUS_CORE_ADJUDICATION_v8.1.mp4</span>, 5 min 20 s, sixteen scenes, with narration. Its footer reads “Internal architecture explainer · not a compliance claim”.</li>
+  <li><b>Architecture source:</b> <span class="mono">docs/INVICTUS_2D_ARCH_v8.1.html</span>, which holds the nine stages, seven nodes, twelve corrections and the build sequence quoted here.</li>
+  <li><b>Verification:</b> this version was checked against the film frame by frame at the stage, topology and close scenes, and against the source data arrays. The eight changes in section 0 come from that check.</li>
+  <li><b>Not verified:</b> the two cited regulations were not re-read for this document. The narration was checked as a script, not by ear. Numbers for cost, volume or price are deliberately absent.</li>
+</ul>
+
+<footer>
+  <div>INVICTUS-CORE · v8.1 · architecture explainer v1.1 · internal only · not a compliance claim</div>
+  <div>Node 0 · Manohar MN · 9 Dec 2026</div>
+</footer>
+
+</body>
+</html>

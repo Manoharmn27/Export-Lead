@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten messages to Dutch spice houses v1</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Ten messages to Dutch spice houses, ready to send</h1>
+<p><strong>PROPOSAL</strong> · 14 Dec 2026 · Manohar MN · Invictus-Core</p>
+<p>Ten letters, one per Dutch house on tier 1 of the target list. Each letter names the city and the trade of that house. Send one letter to one house. Do not send a mass mail.</p>
+<h2>How to send</h2>
+<ol><li>Use your own address. Put the house address in "To".</li><li>Copy the subject and the body. Do not add an attachment.</li><li>Write the date in the <code>date_written</code> column of <code>target_list_nl_de_v1.csv</code>.</li><li>Wait four working days. Then send one short reminder, or mark the row.</li><li>Ask for 20 minutes. Ask for their view. Do not offer a product in this letter.</li></ol>
+<p>The ask in every letter is the same: how a hold works at their side, and where the paper breaks. The answers tell you if the problem is real before you build more.</p>
+<hr>
+<h2>1. Royal Polak Spices · Steenwijk</h2>
+<p><strong>To:</strong> info@royalpolakspices.com <strong>Subject:</strong> Vraag over kaneelpartijen en monsters</p>
+<blockquote>Geachte heer, mevrouw,  U handelt in kaneel en specerijen voor de zakelijke markt, vanuit Steenwijk. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster. Zo hoort elk monster bij de zakken die zijn bemonsterd.  Ik las de EU-melding over ethyleenoxide in kurkuma. Ik wil graag weten hoe een tegengehouden partij bij u verloopt, en waar het papier tekortschiet.  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> Cinnamon trade, a hold, one question, 20 minutes.</p>
+<hr>
+<h2>2. Spicemasters · Harderwijk</h2>
+<p><strong>To:</strong> info@spicemasters.nl <strong>Subject:</strong> Vraag over monsters bij eigen verwerking</p>
+<blockquote>Geachte heer, mevrouw,  U importeert specerijen en verwerkt ze zelf: malen, stoombehandeling, verpakken, in Harderwijk. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Mijn vraag gaat over uw werkvloer. Hoe houdt u bij welke zak bij welk monster hoort, als een partij na verwerking wordt verdeeld? En wat gebeurt er met dat verband als een klant later een klacht meldt?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> Own processing, the link from bag to sample, and a later complaint.</p>
+<hr>
+<h2>3. Arva Specerijen · Wijhe</h2>
+<p><strong>To:</strong> info@arva.nl <strong>Subject:</strong> Vraag over monster en zak bij kruiden en specerijen</p>
+<blockquote>Geachte heer, mevrouw,  U handelt in kruiden en specerijen en verwerkt ze zelf in Wijhe: malen, mengen, verpakken. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Ik zoek geen klant. Ik zoek het antwoord op één vraag: als een partij wordt tegengehouden bij de grens of bij een klant, welke papieren moet u dan binnen een dag laten zien?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> What papers they must show within a day after a hold.</p>
+<hr>
+<h2>4. Korf Food Products · Voorthuizen</h2>
+<p><strong>To:</strong> info@kfp.nl <strong>Subject:</strong> Vraag over tegengehouden partijen en de administratie</p>
+<blockquote>Geachte heer, mevrouw,  U importeert en verwerkt specerijen, zaden en kruiden in Voorthuizen, en u levert aan andere bedrijven. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Ik wil graag weten hoe een tegengehouden partij bij u loopt. Wie belt u, welke papieren vraagt de keuringsdienst, en hoeveel tijd kost dat?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> Who calls, which papers the inspection service asks for, how much time.</p>
+<hr>
+<h2>5. Hottentot Spices · Maarssen</h2>
+<p><strong>To:</strong> info@hottentotspices.com <strong>Subject:</strong> Vraag over gedroogde groenten en monsters</p>
+<blockquote>Geachte heer, mevrouw,  U importeert kruiden, specerijen en gedroogde groenten in Maarssen. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Bij gedroogde groenten zie ik hetzelfde probleem als bij specerijen: het labrapport hoort bij één partij, maar de zakken staan verdeeld over de loods. Hoe lost u dat op?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> The lab report belongs to one lot, but the bags are spread over the shed.</p>
+<hr>
+<h2>6. VNK B.V. · Biddinghuizen</h2>
+<p><strong>To:</strong> info@vnk-herbs.nl <strong>Subject:</strong> Vraag over eigen teelt, drogen en monsters</p>
+<blockquote>Geachte heer, mevrouw,  U teelt, droogt, snijdt en verhandelt kruiden en specerijen in Biddinghuizen. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  U ziet de partij vanaf het veld. Dat is voor mij leerzaam: waar in uw seizoen begint de administratie die later bij een keuring nodig is?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> They see the lot from the field; where does the later audit trail begin.</p>
+<hr>
+<h2>7. HVS International · Lelystad</h2>
+<p><strong>To:</strong> info@hvsint.com <strong>Subject:</strong> Vraag over inkoop bij herkomst en monstername</p>
+<blockquote>Geachte heer, mevrouw,  U koopt culinaire kruiden en specerijen in bij de herkomst en levert ze aan de industrie, vanuit Lelystad. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Uw inkopers staan ver van de loods. Hoe weet u dat het monster in het labrapport van dezelfde zakken komt die u hebt gekocht?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> Buyers are far from the shed; how do they know the sample is from their bags.</p>
+<hr>
+<h2>8. Lenersan Poortman · Dordrecht</h2>
+<p><strong>To:</strong> info@lenersanpoortman.com <strong>Subject:</strong> Vraag over voorraad, partijen en monsters</p>
+<blockquote>Geachte heer, mevrouw,  U houdt voorraad specerijen, zaden en gedroogd fruit aan in uw eigen magazijn in Dordrecht, en u levert daaruit. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Als een partij in het magazijn wordt gesplitst, hoe blijft het monster dan bij de juiste zakken horen?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> When a lot is split in the warehouse, how does the sample stay with its bags.</p>
+<hr>
+<h2>9. Van der Does Spice Brokers · Dordrecht</h2>
+<p><strong>To:</strong> info@doesspice.com <strong>Subject:</strong> Vraag over audits en de keten van monster naar zak</p>
+<blockquote>Geachte heer, mevrouw,  U bent specerijenmakelaar in Dordrecht en u doet audits en traceerbaarheid. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  U ziet de papierstroom van veel partijen. Waar breekt de keten tussen monster en zak het vaakst, en welke fout ziet u steeds terug?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> A broker sees many files: where does the chain break most often.</p>
+<hr>
+<h2>10. De Monchy Natural Products · Rotterdam</h2>
+<p><strong>To:</strong> info@monchynp.com <strong>Subject:</strong> Vraag over directe inkoop en monstername bij herkomst</p>
+<blockquote>Geachte heer, mevrouw,  U koopt specerijen en vanille direct bij de herkomst en u doet de kwaliteitscontrole vanuit Rotterdam. Ik bouw een monsterregistratie voor specerijen. Een bemonsteraar fotografeert het verzegelde potje op een telefoon en ondertekent de registratie. Een laptop controleert de registratie en maakt één hash per monster.  Bij directe inkoop wordt vaak bij de producent bemonsterd. Hoe controleert u dat het monster bij aankomst nog bij dezelfde partij hoort?  Hebt u 20 minuten voor een gesprek? Ik verkoop niets.  Manohar MN, Bengaluru</blockquote>
+<p><em>In English:</em> Sampling at the producer: how do they know the sample still matches on arrival.</p>
+<hr>
+<h2>What to do with the answers</h2>
+<ul><li>Write the reply in the <code>reply</code> column the same day. One line is enough.</li><li>A house that says "no" is useful. Note the reason.</li><li>A house that asks for a price is too early for this letter. Say you have no price yet.</li><li>After five answers, read them together. If the answers repeat one break, that break is the pilot.</li></ul>
+<p><strong>Footer.</strong> Invictus-Core · Manohar MN · Bengaluru, India. Internal file.</p>
+</div>
+</body>
+</html>

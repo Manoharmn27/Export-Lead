@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The awkward handover is the one with no record — Manohar MN</title>
+<style>
+  @media print { @page { size: A4; margin: 17mm 18mm 15mm 18mm; } .page { width:auto; padding:0; box-shadow:none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: #e9e7e2; color: #1b1b1a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.1pt; line-height: 1.5;
+  }
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff;
+    padding: 17mm 18mm 15mm 18mm;
+  }
+  .rule { height: 2px; background: #1b1b1a; margin: 0 0 4mm 0; }
+  .memohead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 7mm; }
+  .memohead .l { font-family:"Segoe UI", Arial, sans-serif; font-size: 7.6pt; letter-spacing:.14em; text-transform:uppercase; color:#55524c; }
+  .memohead .r { font-family:"Segoe UI", Arial, sans-serif; font-size: 7.6pt; letter-spacing:.14em; text-transform:uppercase; color:#55524c; }
+  h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 3mm 0; font-weight: 700; letter-spacing:-.01em; }
+  .deck { font-size: 10.6pt; color:#4a4740; font-style: italic; margin: 0 0 5mm 0; }
+  .byline { font-family:"Segoe UI", Arial, sans-serif; font-size: 8.6pt; color:#55524c; letter-spacing:.02em;
+            border-top:1px solid #cfcbc2; border-bottom:1px solid #cfcbc2; padding: 2.2mm 0; margin: 0 0 6mm 0; }
+  h2 { font-family:"Segoe UI", Arial, sans-serif; font-size: 8.4pt; letter-spacing:.16em; text-transform:uppercase;
+       color:#1b1b1a; margin: 6.5mm 0 1.6mm 0; font-weight:700; }
+  h2 span { color:#8a8578; font-weight:600; margin-right: 1.6mm; }
+  p { margin: 0 0 3.2mm 0; }
+  ul, ol { margin: 0 0 3.4mm 0; padding-left: 5.2mm; }
+  li { margin-bottom: 1mm; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  .ask h2 { break-after: auto; }
+  ol li { padding-left: 1mm; }
+  .note { border-left: 2.5px solid #1b1b1a; padding: 1mm 0 1mm 4mm; margin: 2mm 0 4mm 0; }
+  .note p { margin: 0; }
+  strong { font-weight: 700; }
+  .ask { border:1px solid #1b1b1a; padding: 4mm 5mm; margin-top: 3mm; }
+  .ask h2 { margin-top: 0; }
+  .ask p { margin-bottom: 0; }
+  .foot { margin-top: 7mm; border-top:1px solid #cfcbc2; padding-top: 2.5mm;
+          font-family:"Segoe UI", Arial, sans-serif; font-size: 7.8pt; color:#6a665d; letter-spacing:.02em; }
+  .foot .em { color:#1b1b1a; }
+  .avoid { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="rule"></div>
+  <div class="memohead">
+    <div class="l">Memo · two pages</div>
+    <div class="r">December 2026</div>
+  </div>
+
+  <h1>The awkward handover is the one with no record</h1>
+  <p class="deck">One break in one corridor, and the five records that close it.</p>
+  <p class="byline">Manohar MN &nbsp;·&nbsp; Invictus-Core &nbsp;·&nbsp; India to Rotterdam, turmeric</p>
+
+  <h2><span>01</span>What I do</h2>
+  <p>I move turmeric from India to the Netherlands. Lot 1 is real cargo going to a real importer. I started here because it is the one record in my own chain I could not produce when a buyer asked for it.</p>
+
+  <h2><span>02</span>The handover with no record</h2>
+  <p>A sample is drawn from a lot. The lab tests the sample and writes a certificate. The certificate names the sample: a mass, a date, maybe a seal number. It does not name the goods. No record says which bags the sample came from, who drew it, or what happened to it between the warehouse and the lab bench. Everybody signs, because the numbers are clean.</p>
+  <p>Then the container sails. Six weeks later a border officer selects it for a check, or the buyer's quality team asks a question, and the same argument starts:</p>
+  <ul>
+    <li>The <strong>exporter</strong> holds a certificate that says the numbers are fine.</li>
+    <li>The <strong>buyer</strong> says the certificate never covered the goods they received.</li>
+    <li>The <strong>lab</strong> says the sample was valid for the sample.</li>
+    <li>The <strong>broker</strong> cannot reconstruct who decided what, on what evidence, against which version of the rule.</li>
+  </ul>
+  <p>None of them is lying. The system never recorded the one thing that matters: what the evidence was evidence <em>of</em>. The argument is not about food. It is about which goods the paper describes.</p>
+
+  <h2><span>03</span>Why it stays broken</h2>
+  <p>The cost of the ambiguity lands at the far end of the chain, six weeks after the one cheap moment when the answer could have been written down: the moment the sample was drawn. Everyone upstream is paid before that moment arrives. The exporter is paid on documents. The lab is paid for a test. The forwarder is paid for a booking. The importer carries the risk, and the importer has no way to buy the missing record, because it is not for sale.</p>
+  <div class="note"><p>That is the sliver. Not the farm, not the lab bench, not customs filing, not freight. The act of sampling at origin, and the record of it.</p></div>
+
+  <h2><span>04</span>What I built</h2>
+  <p>One record, made at the sample, carried with the goods:</p>
+  <ol>
+    <li>A lot identity that is never reused.</li>
+    <li>A written sampling plan — how many increments, from where, how composited — hashed and dated.</li>
+    <li>Numbered seals, photographed when applied.</li>
+    <li>Every handover written down with time, place and the hash of the step before it.</li>
+    <li>A lab receipt that records the seal intact before the sample was opened, and the same seal id on the certificate.</li>
+  </ol>
+  <p>Rule-based code then reads the tested values and decides one question: is this evidence sufficient for the claim being made about this lot, under the rule version in force on the clearance date? The verdict carries its reason codes, the rule version and its effective date, and a signature. The importer opens the bundle and re-runs the decision on their own machine, with no call to my servers.</p>
+  <p>Two years later, in a dispute, the bundle replays to the same answer on a machine that has never talked to mine.</p>
+
+  <h2><span>05</span>Which handover this is, in your terms</h2>
+  <p>The awkward points are where a thing changes form or owner. Most of them already have a record: a bill of lading for the container, a booking for the freight, an entry for the customs file. The sample is the one object that changes hands and changes form — from bags of goods, to a sealed increment, to a number on a certificate — and the change goes unsigned.</p>
+  <p>It does not touch the operation. A printed run sheet, a numbered seal and a photograph go into a step that already happens at the warehouse. Nothing upstream changes its routine, its lab, or its buyer. That is the whole design constraint.</p>
+
+  <h2><span>06</span>Why it is a business and not a feature</h2>
+  <p>The exporter pays, because a hold at the far end costs more than the record. The importer is not the payer, but the importer is the reason the next supplier buys: once a buyer has received one bundle they can check, they ask their other suppliers why they cannot. The lab is the channel, not the competitor — the pilot question is whether an accredited lab will verify a seal and print its id on the certificate. I would rather learn that with two lots than with a deck.</p>
+
+  <h2><span>07</span>What is real today</h2>
+  <p>A printed run sheet, seals, a camera, and a hashing script that runs on a laptop. The five attestations above are specified and paper-tested. The verdict logic exists and holds when the record is incomplete. Lot 1 is with a Dutch importer. Lot 2 is the one that matters: a lab certificate with our seal id on it. This is a physical record before it is software.</p>
+
+  <h2><span>08</span>What is not done, and I would rather say it</h2>
+  <ul>
+    <li>The rule pack for this corridor is <strong>unsigned</strong>. Commodity, destination and rule source are still open. Nothing I issue yet is a regulatory finding.</li>
+    <li>The key split is designed and <strong>not built</strong>. One person can currently sign a rule pack and release a lot. That closes before Lot 2 moves.</li>
+    <li><strong>No revenue.</strong> Two lots, one importer, one lab conversation.</li>
+    <li>Sampling rules need an author with standing — a lab, a buyer's quality team, a trade body. Not me. Until then my sampling rules are my opinion, and I say so in the bundle.</li>
+  </ul>
+
+  <h2><span>09</span>Why this is not one corridor</h2>
+  <p>Every corridor has the same seam, and the records that close it are the same five objects. Adding a commodity or a destination does not touch the engine: it adds a claim list, a rule pack and a list of accepted labs. The scarce thing is not the code. It is the signed rule pack, corridor by corridor, and the buyer habit of asking for the bundle.</p>
+  <p>I am not going to tell you that the US import record is my market. I do not know that yet. What I know is that the record travels with the goods, not with the border, and the question a quality buyer asks is the same question a port asks. If that reads to you as an American problem wearing an Indian corridor, that is the part of this I most want your read on.</p>
+
+  <div class="ask avoid">
+    <h2><span>10</span>What I want from you</h2>
+    <p>Not a cheque yet. Twenty minutes: tell me which part of this is wrong. If the answer is "come back after Lot 2", I will, with the lab certificate in hand rather than an argument.</p>
+  </div>
+
+  <div class="foot">
+    <span class="em">Manohar MN</span> &nbsp;·&nbsp; Founder, Invictus-Core &nbsp;·&nbsp; India to Rotterdam corridor &nbsp;·&nbsp; December 2026
+  </div>
+
+</div>
+</body>
+</html>

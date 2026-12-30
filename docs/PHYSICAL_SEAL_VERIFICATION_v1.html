@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVICTUS-CORE Physical Seal Verification v1</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>INVICTUS-CORE · Physical Seal Verification v1</h1>
+<p><strong>How to prove that a sealed sample jar was not opened between the draw and the lab.</strong></p>
+<p>Prepared for Manohar MN (Node 0) and the squad · 30 December 2026 · internal working note. Status of decisions: see <code>governance/OD_REGISTER.md</code>.</p>
+<h2>1 · Short answer</h2>
+<p>Use a <strong>two-layer seal</strong> on each jar:</p>
+<ol><li><strong>Induction foil liner</strong> bonded to the jar rim. Opening breaks the foil.</li><li><strong>Serialized VOID label</strong> bridging the cap and the jar. Removal leaves "VOID" marks.</li></ol>
+<p>Both layers are cheap and fast. Add a numbered mechanical seal only when the buyer or the lab asks for it.</p>
+<p>The seals prove nothing by themselves. They work only with three records:</p>
+<ul><li>a <strong>central seal register</strong> with one entry per serial,</li><li>a <strong>signed photo</strong> of each sealed jar, taken on the paired phone,</li><li>a <strong>lab receipt check</strong> before the jar is opened.</li></ul>
+<h2>2 · Seal stack</h2>
+<table><thead><tr><th>Layer</th><th>What it is</th><th>What opening does</th><th>Rough cost per jar</th></tr></thead><tbody><tr><td>1</td><td>Induction foil liner on the rim</td><td>Foil is cut or lifted; no seal left</td><td>INR 2-5</td></tr><tr><td>2</td><td>Serialized VOID label over cap and jar</td><td>Label tears and shows "VOID"</td><td>INR 3-12</td></tr><tr><td>3 (optional)</td><td>Numbered mechanical seal</td><td>Seal body or wire breaks</td><td>INR 25-60 plus a cap and jar made for it</td></tr></tbody></table>
+<p>Packaging (jar, cap, carton) is about INR 15-40. Total per sealed jar is about <strong>INR 30-90</strong>.</p>
+<p>Layer 3 needs a purpose-made cap and jar. Do not force a mechanical seal onto an ordinary jar: it can crack the glass and cause a leak.</p>
+<h2>3 · How the check runs, stage by stage</h2>
+<h3>Step 1 · Seal register</h3>
+<p>One record per serial:</p>
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td>Serial</td><td>Number printed on the VOID label (and on the mechanical seal, if used)</td></tr><tr><td>Lot and sample</td><td>The lot and sample the serial is issued for</td></tr><tr><td>Jar role</td><td>LAB, BUYER or REFERENCE</td></tr><tr><td>Status</td><td>Issued, applied, damaged, voided or returned</td></tr><tr><td>Photo record</td><td>Fingerprint of the signed capture record</td></tr></tbody></table>
+<p>Rules:</p>
+<ul><li>A serial is issued to one jar only.</li><li>A second scan of the same serial is flagged.</li><li>A revoked or unknown serial is refused.</li><li>Unused serials stay in the register as "issued, not applied".</li></ul>
+<h3>Step 2 · Draw and capture (stage 3)</h3>
+<ol><li>Draw increments under one written sampling plan.</li><li>Homogenize the composite, then split it into three jars: LAB, BUYER and REFERENCE.</li><li>Apply the foil liner. Check the seal is tight and flat.</li><li>Apply the VOID label, signed across the cap and jar by hand.</li><li>Photograph each sealed jar on the paired phone. The photo must show:</li></ol>
+<ul><li>the whole jar,</li><li>the VOID serial, readable,</li><li>the foil under the cap edge,</li><li>the jar weight on the scale.</li></ul>
+<ol><li>The phone makes a fingerprint of the photo and signs a record with its device key. The record holds: serial, lot, jar role, weight, UTC time, GPS, phone code.</li><li>Write LAB, BUYER and REFERENCE on the jar label before the photo.</li></ol>
+<h3>Step 3 · First record (stage 4)</h3>
+<p>The server checks the three signed records from the phone.</p>
+<ul><li>Three jars present, one per role.</li><li>All serials known and in status "applied".</li><li>Photo and weight present for each jar.</li><li>Times in order and GPS close to the draw point.</li></ul>
+<p>The phone never creates the record on its own. The server does. A missing or mismatched record stops the lot.</p>
+<h3>Step 4 · Custody chain (stages 4 to 5)</h3>
+<p>Every handover adds one entry: who, when, where, seal condition (intact or damaged), and the scan result. Each entry is linked to the one before it, so a changed old entry breaks the chain.</p>
+<p>A damaged seal, a broken serial or a scan mismatch stops the chain and raises CONFLICT_ESCALATE.</p>
+<h3>Step 5 · Lab receipt (stage 5)</h3>
+<p>Before the jar is opened, the lab must:</p>
+<ol><li>Photograph the intact seal. The serial must be readable.</li><li>Compare the serial with the signed record.</li><li>Record an accession number and the date and time of receipt.</li><li>Open the jar only after the check passes.</li><li>Print the exact serial on the Certificate of Analysis (CoA) and the analytical report.</li></ol>
+<p>If the seal is broken on arrival, the serial does not match, or the CoA has no serial: stop and raise CONFLICT_ESCALATE. Do not test the sample.</p>
+<h3>Step 6 · Buyer check</h3>
+<p>The buyer runs the offline checker. It repeats the chain checks: root fingerprint, seal set, photo set, custody chain and the serial on the CoA. The buyer needs no network and no account.</p>
+<h2>4 · What the lab agrees to in writing</h2>
+<p>The lab letter must say:</p>
+<ul><li>it will photograph the intact seal before opening,</li><li>it will record the serial and accession number,</li><li>it will print the exact serial on the CoA and report,</li><li>it will stop and notify us if the seal is damaged or the serial does not match.</li></ul>
+<p>No letter, no lab. This is the weakest point today.</p>
+<h2>5 · Equipment for one pilot station</h2>
+<table><thead><tr><th>Item</th><th>Purpose</th><th>Rough cost (INR)</th></tr></thead><tbody><tr><td>Jar, cap, induction foil liner</td><td>Layers 1 and 2 base</td><td>2,000</td></tr><tr><td>Serialized VOID labels (roll of 500)</td><td>Layer 2</td><td>1,500-3,000</td></tr><tr><td>Induction sealer (hand-held or bench)</td><td>Bonds the foil</td><td>8,000-20,000</td></tr><tr><td>Label printer (thermal)</td><td>Prints serials and labels</td><td>6,000-12,000</td></tr><tr><td>Scale (0.1 g)</td><td>Jar weight in the photo</td><td>1,200-2,500</td></tr><tr><td>Scanner or paired phone</td><td>Reads serials and signs records</td><td>0-8,000</td></tr><tr><td>Hand tools (crimper, cutter, gloves)</td><td>Safe draw and sealing</td><td>1,000</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>17,950-39,400</strong></td></tr></tbody></table>
+<h2>6 · Failure cases and what happens</h2>
+<table><thead><tr><th>Case</th><th>What is seen</th><th>Result</th></tr></thead><tbody><tr><td>Foil lifted or cut</td><td>Lab sees no intact foil</td><td>Stop, CONFLICT_ESCALATE</td></tr><tr><td>VOID label peeled</td><td>"VOID" marks show</td><td>Stop, CONFLICT_ESCALATE</td></tr><tr><td>Serial on jar does not match record</td><td>Lab finds a different number</td><td>Stop, CONFLICT_ESCALATE</td></tr><tr><td>Serial scanned twice</td><td>Register shows a second use</td><td>Flag, hold the lot</td></tr><tr><td>Unknown serial</td><td>No register entry</td><td>Refuse the jar</td></tr><tr><td>CoA has no serial</td><td>Buyer sees a missing field</td><td>Check fails</td></tr><tr><td>Photo missing or blurred</td><td>Record has no usable photo</td><td>Lot does not start</td></tr><tr><td>Seal damaged in transit</td><td>Courier or lab notes damage</td><td>Stop, new sample or new draw</td></tr></tbody></table>
+<h2>7 · Open items before real use</h2>
+<ul><li><strong>Lab letter.</strong> No lab has agreed in writing yet.</li><li><strong>First record owner.</strong> The thesis says Zone R Node 5 and the architecture note v8.1 says Zone C Node 5. Fix one owner map before live release.</li><li><strong>Trusted time.</strong> A signed time source (RFC 3161) is not set up.</li><li><strong>Phone keys.</strong> Check that the chosen phone protects the signing key in hardware.</li><li><strong>Rule pack.</strong> Still unsigned. D-1, D-2 and D-3 stay open.</li><li><strong>Serials.</strong> The register format exists in the app. A real serial range and supplier are not chosen.</li></ul>
+<h2>8 · What to do next</h2>
+<ol><li>Manohar signs the lab letter and sends it to two NABL labs.</li><li>Pick the serial label supplier and order one roll of 500.</li><li>Buy the pilot station kit (about INR 18,000-39,400).</li><li>Run one dry draw with water or sand. Seal, photograph, hand to a lab contact, and check the CoA serial line.</li><li>Record the result in <code>inputs/</code> and update this note.</li></ol>
+</div>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVICTUS-CORE — 2D Architecture & Master Handbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background-color: #070B14; color: #E2E8F0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Blueprint Grid Background */
+    .blueprint-bg {
+      background-color: #070B14;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Animated SVG Flow Dashes */
+    @keyframes flowDash { to { stroke-dashoffset: -24; } }
+    .flow-line { stroke-dasharray: 6 6; animation: flowDash 1.1s linear infinite; }
+    .flow-line-slow { stroke-dasharray: 5 7; animation: flowDash 1.8s linear infinite; }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    .gap-pulse { animation: pulseRing 2s infinite; }
+
+    .node-card { transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease; cursor: pointer; }
+    .node-card:hover { transform: translateY(-2px); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- TOP 55vh — CRISP INTERACTIVE 2D ARCHITECTURE BLUEPRINT                -->
+  <!-- ===================================================================== -->
+  <section class="h-[55vh] min-h-[380px] blueprint-bg border-b border-slate-800 flex flex-col justify-between p-2.5 sm:p-3 overflow-hidden relative">
+
+    <!-- Top Slim Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-2 z-10 shrink-0">
+      <div class="flex items-center gap-2.5 bg-slate-950/85 border border-slate-800 rounded-xl px-3 py-1.5">
+        <div class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z"/>
+            <path d="M9 12l2 2 4-4" stroke="#10B981"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold tracking-wider text-white">INVICTUS-CORE</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Master Architecture v1.0</span>
+          </div>
+          <div class="text-[10px] font-mono text-slate-400">EU Reg (EU) 2019/1793 • CN 0910 30 00 • Evidence Sufficiency Adjudication</div>
+        </div>
+      </div>
+
+      <div class="hidden xl:flex items-center gap-2 bg-slate-950/85 border border-amber-500/35 rounded-xl px-3 py-1.5">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="text-[11px] font-semibold text-white">"AI assists, code verifies, evidence proves, humans release."</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 bg-slate-950/85 border border-slate-800 rounded-xl px-2.5 py-1.5 text-[10px] font-mono">
+        <span class="text-blue-400">■ Room L: Discovery</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-amber-400">■ Room R: Keys & Sign</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-emerald-400">■ Room C: Prices & Proof</span>
+      </div>
+    </header>
+
+    <!-- MAIN 2D ARCHITECTURAL CANVAS (SVG CONNECTIONS + STRUCTURED ROOMS) -->
+    <div class="relative flex-1 my-1.5 min-h-0 flex flex-col justify-center">
+      <!-- Background Animated SVG Data-Flow Arrows -->
+      <svg id="arch-svg" viewBox="0 0 1200 320" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-0">
+        <defs>
+          <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3B82F6"/></marker>
+          <marker id="arr-cyan" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#06B6D4"/></marker>
+          <marker id="arr-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#10B981"/></marker>
+          <marker id="arr-gold" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#F59E0B"/></marker>
+        </defs>
+        <!-- Data Flow -->
+        <path d="M 195 190 L 245 190" stroke="#3B82F6" stroke-width="2" fill="none" class="flow-line" marker-end="url(#arr-blue)"/>
+        <path d="M 515 195 L 555 195" stroke="#06B6D4" stroke-width="2.2" fill="none" class="flow-line" marker-end="url(#arr-cyan)"/>
+        <path d="M 675 195 L 715 195" stroke="#10B981" stroke-width="2.2" fill="none" class="flow-line" marker-end="url(#arr-green)"/>
+        <!-- Signing Controls -->
+        <path d="M 465 72 Q 380 82 380 118" stroke="#F59E0B" stroke-width="1.8" fill="none" class="flow-line-slow" marker-end="url(#arr-blue)"/>
+        <path d="M 755 72 Q 860 82 860 118" stroke="#F59E0B" stroke-width="1.8" fill="none" class="flow-line-slow" marker-end="url(#arr-green)"/>
+        <path d="M 965 118 Q 965 55 765 55" stroke="#10B981" stroke-width="1.8" fill="none" class="flow-line" marker-end="url(#arr-gold)"/>
+      </svg>
+
+      <!-- Foreground Structured Grid of the 2D Architecture -->
+      <div class="relative z-10 grid grid-cols-12 gap-2.5 items-stretch h-full max-h-[260px]">
+
+        <!-- COL 1: EXTERNAL SOURCES -->
+        <div class="col-span-2 flex flex-col justify-end pb-1">
+          <div class="rounded-xl bg-slate-900/90 border border-sky-500/40 p-2 space-y-1.5 h-[195px] flex flex-col justify-between">
+            <div class="text-[9.5px] font-mono font-bold text-sky-300 uppercase tracking-wider border-b border-slate-800 pb-1">External Sources</div>
+            <div class="space-y-1 text-[10px]">
+              <div class="px-1.5 py-0.5 rounded bg-sky-950/50 border border-sky-500/30 text-sky-200 font-semibold truncate">TDB (Shipping Bills)</div>
+              <div class="px-1.5 py-0.5 rounded bg-sky-950/50 border border-sky-500/30 text-sky-200 font-semibold truncate">SSA (UK) / ESA (EU)</div>
+              <div class="px-1.5 py-0.5 rounded bg-sky-950/50 border border-sky-500/30 text-sky-200 font-semibold truncate">HMRC + VIES/EORI</div>
+              <div class="px-1.5 py-0.5 rounded bg-rose-950/40 border border-rose-500/35 text-rose-200 font-semibold truncate">EU RASFF + Rules</div>
+            </div>
+            <div class="text-[8.5px] font-mono text-rose-400/90 leading-tight border-t border-slate-800 pt-1">
+              NO Cold WhatsApp • NO Panjiva
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 2: ROOM L (NAMES) -->
+        <div class="col-span-3 flex flex-col justify-end pb-1">
+          <div class="rounded-xl bg-blue-950/25 border-2 border-blue-500/60 p-2 h-[195px] flex flex-col justify-between relative">
+            <div class="flex items-center justify-between border-b border-blue-500/30 pb-1">
+              <span class="text-[10px] font-mono font-extrabold text-blue-300">ROOM L • DISCOVERY</span>
+              <span class="text-[8.5px] font-mono px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">ZERO PRICES</span>
+            </div>
+            <div class="space-y-1.5">
+              <div data-node="bhavana" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-blue-500/40 flex items-center justify-between">
+                <div>
+                  <div class="text-[10.5px] font-bold text-white">Bhavana</div>
+                  <div class="text-[9px] text-slate-400">L1/L2 • Buyer Discovery</div>
+                </div>
+                <span class="text-[9px] font-mono text-blue-300">L</span>
+              </div>
+              <div data-node="node3" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-blue-500/40 flex items-center justify-between">
+                <div>
+                  <div class="text-[10.5px] font-bold text-white">Thanushree</div>
+                  <div class="text-[9px] text-slate-400">N3 • Lead Intake</div>
+                </div>
+                <span class="text-[9px] font-mono text-blue-300">N3</span>
+              </div>
+              <div data-node="node1_4" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-blue-500/40 flex items-center justify-between">
+                <div>
+                  <div class="text-[10.5px] font-bold text-white">Pareekshith</div>
+                  <div class="text-[9px] text-slate-400">N1/N4 • KYB</div>
+                </div>
+                <span class="text-[9px] font-mono text-blue-300">N1/4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 3: ROOM R (KEYS) + REDACTION GATE -->
+        <div class="col-span-3 flex flex-col justify-between gap-1.5 pb-1">
+          <!-- ROOM R -->
+          <div class="rounded-xl bg-amber-950/25 border-2 border-amber-500/65 p-2 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-0.5">
+              <span class="text-[10px] font-mono font-extrabold text-amber-300">ROOM R • KEYS &amp; SIGN</span>
+              <span class="text-[8.5px] font-mono text-amber-200">R1 + R2</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <div data-node="node0" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-amber-500/50 text-center">
+                <div class="text-[10px] font-bold text-white truncate">Manohar</div>
+                <div class="text-[8.5px] font-mono text-amber-300">Node 0</div>
+              </div>
+              <div data-node="aegis" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-amber-400/40 text-center">
+                <div class="text-[10px] font-bold text-white truncate">Aegis AI</div>
+                <div class="text-[8.5px] font-mono text-amber-200">Read-Only</div>
+              </div>
+              <div data-node="deputy" class="node-card gap-pulse p-1.5 rounded-lg bg-rose-950/50 border border-rose-500 text-center">
+                <div class="text-[10px] font-bold text-rose-200 truncate">Deputy</div>
+                <div class="text-[8.5px] font-mono text-rose-300 font-bold">OD-01 GAP</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REDACTION GATE -->
+          <div data-node="bridge" class="node-card rounded-xl bg-slate-900/95 border-2 border-cyan-500/60 p-2 flex flex-col justify-center items-center text-center gap-1">
+            <div class="text-[10px] font-mono font-extrabold text-cyan-300">ALLOW-LIST REDACTION GATE</div>
+            <div class="text-[9.5px] text-slate-300">Real Name → Locked • Emits <span class="font-mono text-emerald-300 font-bold">BUY-014</span></div>
+            <div class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/60 text-[9px] font-mono font-bold text-rose-300 gap-pulse">
+              invictus-contracts: OD-02
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 4: ROOM C (PRICES & PROOF) -->
+        <div class="col-span-4 flex flex-col justify-end pb-1">
+          <div class="rounded-xl bg-emerald-950/25 border-2 border-emerald-500/60 p-2 h-[195px] flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-emerald-500/30 pb-1">
+              <span class="text-[10px] font-mono font-extrabold text-emerald-300">ROOM C • PRICES &amp; PROOF</span>
+              <span class="text-[8.5px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">TOKEN-ONLY</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div data-node="node2" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-emerald-500/40">
+                <div class="flex justify-between items-center"><span class="text-[10.5px] font-bold text-white">Trisha JM</span><span class="text-[9px] font-mono text-emerald-300">N2</span></div>
+                <div class="text-[9px] text-slate-400">Ledger &amp; CI Gate</div>
+              </div>
+              <div data-node="node5" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-emerald-500/40">
+                <div class="flex justify-between items-center"><span class="text-[10.5px] font-bold text-white">Rakshith</span><span class="text-[9px] font-mono text-emerald-300">N5</span></div>
+                <div class="text-[9px] text-slate-400">Rule Engine / MRL</div>
+              </div>
+              <div data-node="node6" class="node-card p-1.5 rounded-lg bg-slate-900/90 border border-emerald-500/40">
+                <div class="flex justify-between items-center"><span class="text-[10.5px] font-bold text-white">Sayed</span><span class="text-[9px] font-mono text-emerald-300">N6</span></div>
+                <div class="text-[9px] text-slate-400">Timers &amp; /verify/</div>
+              </div>
+              <div data-node="bundle" class="node-card p-1.5 rounded-lg bg-emerald-950/60 border border-amber-400/50">
+                <div class="flex justify-between items-center"><span class="text-[10.5px] font-bold text-amber-200">The Bundle</span><span class="text-[9px] font-mono text-amber-300">OUT</span></div>
+                <div class="text-[9px] text-slate-300">PDF + JSON + Ed25519</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM OF 2D STAGE: LIVE SUBWAY -->
+    <div class="z-10 bg-slate-950/90 border border-slate-800 rounded-xl px-2.5 py-1.5 shrink-0">
+      <div class="grid grid-cols-5 gap-1.5 relative" id="subway-rail"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM 45vh — COMPLETE MASTER DOCUMENT DECK                           -->
+  <!-- ===================================================================== -->
+  <section class="h-[45vh] bg-gradient-to-b from-[#0A0F1C] to-[#070B14] flex flex-col overflow-hidden">
+    <div class="px-3 sm:px-4 py-2 border-b border-slate-800/90 bg-slate-950/85 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <nav id="deck-tabs" class="flex flex-wrap items-center gap-1.5">
+        <button data-tab="thesis" class="deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">01. Core Thesis &amp; Adjudication</button>
+        <button data-tab="objects" class="deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">02. The 5 Objects &amp; Pipeline</button>
+        <button data-tab="market" class="deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">03. Market Math &amp; Flywheel</button>
+        <button data-tab="node3" class="deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">04. Node 3 Security Audit</button>
+        <button data-tab="decisions" class="deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition">05. Open Decisions &amp; Risks</button>
+      </nav>
+    </div>
+
+    <div id="deck-body" class="flex-1 overflow-y-auto px-3 sm:px-5 py-3"></div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 1. DATA STRUCTURES
+    // =========================================================================
+    
+    // 2D Node Details for the bottom deck
+    const NODES = {
+      node0: { id: 'node0', name: 'Manohar MN — Node 0', room: 'Room R · Keys', role: 'Founder, closer, only person who sees both real names & prices. Signs rule packs and releases.', boundary: 'Cannot move money or release title documents alone (needs Deputy R1/R2).' },
+      aegis: { id: 'aegis', name: 'Aegis — AI Co-founder', room: 'Room R · Read-Only', role: 'Drafts, audits, specifies, writes tests, refuses non-compliant instructions.', boundary: 'No signatures, no verdicts, no live payloads, cannot merge own PRs.' },
+      deputy: { id: 'deputy', name: 'Deputy Signer — OPEN GAP (OD-01)', room: 'Room R · Keys', role: 'Co-signs releases (R1 Money Out / R2 Title Docs). Clears kill switch.', boundary: 'MUST BE NAMED BEFORE FIRST RELEASE. Blocks dual-release.' },
+      bhavana: { id: 'bhavana', name: 'Bhavana S Yadgir', room: 'Room L · Names', role: 'Buyer discovery, outreach, samples and document tracker.', boundary: 'Names and ports only — no prices beside names, no PI/CI.' },
+      node3: { id: 'node3', name: 'Thanushree M N — Node 3', room: 'Room L · Names', role: 'Lead intake, provenance record per fact, RASFF extractor.', boundary: 'Zero prices in Zone L. Tenant_id mandatory on all records.' },
+      node1_4: { id: 'node1_4', name: 'Pareekshith — Nodes 1 & 4', room: 'Room L · Names', role: 'Dedupe, Companies House, VIES/EORI, sanctions, signed screening note.', boundary: 'Blind to unit pricing and lab COAs.' },
+      bridge: { id: 'bridge', name: 'Redaction Gate (invictus-contracts)', room: 'Zero-Trust Bridge', role: 'Strips real names → emits BUY-014 tokens into Zone C. Holds shared schemas.', boundary: 'Currently unassigned (OD-02). Bugs here leak data across zones.' },
+      node2: { id: 'node2', name: 'Trisha JM — Node 2', room: 'Room C · Prices & Proof', role: 'Append-only ledger, COA trap tests, invictus-contracts CI gate.', boundary: 'Never sees real buyer names.' },
+      node5: { id: 'node5', name: 'Rakshith Sindhe E — Node 5', room: 'Room C · Prices & Proof', role: 'NABL pre-check reading, 117-pesticide panel, ETO, aflatoxin, rule checks.', boundary: 'A failed check is a HOLD; tests are never edited to pass.' },
+      node6: { id: 'node6', name: 'Sayed Abdul Rahman — Node 6', room: 'Room C · Prices & Proof', role: 'Timers (L/C expiry, 21-day presentation, cut-offs), LEO tracking, /verify/ page.', boundary: 'Cannot move money or title documents.' },
+      bundle: { id: 'bundle', name: 'The Offline Bundle', room: 'Room C · Output', role: 'PDF + JSON + Hash Manifest + Ed25519 Signature + RFC 3161 Anchor.', boundary: 'Must be verifiable offline by a stranger without our servers.' }
+    };
+
+    const SUBWAY_STAGES = [
+      { name: '1. Ingest & Crawl', desc: 'Bhavana/Thanu pull TDB/RASFF. Aegis checks prompt injection. Node 3 locks SHA-256 snapshot.' },
+      { name: '2. Redaction Gate', desc: 'Real names locked in Room R. BUY-014 token emitted to Room C. Tenant_id applied.' },
+      { name: '3. Rule Engine', desc: 'Rakshith runs deterministic MRL checks. Fail-closed on unknown HS codes or <LOQ.' },
+      { name: '4. Dual Release', desc: 'Manohar signs R1 (Money) & R2 (Title). Deputy co-signs. (BLOCKED until OD-01 named).' },
+      { name: '5. Bundle & Verify', desc: 'Sayed publishes /verify/. Verdict string: "Submitted evidence is consistent with rule set X".' }
+    ];
+
+    // State
+    let activeTab = 'thesis';
+    let selectedNodeId = 'node0';
+    let currentStage = 0;
+    let breachSim = false;
+
+    const subwayEl = document.getElementById('subway-rail');
+    const deckBody = document.getElementById('deck-body');
+
+    // =========================================================================
+    // 2. RENDERERS
+    // =========================================================================
+
+    function highlight2DNode(nodeId) {
+      document.querySelectorAll('.node-card').forEach(el => {
+        const match = el.dataset.node === nodeId;
+        el.style.boxShadow = match ? '0 0 0 2px #FBBF24, 0 0 18px rgba(251, 191, 36, 0.35)' : '';
+        el.style.borderColor = match ? '#FBBF24' : '';
+      });
+    }
+
+    function renderSubway() {
+      subwayEl.innerHTML = SUBWAY_STAGES.map((st, i) => {
+        const isCurr = i === currentStage;
+        const isBlk = breachSim && i >= 3;
+        let cls = 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-slate-600';
+        
+        if (isBlk && isCurr) cls = 'bg-rose-500/25 border-rose-500 text-rose-100 shadow-[0_0_12px_rgba(239,68,68,0.4)]';
+        else if (isCurr) cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.35)]';
+        else if (i < currentStage && !breachSim) cls = 'bg-emerald-950/40 border-emerald-700/50 text-emerald-300';
+
+        return `
+          <button data-sub="${i}" class="sub-step px-2 py-1 rounded-lg border text-left transition ${cls}">
+            <div class="flex items-center justify-between text-[8.5px] font-mono">
+              <span>Stage ${i+1}</span>
+              ${isCurr ? `<span class="w-1.5 h-1.5 rounded-full ${isBlk ? 'bg-rose-400 animate-ping' : 'bg-emerald-400 animate-pulse'}"></span>` : ''}
+            </div>
+            <div class="text-[10px] font-bold truncate">${st.name}</div>
+          </button>
+        `;
+      }).join('');
+
+      subwayEl.querySelectorAll('.sub-step').forEach(b => {
+        b.addEventListener('click', () => setStage(Number(b.dataset.sub)));
+      });
+    }
+
+    function setStage(idx) {
+      currentStage = Math.max(0, Math.min(SUBWAY_STAGES.length - 1, idx));
+      if (activeTab !== 'thesis') setTab('thesis');
+      else renderDeck();
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.deck-tab').forEach(b => {
+        const act = b.dataset.tab === tab;
+        b.className = act
+          ? 'deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-amber-500/20 text-amber-200 border border-amber-400/50 shadow'
+          : 'deck-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white bg-slate-900/60 border border-slate-800';
+      });
+      renderDeck();
+    }
+
+    function renderDeck() {
+      if (activeTab === 'thesis') {
+        const st = SUBWAY_STAGES[currentStage];
+        const halted = breachSim && currentStage >= 3;
+        
+        deckBody.innerHTML = `
+          <div class="max-w-7xl mx-auto space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="s-prev" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold">← Prev</button>
+                <button id="s-next" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold">Next →</button>
+                <span class="ml-1 px-2 py-0.5 rounded font-mono text-[10px] font-bold ${halted ? 'bg-rose-500/25 text-rose-300 border border-rose-500/50 animate-pulse' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}">
+                  ${halted ? 'FAIL-CLOSED (BLOCKED)' : `PIPELINE STAGE ${currentStage + 1}`}
+                </span>
+              </div>
+
+              <label class="flex items-center gap-2 cursor-pointer px-3 py-1 rounded-lg border transition ${breachSim ? 'bg-rose-950/50 border-rose-500/70 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-300'}">
+                <input type="checkbox" id="s-breach" ${breachSim ? 'checked' : ''} class="sr-only" />
+                <span class="w-2.5 h-2.5 rounded-full ${breachSim ? 'bg-rose-500 animate-ping' : 'bg-slate-500'}"></span>
+                <span class="text-[11px] font-semibold">Simulate MRL Limit Breach</span>
+                <span class="text-[10px] font-mono px-1.5 rounded bg-slate-950">${breachSim ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-900/85 border ${halted ? 'border-rose-500/50' : 'border-slate-700/80'}">
+                <div class="text-[10px] font-mono uppercase text-amber-400 font-bold mb-1">What Happens Here</div>
+                <div class="text-xs font-bold text-white mb-1">${halted ? 'HALT: Dual-Release Denied' : st.name}</div>
+                <p class="text-[11.5px] text-slate-300 leading-relaxed">${halted ? 'Rakshith catches the MRL failure. Verdict is BLOCKED. Manohar cannot override. A fresh accredited re-test on a newly sealed sample is required.' : st.desc}</p>
+              </div>
+              
+              <div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-700/80">
+                <div class="text-[10px] font-mono uppercase text-sky-400 font-bold mb-1">The Six-Line Answer</div>
+                <ul class="text-[11px] text-slate-300 list-disc pl-4 space-y-1">
+                  <li>We do not sell testing. The lab report exists.</li>
+                  <li>We sell a decision that evidence is sufficient for a specific lot.</li>
+                  <li>The corridor is a beachhead (964 containers/yr).</li>
+                  <li>Payer is the exporter (a hold costs them the buyer).</li>
+                  <li>Engine generalises via 5 objects, not code.</li>
+                  <li>Binding constraint: the measured cost of a rejection.</li>
+                </ul>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/35">
+                <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold mb-1">Approved Verdict String</div>
+                <p class="text-[11px] text-slate-200 leading-relaxed italic border-l-2 border-emerald-500 pl-2">"Submitted evidence is consistent with rule set &lt;hash&gt; effective &lt;date&gt; for destination &lt;regime&gt; as evaluated on &lt;UTC timestamp&gt;, for the analytes tested."</p>
+                <div class="mt-2 text-[10px] text-slate-400 font-mono">NEVER print: safe, certified, guaranteed, approved.</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('s-prev').addEventListener('click', () => setStage(currentStage - 1));
+        document.getElementById('s-next').addEventListener('click', () => setStage(currentStage + 1));
+        document.getElementById('s-breach').addEventListener('change', (e) => {
+          breachSim = e.target.checked;
+          if (breachSim && currentStage < 3) currentStage = 3;
+          renderSubway();
+          renderDeck();
+        });
+
+      } else if (activeTab === 'objects') {
+        deckBody.innerHTML = `
+          <div class="max-w-7xl mx-auto space-y-3">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 space-y-2">
+                <div class="text-[10px] font-mono uppercase text-amber-300 font-bold">The 5 Objects (Generalisation Spine)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 bg-slate-950 rounded border border-slate-700"><span class="font-bold text-white">1. Subject:</span> Lot ID, custody chain, quantity, origin.</div>
+                  <div class="p-2 bg-slate-950 rounded border border-slate-700"><span class="font-bold text-white">2. Claim:</span> Controlled vocabulary, value, unit, comparator.</div>
+                  <div class="p-2 bg-slate-950 rounded border border-slate-700"><span class="font-bold text-white">3. Evidence:</span> Hash, issuer, accreditation, scope (SAMPLE/LOT/PROCESS/SYSTEM).</div>
+                  <div class="p-2 bg-slate-950 rounded border border-slate-700"><span class="font-bold text-white">4. RulePack:</span> Keyed by product/regime, hash, effective dates, signer.</div>
+                  <div class="p-2 bg-slate-950 rounded border border-slate-700 col-span-full"><span class="font-bold text-white">5. Verdict:</span> PASS / HOLD / FAIL / BLOCKED + reason codes + bundle hash.</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800">
+                <div class="text-[10px] font-mono uppercase text-sky-300 font-bold mb-1">Scope: The Difference We Sell</div>
+                <p class="text-[11px] text-slate-300 mb-2">Every competitor answers "does this product pass?" We answer "is the evidence adequate for the claim about <em>this lot</em>?"</p>
+                <ul class="text-[11px] text-slate-300 space-y-1 list-disc pl-4">
+                  <li><span class="font-mono text-emerald-300">SAMPLE:</span> Numbers describe a sample with custody.</li>
+                  <li><span class="font-mono text-emerald-300">LOT:</span> Numbers describe this lot under an independent sampler.</li>
+                  <li><span class="font-mono text-emerald-300">PROCESS:</span> Describes a management system, not cargo.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/85 border border-rose-500/30">
+              <div class="text-[10px] font-mono uppercase text-rose-400 font-bold mb-1">The 8 Invariants (Fail-Closed)</div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10.5px] text-slate-300">
+                <div>1. AI assists, code verifies, humans release.</div>
+                <div>2. Missing/unverified ⇒ HOLD or BLOCKED. Never PASS.</div>
+                <div>3. One verdict per condition. Two outcomes = P0 defect.</div>
+                <div>4. Partition integrity (Names ≠ Prices).</div>
+                <div>5. Limits live ONLY in signed rule packs.</div>
+                <div>6. No bypass for T0 or TN-*.</div>
+                <div>7. BLOCKED is terminal. No override.</div>
+                <div>8. Borderline results require fresh re-test.</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+      } else if (activeTab === 'market') {
+        deckBody.innerHTML = `
+          <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 space-y-2">
+              <div class="text-[10px] font-mono uppercase text-amber-300 font-bold">The Corridor Ceiling</div>
+              <div class="text-[11px] text-slate-300">
+                <p>EU + UK, India-origin turmeric is <strong>17,350 tonnes</strong> per year.</p>
+                <p class="mt-1">At 18t per container, 100% market share = <strong>~964 containers</strong>.</p>
+                <p class="mt-2 text-rose-300 font-semibold">No revenue total is printed. The per-tonne price is an unmeasured assumption. The ceiling stays a formula.</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 space-y-2">
+              <div class="text-[10px] font-mono uppercase text-sky-300 font-bold">Go-To-Market Inversion</div>
+              <ul class="text-[11px] text-slate-300 space-y-1 list-disc pl-4">
+                <li><strong>Payer:</strong> Exporter (feels the hold in 48h).</li>
+                <li><strong>Beneficiary:</strong> Importer (carries legal liability).</li>
+                <li><strong>Flywheel:</strong> Exporter pays → bundle ships with cargo → importer replays offline → importer demands it from other suppliers → importer becomes CaaS tenant.</li>
+                <li><strong>Never:</strong> Cold bulk WhatsApp, prices beside names in Zone L.</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/85 border border-amber-500/40 space-y-2">
+              <div class="text-[10px] font-mono uppercase text-emerald-300 font-bold">Unit Economics (18t Container)</div>
+              <div class="text-[11px] text-slate-300">
+                <p>Verification fee is fixed per consignment.</p>
+                <p>Fee as share of cargo: <strong>0.6% at 18t</strong>, <strong>2.2% at 5t</strong>.</p>
+                <p class="mt-1 text-rose-300">Trade-off: Sampling is either passed through at cost (preserves margin) or absorbed in fee (negative contribution at low volume).</p>
+                <p class="mt-1 text-amber-300">Decision needed before first invoice.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+      } else if (activeTab === 'node3') {
+        deckBody.innerHTML = `
+          <div class="max-w-7xl mx-auto space-y-3">
+            <div class="flex justify-between items-center bg-slate-900/85 p-2 rounded-xl border border-slate-700">
+              <div class="text-[11px] font-mono text-slate-300">Subject: <span class="text-white font-bold">Thanushree MN (Node 3)</span> | Status: <span class="text-rose-400 font-bold">RE-AUDIT REQUIRED</span></div>
+              <div class="text-[10px] text-slate-400">5 Files Submitted (app.py, filters.py, scrapper_agent.py, llm.py, spec.txt)</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border border-rose-500/40">
+                <div class="text-[10px] font-mono text-rose-400 font-bold">P0: Missing file</div>
+                <p class="text-[10.5px] text-slate-300">node3_agents.py is imported but missing. Redaction and snapshot logic unverifiable.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border border-rose-500/40">
+                <div class="text-[10px] font-mono text-rose-400 font-bold">P0: tenant_id absent</div>
+                <p class="text-[10.5px] text-slate-300">Every row/file must carry tenant_id. Two clients' data share the same dict currently.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border border-rose-500/40">
+                <div class="text-[10px] font-mono text-rose-400 font-bold">P0: Prompt Injection</div>
+                <p class="text-[10.5px] text-slate-300">llm.py passes raw page_text to Groq. No sanitizer. PII (contact_email) requested in schema.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border border-amber-500/40">
+                <div class="text-[10px] font-mono text-amber-400 font-bold">P0: Zone Separation</div>
+                <p class="text-[10.5px] text-slate-300">Filters run on unit_price BEFORE names are dropped. The query itself leaks price context.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border border-amber-500/40">
+                <div class="text-[10px] font-mono text-amber-400 font-bold">P0: WORM is a dict</div>
+                <p class="text-[10.5px] text-slate-300">worm_store is in-memory. Render redeploys wipe all audit trails. Rename to MVP cache.</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/85 border border-amber-500/40">
+                <div class="text-[10px] font-mono text-amber-400 font-bold">P0: SSRF on /crawl</div>
+                <p class="text-[10.5px] text-slate-300">Accepts any URL. httpx will fetch AWS metadata (169.254.169.254). Needs safe_public_url().</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+      } else if (activeTab === 'decisions') {
+        deckBody.innerHTML = `
+          <div class="max-w-7xl mx-auto space-y-3">
+            <div class="p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/50 flex items-start gap-3">
+              <div class="text-2xl mt-0.5">⚠️</div>
+              <div>
+                <div class="text-xs font-bold text-rose-200">The 15 Open Decisions (Awaiting Node 0 Signature)</div>
+                <div class="text-[11px] text-slate-300 mt-1">The most consequential binary: Sampling is <strong>passed through at cost</strong> (one-call sale) OR <strong>absorbed in the fee</strong> (two-call sale). Choose before first invoice.</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-01:</span> Name the Deputy (Blocks R1/R2 release)</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-02:</span> Assign invictus-contracts owner</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-05:</span> NI mapping (EU pack or dedicated?)</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-07:</span> Legal review of claims wording</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-10:</span> Mandatory tenant_id on all schemas</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-12:</span> Outreach lawful basis (opt-out)</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-17:</span> Exporter of record checklist</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-19:</span> Spices Board workflow & pesticide panel</div>
+              <div class="p-2 bg-slate-900/85 rounded border border-slate-800 text-[11px]"><span class="font-mono text-amber-300 font-bold">OD-34:</span> Sampling: Pass-through vs Absorbed</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 3. INITIALIZATION
+    // =========================================================================
+
+    document.querySelectorAll('.deck-tab').forEach(b => {
+      b.addEventListener('click', () => setTab(b.dataset.tab));
+    });
+
+    document.querySelectorAll('.node-card').forEach(el => {
+      el.addEventListener('click', () => {
+        const nid = el.dataset.node;
+        if (NODES[nid]) {
+          selectedNodeId = nid;
+          highlight2DNode(nid);
+          // Switch to a view that shows node details if not already
+          if (activeTab !== 'thesis' && activeTab !== 'objects') {
+             // Optionally open a modal or render node details in deck
+             // For now, let's just highlight it in the 2D view
+          }
+        }
+      });
+    });
+
+    // Initial Render
+    renderSubway();
+    setTab('thesis');
+    highlight2DNode('node0');
+
+  </script>
+</body>
+</html>

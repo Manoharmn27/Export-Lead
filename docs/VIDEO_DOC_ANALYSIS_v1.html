@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Invictus-Core v8.1 — Video vs Document: Check and Analysis</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: #1a2230;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 9.6pt; line-height: 1.45;
+  }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+  header {
+    border-bottom: 2px solid #0f172a; padding-bottom: 9px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px;
+  }
+  header > div:first-child { flex: 1 1 118mm; min-width: 0; }
+  .kicker { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  h1 { font-size: 19pt; line-height: 1.16; margin: 5px 0 4px; letter-spacing: -.02em; }
+  .sub { font-size: 9pt; color: #475569; max-width: 124mm; }
+  .meta { font-size: 7.4pt; color: #64748b; text-align: right; line-height: 1.5; flex: 0 0 auto; margin-left: auto; }
+  .meta b { color: #1a2230; }
+
+  h2 {
+    font-size: 10.4pt; margin: 16px 0 6px; padding-bottom: 3px;
+    border-bottom: 1px solid #cbd5e1; letter-spacing: .02em;
+  }
+  h2 .n { color: #94a3b8; font-weight: 700; margin-right: 6px; }
+  h3 { font-size: 9.6pt; margin: 11px 0 3px; color: #0f172a; }
+  p { margin: 0 0 6px; }
+  ul { margin: 3px 0 7px; padding-left: 15px; }
+  li { margin-bottom: 2.5px; }
+  b, strong { color: #0f172a; }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 0 3px; border-radius: 2px; }
+
+  .answer {
+    background: #0f172a; color: #e8eef8; border-radius: 6px; padding: 11px 13px;
+    margin: 0 0 12px;
+  }
+  .answer .lbl { font-size: 7.4pt; letter-spacing: .16em; text-transform: uppercase; color: #7dd3fc; font-weight: 700; margin-bottom: 5px; }
+  .answer p { margin: 0 0 5px; font-size: 9.8pt; line-height: 1.44; }
+  .answer p:last-child { margin-bottom: 0; }
+  .answer b { color: #fff; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 9px; font-size: 8.4pt; }
+  thead th {
+    text-align: left; font-size: 7.2pt; letter-spacing: .08em; text-transform: uppercase;
+    color: #475569; font-weight: 700; border-bottom: 1.4px solid #94a3b8; padding: 4px 6px;
+    background: #f8fafc;
+  }
+  td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fbfcfe; }
+  td.id { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8pt; font-weight: 700; color: #0369a1; white-space: nowrap; }
+  td.small { font-size: 8pt; color: #64748b; }
+
+  .tag {
+    display: inline-block; font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 6.8pt; font-weight: 700; letter-spacing: .06em; padding: 1px 4px;
+    border-radius: 3px; border: 1px solid; white-space: nowrap;
+  }
+  .t-ok { color: #047857; border-color: #6ee7b7; background: #ecfdf5; }
+  .t-no { color: #be123c; border-color: #fda4af; background: #fff1f2; }
+  .t-warn { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
+  .t-prop { color: #6d28d9; border-color: #c4b5fd; background: #f5f3ff; }
+  .t-info { color: #475569; border-color: #cbd5e1; background: #f8fafc; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border: 1px solid #e2e8f0; border-radius: 5px; padding: 9px 11px; background: #fbfcfe; }
+  .box h3 { margin-top: 0; }
+  .box ul { margin-bottom: 0; }
+  .warnbox { border-left: 3px solid #f59e0b; background: #fffbeb; border-radius: 0 5px 5px 0; padding: 8px 11px; margin: 7px 0 9px; }
+  .warnbox .h { font-weight: 700; font-size: 8.6pt; color: #92400e; margin-bottom: 3px; }
+  .warnbox p { margin: 0; font-size: 8.8pt; }
+
+  .finding { border: 1px solid #e2e8f0; border-radius: 5px; padding: 8px 11px; margin-bottom: 7px; }
+  .finding .fh { display: flex; align-items: baseline; gap: 7px; margin-bottom: 3px; }
+  .finding .fid { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.6pt; font-weight: 700; color: #0f172a; }
+  .finding .ft { font-weight: 700; font-size: 9.2pt; }
+  .finding p { margin: 0 0 3px; font-size: 8.8pt; }
+  .finding p:last-child { margin-bottom: 0; }
+  .finding .ev { color: #475569; }
+
+  footer { margin-top: 14px; padding-top: 7px; border-top: 1px solid #cbd5e1; font-size: 7.6pt; color: #64748b; display: flex; justify-content: space-between; gap: 16px; }
+  .nobreak { page-break-inside: avoid; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="kicker">Invictus-Core · review · internal</div>
+    <h1>Video explainer vs. written document: what matches, what does not</h1>
+    <div class="sub">Check of the 16-page document “INVICTUS-CORE v8.1 – Adjudication Architecture Video Explainer” against the film it describes, <span class="mono">INVICTUS_CORE_ADJUDICATION_v8.1.mp4</span> (5:20).</div>
+  </div>
+  <div class="meta">
+    Checked <b>9 Dec 2026</b><br>
+    Film: <b>320.0 s · 7680 frames</b><br>
+    Document: <b>16 pages · 12 sections</b><br>
+    Node 0 · Manohar MN
+  </div>
+</header>
+
+<div class="answer">
+  <div class="lbl">Answer</div>
+  <p><b>The document is a mostly correct summary of the film, and it is not ready to circulate.</b> Its factual spine — nine stages, seven nodes, twelve corrections, the state machine, the build order, the unsigned rule pack — matches the screen. Sixteen checked statements hold.</p>
+  <p>Eight statements do not hold. Three are wrong about the film, three claim more than the film shows, and two are right about the film but hide a defect in the film itself. The document also breaks the house vocabulary gate five times in its own prose, and it misses five architecture questions that a reviewer will ask first.</p>
+  <p>This file answers three things: what the document gets right, what it must fix, and what the film itself must fix before the document can say it.</p>
+</div>
+
+<h2><span class="n">1</span>Method and coverage</h2>
+<p>I compared the document, sentence by sentence, with three things: the film's source (<span class="mono">film.html</span>, <span class="mono">film.js</span>, <span class="mono">narrate.py</span>), the rendered film, and the source architecture (<span class="mono">docs/INVICTUS_2D_ARCH_v8.1.html</span>). I inspected rendered frames at 01:11, 02:20 and 03:42 to confirm that the render matches the source. The film is 16 scenes: title, fourteen content scenes, close. The document maps onto that shape correctly.</p>
+<p>Two limits. The document's author says he could not transcribe the audio, so it summarises the picture only. I checked the measured narration script, not the audio by ear, so my check of the spoken layer is a check of the script. And I did not review the document's commercial or regulatory reasoning for legal accuracy — only for consistency with the film and with its own claims.</p>
+<p>Statements checked: <b>24</b>. Result: <b>16 match</b> (Table A), <b>8 need correction</b> (Table B). Separate from that, the document omits the film's five most recent wording changes (Section 3) and misses five architecture questions (Section 4).</p>
+
+<h2><span class="n">2</span>Table A — statements that match the film</h2>
+<table>
+  <thead><tr><th style="width:26%">Document says</th><th style="width:52%">Film shows</th><th style="width:22%">Where</th></tr></thead>
+  <tbody>
+    <tr><td>Runtime 5:20; 14 content scenes plus title and close</td><td>320.0 s, 16 scenes at 24 fps</td><td class="small">Container probe, scene table</td></tr>
+    <tr><td>“No model holds verdict authority.”</td><td>Headline of the governing-law scene</td><td class="small">S2, 00:31</td></tr>
+    <tr><td>Four clauses, including “Rule code verifies”</td><td>“AI assists · rule code verifies · evidence proves · humans release”</td><td class="small">S0 typewriter, S2 cards</td></tr>
+    <tr><td>Distribution: two in L, gate in R, custody in L, three in C, release shared</td><td>Same sentence, word for word, in the distribution band</td><td class="small">S3, 00:46</td></tr>
+    <tr><td>Stage table 01–09 with zone, owner and operation</td><td>Nine cards: same numbers, zones, owners, formulas</td><td class="small">S3</td></tr>
+    <tr><td>Device holds no key that can mint a root; gate mints H0</td><td>“The field device holds no key that can mint a root”; C-1 card</td><td class="small">S4, 01:06</td></tr>
+    <tr><td>H0 from five attestations and two clocks; refuses an arriving root</td><td><code>H0 = SHA-256(canon_v1(attestations[5], clocks[2]))</code>; “Refused” card</td><td class="small">S5, 01:26</td></tr>
+    <tr><td>Custody chain of four links; seal id on the certificate is the anchor</td><td>Four link cards H1–H4, same headline</td><td class="small">S6, 01:46</td></tr>
+    <tr><td>Per-field agreement; difference escalates; never averaged</td><td>Six field rows, one ESCALATE; C-4 card</td><td class="small">S7, 02:08 (frame checked)</td></tr>
+    <tr><td>Pack resolved on the clearance date; 396/2005 sets limits, 1793 does not</td><td>Pack timeline, C-3 and C-7 cards</td><td class="small">S8, 02:30</td></tr>
+    <tr><td>One table, decimal arithmetic, WITHIN or LIMIT_EXCEEDED; BLOCKED is terminal</td><td>Three verdict rows; terminal banner</td><td class="small">S9, 02:50</td></tr>
+    <tr><td>Three key classes; all three resolve to one human today</td><td>Three key cards plus the C-5 warning card, quoted correctly</td><td class="small">S10, 03:08</td></tr>
+    <tr><td>Seven nodes, three zones, proxy strips price and identity, canary hit quarantines</td><td>Node boxes 1–6 and 0; proxy and canary cards</td><td class="small">S11, 03:34 (frame checked)</td></tr>
+    <tr><td>Eight states forward, four exits, append-only</td><td>State strip and four branch cards</td><td class="small">S12, 03:58</td></tr>
+    <tr><td>Twelve corrections C-1…C-12 with priorities</td><td>Twelve cards, same ids, same defects and fixes</td><td class="small">S13, 04:20</td></tr>
+    <tr><td>Build P0–P4; rule pack unsigned; D-1…D-3 unminted; pipeline runs, cannot release</td><td>Five build rows; “RULE PACK: UNSIGNED” band</td><td class="small">S14, 04:44; S0</td></tr>
+  </tbody>
+</table>
+<p class="small" style="color:#475569">Every correction card the document quotes (C-1 to C-12) matches the film's wording, including C-9 (“Seven, stable numbers, no implied eighth”) and C-12 (“Redacted before circulation; names stay in L”).</p>
+
+<h2><span class="n">3</span>Table B — statements to correct before the document is used</h2>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:29%">Document says</th><th style="width:44%">What is actually true</th><th style="width:22%">Action</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="id">B1</td>
+      <td>§11.4, L6: “Where AI sits is not spelled out on screen.”</td>
+      <td>False. Clause 01 says AI “never signs a pack, issues a verdict, clears a hold, or touches the vault” (S2), and the Zone R card says “Aegis reads here. It cannot write, sign, or release” (S11). What is missing is the AI-use register, not the on-screen statement.</td>
+      <td>Delete L6, or narrow it to: “the AI-use register does not exist; the film states the boundary but does not list the permissions.”</td>
+    </tr>
+    <tr>
+      <td class="id">B2</td>
+      <td>§5, step 5: “Analyte C escalates because one extractor reads mg/kg and the other ‘reported as’ ug/kg.”</td>
+      <td>The film shows one unit column (<code>ug/kg</code>) for that row, both value cells reading “reported” and “reported as”. The mg/kg reading is not on screen. The film also never says why the row escalates, so a viewer sees ESCALATE without the cause.</td>
+      <td>Drop “mg/kg”, and add to the film-side fix list: state the cause on the row (unit mismatch), not only in the narration.</td>
+    </tr>
+    <tr>
+      <td class="id">B3</td>
+      <td>§4: “Every stage has exactly one owning zone and one named owner.”</td>
+      <td>The film's own table shows two names at stage 07 (“Rakshith &amp; Trisha”) and stage 08 (“Manohar + Deputy”), against its chip “ONE OWNER PER STAGE” and against C-10, which claims this was fixed.</td>
+      <td>Restate as “one accountable owner and one zone; stage 08 adds a co-signer by design”, and log the C-10 wording as open (F-4).</td>
+    </tr>
+    <tr>
+      <td class="id">B4</td>
+      <td>§5, step 3: the gate fails closed on “a second root attempted for the same seal”. §6: “Node 2 checks seal uniqueness.”</td>
+      <td>Both statements are on screen, but they sit in different zones and different parties: the gate is Zone R (Manohar), Node 2 is Zone C (Trisha). A root can therefore be minted before uniqueness is checked. The document repeats the pair without noticing the split.</td>
+      <td>Flag as a design question, not a fact (F-1). Until it is decided, the film's “stops the lot here” overstates the gate's power.</td>
+    </tr>
+    <tr>
+      <td class="id">B5</td>
+      <td>§11.3: “Replayability … anyone can re-run the verdict and get the same answer.”</td>
+      <td>The bundle, as the film lists it, carries the <b>pack hash</b>, not the pack. Replay therefore needs the pack registry, which sits in Zone R. The claim holds only with the registry, and the build gate “verdict replays from the bundle alone” (P2) is not supported by the bundle contents shown.</td>
+      <td>Either add the signed pack to the bundle, or change the claim to “replays against the published pack”. Log as F-2.</td>
+    </tr>
+    <tr>
+      <td class="id">B6</td>
+      <td>§5, step 9, and §12: “A stranger can verify it … without our servers in the path.”</td>
+      <td>No key-distribution channel is defined anywhere. The only published surface in the source is Node 6, <code>/verify/&lt;deal_token&gt;</code>, which is our server. Independence holds only if the key is pinned out of band.</td>
+      <td>Keep the sentence, but add the condition: “if the key is pinned out of band”. Log as F-3.</td>
+    </tr>
+    <tr>
+      <td class="id">B7</td>
+      <td>§6: “Node 3 keeps registry snapshots on durable disk” (and §7: “Node 1 does schema validation …”).</td>
+      <td>The film says this in the present tense. Durability is a P4 item (“durability and adversarial pass”), and the film's own build table puts it last. A property under test is stated as a property in service.</td>
+      <td>Write “is designed to keep”, and keep the P4 dependency visible.</td>
+    </tr>
+    <tr>
+      <td class="id">B8</td>
+      <td>§1: “The corridor shown is IN → EU / GB / NI.”</td>
+      <td>True of the film, and the film is thinner than its source: the source reads “CORRIDOR_01: IN → ROTTERDAM (EU/GB/NI) • HS 0910 30 00”. The film drops the destination city and the HS code, which is the key <code>resolve()</code> needs.</td>
+      <td>Add the source string and note that three regimes mean three packs, all unsigned (F-5).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4</span>What the document should add (the recent wording changes)</h2>
+<p>The film's text was changed after the first render to clear the vocabulary gate. The document still carries the older words in places, and it mixes both forms in one section. Three edits:</p>
+<table>
+  <thead><tr><th style="width:22%">Old word (document)</th><th style="width:18%">Film now says</th><th style="width:42%">Where the document still uses the old form</th><th style="width:18%">Count</th></tr></thead>
+  <tbody>
+    <tr><td>proof</td><td>attestation / evidence</td><td>§10, “The design's output is proof, not a claim”</td><td class="small">1 use</td></tr>
+    <tr><td>deterministic code</td><td>rule code</td><td>§10, §11.1 (item 6), §13 — while §3 correctly uses “Rule code verifies”</td><td class="small">3 uses</td></tr>
+    <tr><td>guarantee</td><td>control / condition</td><td>§11.4 (“the dual release guarantee exists on paper only”), §12 (“whole-lot guarantee”)</td><td class="small">2 uses</td></tr>
+    <tr><td>safe failure</td><td>fail closed</td><td>§12, “so safe failure does not become commercial paralysis”</td><td class="small">1 use</td></tr>
+    <tr><td>first (as a claim)</td><td>—</td><td>§12 “first rule pack”, §13 “first”; “first human step” is descriptive and fine</td><td class="small">3 uses</td></tr>
+  </tbody>
+</table>
+<p>The document does carry the film's other three changes correctly: “not just comparison” (C-6), “labelled as ours, so it is not mistaken for law”, and “Custody before reading”.</p>
+
+<h2><span class="n">5</span>Five questions the document misses</h2>
+
+<div class="finding">
+  <div class="fh"><span class="fid">F-1</span><span class="ft">Seal uniqueness and root minting sit in different zones</span><span class="tag t-prop">PROPOSAL</span></div>
+  <p>The gate mints <code>H0</code> in Zone R. The signed ledger that detects a duplicate seal is Node 2, Zone C. Two roots for one seal can therefore both be minted, and the second is refused later, not at the gate. The film's fail-closed line (“a second root for the same seal” stops the lot “here”) assumes a check the gate does not hold.</p>
+  <p class="ev">Options: (a) the gate keeps a replicated head of the Node 2 ledger and refuses on write — fast, but adds a Zone R read of Zone C state; (b) move minting to Node 2 — breaks C-1 and the “machine we control” argument; (c) accept post-mint detection and say so, with the lot held rather than released. Owner: Node 0 + Node 2. Needs an OD entry.</p>
+</div>
+
+<div class="finding">
+  <div class="fh"><span class="fid">F-2</span><span class="ft">The bundle cannot be replayed alone</span><span class="tag t-prop">PROPOSAL</span></div>
+  <p>The bundle as listed holds the pack hash and the assertion digest, not the pack table. A stranger with the bundle can prove which pack was used, but cannot re-run the comparison without the registry. This makes the P2 exit gate (“verdict replays from the bundle alone”) false as written.</p>
+  <p class="ev">Fix: include the signed pack, or add a published, content-addressed pack store and keep the registry in Zone R. Either way the stage 09 promise changes.</p>
+</div>
+
+<div class="finding">
+  <div class="fh"><span class="fid">F-3</span><span class="ft">The verification key has no named publication channel</span><span class="tag t-prop">PROPOSAL</span></div>
+  <p>“Published Ed25519 key” is a step, not a control. If it is served from our domain, the verifier depends on our domain and the independence claim weakens. If it is printed on the bundle, a forged bundle carries a forged key.</p>
+  <p class="ev">Fix: name the channel (out-of-band pin, key transparency log, or a notarised key list), and state what a verifier does when the key is unknown. Owner: Node 6.</p>
+</div>
+
+<div class="finding">
+  <div class="fh"><span class="fid">F-4</span><span class="ft">“One owner per stage” is not what the table shows</span><span class="tag t-warn">RATIFIED-AS-WORDING</span></div>
+  <p>Stage 07 lists two names and stage 08 lists a signer plus a deputy. C-10 says the defect is fixed, but the cards still show a shared row. This is a wording problem, not a design problem: stage 08 is meant to have two signers. The label “ONE OWNER PER STAGE” should read “one accountable owner per stage; one co-signer where release requires it”.</p>
+  <p class="ev">Fix in the film first, then in the document. Otherwise a reviewer reads C-10 as an unmet claim.</p>
+</div>
+
+<div class="finding">
+  <div class="fh"><span class="fid">F-5</span><span class="ft">One corridor chip hides three resolvers and no HS code</span><span class="tag t-warn">UNVERIFIED-REGULATORY</span></div>
+  <p>The film's chip reads “IN → EU / GB / NI”; the source adds Rotterdam and HS 0910 30 00. EU, GB and NI resolve under different regimes, so “one corridor” is three destination keys and three packs, all unsigned today. The HS code is the other half of the resolver key and is absent from the film.</p>
+  <p class="ev">Fix: show the full corridor string, and label the chip “3 destination keys”. This is the same gap the film already states at S14, and it should not be softened by a summary.</p>
+</div>
+
+<h2><span class="n">6</span>Edits, in order</h2>
+<table>
+  <thead><tr><th style="width:8%">Pri</th><th style="width:52%">Edit</th><th style="width:22%">Where</th><th style="width:18%">Closes</th></tr></thead>
+  <tbody>
+    <tr><td class="id">P0</td><td>Delete or narrow the claim that the AI role is not on screen</td><td class="small">Document §11.4 L6</td><td class="small">B1</td></tr>
+    <tr><td class="id">P0</td><td>Drop the mg/kg detail; say the film does not show the escalation cause</td><td class="small">Document §5 step 5</td><td class="small">B2</td></tr>
+    <tr><td class="id">P0</td><td>Change the one-owner claim to one accountable owner, plus co-signer</td><td class="small">Document §4; film S3 chip and C-10</td><td class="small">B3, F-4</td></tr>
+    <tr><td class="id">P0</td><td>Decide F-1, or state the split and its consequence</td><td class="small">Film S5 narration; OD register</td><td class="small">B4, F-1</td></tr>
+    <tr><td class="id">P1</td><td>Fix the replay claim: pack included, or “against the published pack”</td><td class="small">Document §11.3; film S10; build P2</td><td class="small">B5, F-2</td></tr>
+    <tr><td class="id">P1</td><td>Name the key publication channel; add the condition to the stranger claim</td><td class="small">Document §5 step 9, §12; film S10</td><td class="small">B6, F-3</td></tr>
+    <tr><td class="id">P1</td><td>Vocabulary pass: proof, deterministic, guarantee, safe failure</td><td class="small">Document §10, §11.1, §11.4, §12, §13</td><td class="small">Section 4</td></tr>
+    <tr><td class="id">P2</td><td>Show the full corridor string and the three destination keys</td><td class="small">Film S0 chip, footer; document §1</td><td class="small">B8, F-5</td></tr>
+    <tr><td class="id">P2</td><td>Change “keeps snapshots on durable disk” to “is designed to”</td><td class="small">Film S11 node box; document §6</td><td class="small">B7</td></tr>
+    <tr><td class="id">P2</td><td>Repair the layout: the “Key class 03” row is stranded after the page 8 break, and the corrections table splits its header across pages 9 and 10</td><td class="small">Document pages 8, 9–10</td><td class="small">Layout</td></tr>
+  </tbody>
+</table>
+
+<div class="warnbox nobreak">
+  <div class="h">One thing the document gets right and should keep</div>
+  <p>It treats the key separation as the largest open gap and says the film says so. It does. It also repeats the sample-representativeness limit without softening it. Both are the right posture. The faults above are wording and provenance, not a wrong reading of the design.</p>
+</div>
+
+<h2><span class="n">7</span>What I could not check</h2>
+<ul>
+  <li>The narration as audio. I compared the measured script and the timing plan, not the sound. Pacing and pronunciation are unchecked by ear.</li>
+  <li>Regulatory correctness of 396/2005 and 2019/1793 as cited. The document and the film agree; I did not verify the instruments.</li>
+  <li>The document's recommendations. I checked whether they fit the film's claims, not whether they are the best engineering choice. F-3 and the transparency-log idea both need a zone-separation review before adoption: a published root log can correlate Zone L identity with Zone C evidence, which is the channel the proxy exists to close.</li>
+</ul>
+
+<footer>
+  <div>INVICTUS-CORE · v8.1 · video/document check · internal, not a compliance claim</div>
+  <div>Prepared 9 Dec 2026 · Node 0 · Manohar MN</div>
+</footer>
+
+</body>
+</html>

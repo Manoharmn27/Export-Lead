@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffalo meat: six new markets, paperwork, and the adjudication architecture</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Buffalo meat: six new markets, the paperwork, and selling the adjudication architecture</h1>
+<p><strong>Date:</strong> 22 December 2026 <strong>For:</strong> Manohar MN, Invictus-Core, Bengaluru <strong>Covers:</strong> (A) Uzbekistan, Kazakhstan, Russia, Georgia, Senegal, Oman; (B) required paperwork per country; (C) can Invictus-Core sell its adjudication architecture to exporters, and how it differs. <strong>Checked live:</strong> APEDA, DGCI&amp;S, WITS/Comtrade, DGFT notifications, Rosselkhoznadzor, Uzbek Vet Committee, Georgian NFA, Senegal DSV/ANSD, Oman MAFWR/FSQC, Indian and trade press to 19 December 2026. Rate used: US$1 = ₹92.3.</p>
+<hr>
+<h1>Part A. The six markets</h1>
+<h2>A0. Short answer first</h2>
+<p>"No competition" is not the right label. In every one of the six, the competitor is the same: the big plants, and the destination's approved-plant list. What is new is <strong>demand</strong>. The money and the risk are in the route.</p>
+<table><thead><tr><th>Country</th><th>India exports FY26</th><th>2026 trend</th><th>Duty</th><th>i-CAS halal (India side)</th><th>Route and risk</th><th>Honest verdict</th></tr></thead><tbody><tr><td><strong>Uzbekistan</strong></td><td>US$307 mn</td><td>Strong. 55.9 kt Jan–Sep 2026, India is top supplier</td><td>0% + 12% VAT</td><td>Yes, from ~23 Feb 2026</td><td>Iran–Turkmenistan or via Turkey (Mersin). High risk in 2026</td><td>Biggest real market of the six. But it is locking into an Allana joint venture. Sell a service to the plants, do not trade it</td></tr><tr><td><strong>Russia</strong></td><td>US$97.5 mn (+173%)</td><td>Mixed. H1 2026 −12.1% by volume</td><td>15% in quota; 0% for 100 kt for processors from 1 Jan 2026</td><td>No</td><td>Suez to Novorossiysk, ~21 days; Far East ~34 days</td><td>Growing industrial demand. Only 15 Indian plants are approved, and residue testing is strict. Fits your residue-record product</td></tr><tr><td><strong>Georgia</strong></td><td>US$70.5 mn</td><td>Very strong on paper: US$17–21 mn per month in Aug–Sep 2026</td><td>12% + 18% VAT</td><td>No</td><td>Suez to Poti/Batumi</td><td>Not an end market. Georgia imports far less than India reports shipping there. It is a transit port to Armenia and Central Asia</td></tr><tr><td><strong>Oman</strong></td><td>US$82.7 mn (19,984 t)</td><td>+15.6%</td><td><strong>0%</strong> from 1 Jun 2026 (CEPA); VAT 0% from 1 Oct 2026</td><td>Yes, since Oct 2024</td><td>Nhava Sheva to Sohar, 14–23 days. Sohar is outside Hormuz</td><td><strong>Best of the six for a new firm.</strong> Duty free, close, growing. But Allana already supplies Oman through a distributor</td></tr><tr><td><strong>Senegal</strong></td><td>US$70.9 mn</td><td>Falling: Aug 2026 −48% y/y</td><td>35% + 18% VAT + 1.7% levies</td><td>Yes, from ~23 Feb 2026</td><td>Nhava Sheva to Dakar, 25–35 days via Tanger Med or the Cape</td><td>High duty, high VAT, long route, falling volume, imports under enforcement. Skip</td></tr><tr><td><strong>Kazakhstan</strong></td><td>Small. US$0.63 mn (420 t) in 2024; no India share in 2025 data</td><td>Flat</td><td>15% in quota; 50% out of quota</td><td>Yes, from ~23 Feb 2026</td><td>Transit state for Uzbekistan</td><td>Skip as a market. Use it only as a transit route</td></tr></tbody></table>
+<hr>
+<h2>A1. Uzbekistan</h2>
+<p><strong>Size.</strong> Uzbekistan is India's biggest new market in Central Asia.</p>
+<ul><li>2024: total beef imports US$134.7 mn / 35,378 t, of which India US$110.9 mn / 30,987 t.</li><li>2025: total US$308.0 mn / 77,363 t. India US$289.2 mn / 73,571 t. India held <strong>94% of value and 95% of volume</strong>, up 161% in value.</li><li>Jan–Sep 2026: Uzbekistan imported 132,000 t of beef worth US$597.7 mn. <strong>India 55,900 t (42.3%), the largest supplier.</strong></li></ul>
+<p><strong>Who buys.</strong> Private importers and distributors. No state purchase programme or public tender was found. The state acts through permits and registers.</p>
+<p><strong>One warning sign.</strong> In September 2026 the Agriculture Minister said:</p>
+<ul><li>Joint ventures with India already exist.</li><li>There are "very big plans" with India's <strong>Allana Group</strong>.</li><li>Uzbek specialists will travel to India to check slaughter and halal.</li><li>The route will be three-way, through <strong>Turkey and Mersin</strong>.</li></ul>
+<p>If the Allana JV takes the market, the room for a small trader in Uzbekistan shrinks. It does not shut the service business. A buyer that supervises slaughter abroad needs independent records. That is your product.</p>
+<p><strong>Risks.</strong></p>
+<ul><li><strong>Route.</strong> Normal route is Mundra or Nhava Sheva → Bandar Abbas → Iran → Turkmenistan → Uzbekistan. This route is broken in 2026: Iran's southern ports are restricted and a US naval blockade is in place. Cargo is diverted to <strong>Mersin, Turkey</strong>. Turkish customs detains it there because India has no transit agreement with Turkey. At least 25 containers worth about US$3.5 mn were held for more than 3 months. Demurrage is US$350 a day. Total loss is reported at ₹7.5 crore.</li><li><strong>Nipah.</strong> From 29 January 2026 Uzbekistan banned live animals and poultry from India and restricted controlled goods from West Bengal. International transit is exempt. Flows of buffalo meat continued, so the ban did not stop trade, but it can be applied to one state at any time.</li><li><strong>Halal.</strong> From about 23 February 2026, Indian plants need <strong>i-CAS Halal</strong> (DGFT 59/2025-26). The Uzbek side also expects halal certificates and runs its own system (UzHalalTest, first certificates issued Jan 2026).</li><li><strong>Shelf life.</strong> Frozen meat is shipped with 18 months' life. Buyers want 12–14 months left on arrival. Every extra day in transit costs value.</li></ul>
+<p><strong>Verdict.</strong> The demand is real and large. A new trader still hits the same walls: plants pre-sold, one container minimum, and an Allana JV. The opening is in <strong>records for the Uzbek supervision and halal check</strong>.</p>
+<hr>
+<h2>A2. Kazakhstan</h2>
+<p><strong>Size.</strong> Small for India.</p>
+<ul><li>2024: imports US$22.8 mn / 5,090 t, of which India US$0.63 mn / 420 t.</li><li>2025: imports US$36.4 mn / 7,428 t. Suppliers were Belarus, Russia, Ukraine, Brazil and Paraguay. India did not appear.</li><li>2026: Kazakhstan's 21,000 t beef quota was under-used. By 30 November importers had taken under 10% of the part allocated by the trade ministry.</li></ul>
+<p><strong>Rules.</strong> Kazakhstan is in the EAEU.</p>
+<ul><li>Quota: 21,000 t for 2026. In-quota duty 15%. Out-of-quota duty 50%, minimum €1/kg.</li><li>VAT rose to 16% on 1 January 2026.</li><li>Labels must be in Russian and Kazakh, with the EAC mark.</li><li>Halal is a voluntary standard, not an import condition. India's i-CAS halal applies at the Indian end from ~23 February 2026.</li><li>ICRIER reported in January 2026 that Kazakhstan and Tajikistan keep informal restrictions on Indian plants even when Russia approves them.</li></ul>
+<p><strong>Verdict.</strong> Skip as a market. Kazakhstan is a transit state, and a slow one.</p>
+<hr>
+<h2>A3. Russia</h2>
+<p><strong>Size and trend.</strong></p>
+<ul><li>FY 2025-26: US$97.5 mn, up 173% from US$35.8 mn.</li><li>Calendar 2025: 17.8 kt, about double 2024 (Rosselkhoznadzor).</li><li>H1 2026: 11.4 kt, −12.1% year on year.</li><li>Jan–11 December 2026: 5.9 kt entered only through the Far East ports (Primorye).</li></ul>
+<p><strong>Who buys.</strong> Industrial buyers, not retail. Russian firms import frozen boneless buffalo meat for <strong>meat processing</strong>: sausages, pelmeni, cutlets, and cheap "halal" lines. About 92% enters under one code for meat products. No retail chain is named in open sources. Volza records 71 Russian importers and 23 Indian suppliers since 2022. The top names include JSC Lay A, LLC Granitzapchast and Agroimport LLC (commercial data, check before use).</p>
+<p><strong>How tight the plant list is.</strong></p>
+<ul><li><strong>15 Indian plants are approved</strong>, plus 2 under restriction. They are: Agricom Foods, Al Quresh (Aurangabad and Solapur), Frigerio Conserva Allana (Zaheerabad and Aligarh), Frigorifico Allana (Aurangabad), Indagro Foods, Al Kabeer, Al Raiyan, Al Waafi, Al-Faiz, Fair Exports (Malegaon, Barabanki), Maharashtra Foods (Phaltan), Reliable Agro Foods (Parbhani).</li><li><strong>5 November 2026: Rosselkhoznadzor suspended Fair Exports plant APEDA/68</strong> for repeat oxytetracycline findings.</li><li>Several other plants are under <strong>enhanced laboratory control</strong>: Indagro Foods (8 Dec 2026), Fair Exports APEDA/183 and /42, Frigerio APEDA/21 and /121.</li></ul>
+<p><strong>Why this matters to you.</strong> Russia tests Indian meat hard, and it suspends plants. The rules, effective from late 2025:</p>
+<ul><li>Every 3rd batch is tested for <strong>oxytetracycline, tilvalosin/macrolides, meloxicam and ivermectin</strong>.</li><li>Every 10th batch is tested for FMD, anthrax, brucellosis, TB, leucosis, leptospirosis, listeriosis and helminths.</li><li>Every consignment must carry a <strong>ractopamine-free declaration</strong> from the exporting state vet service.</li><li>From 15 December 2025 the old visa endorsement of Indian certificates by a Russian vet in India was <strong>cancelled</strong>. Imports now need an advance electronic notification.</li></ul>
+<p>This is the <strong>one market where your product already has a clear, dated pain</strong>: a plant that fails a residue check loses its Russia approval and a buyer at the same time.</p>
+<p><strong>Cost lever.</strong> For 2026 the EAEU gave Russia a <strong>duty-free quota of 100 kt of frozen beef for processors</strong> (Decision 18 of 30 January 2026, in force from 8 March 2026, applied from 1 January 2026). Normal quota duty is 15%, out-of-quota 50%. The Indian share of this is small today. If a buyer has a 0% confirmation, Indian meat becomes more competitive.</p>
+<p><strong>Route.</strong> Suez to Novorossiysk in about 21 days is the main route (Red Sea is normal as of December 2026). Mundra or Nhava Sheva to Vladivostok is about 34 days, and it is now used. Payment and sanctions are the open question to test with a bank before you quote. I did not verify the rupee or dirham payment route for this trade.</p>
+<p><strong>Verdict.</strong> Real demand, duty-free quota for processors, and a strict residue regime. The plant list is the gate. As a trader you would need to work through one of the 15 approved plants, several of which are under enhanced control. That is a hard sell. As a <strong>residue and species record vendor</strong>, this is the best of the six.</p>
+<hr>
+<h2>A4. Georgia</h2>
+<p><strong>Size.</strong> On paper, India exported <strong>US$70.5 mn</strong> to Georgia in FY 2025-26, and US$17.2 mn in August 2026 and US$21.3 mn in September 2026 (mirror data). This is more than 3 times Georgia's own reported imports of frozen bovine meat (US$24.1 mn in January–October 2026, all origins).</p>
+<p><strong>What is really happening.</strong> Georgia is a <strong>transit gateway</strong>. Poti and Batumi ports take the cargo. Much of it moves to Armenia, Azerbaijan and Central Asia. Georgian re-exports of frozen meat go to Azerbaijan, Armenia and Turkmenistan. Armenian customs records show Indian buffalo meat from Fair Exports and Allanasons. One Indian seller describes the deal plainly: "delivery is done till the Poti Port, after which the shipment is taken over by the customers."</p>
+<p><strong>Rules.</strong></p>
+<ul><li><strong>NFA import permit</strong>, electronic only, valid 1 month. Fee GEL 100 (20 days), GEL 200 (5 days) or GEL 300 (1 day). A copy of the vet certificate is part of the application.</li><li><strong>Resolution 587 (2018)</strong>: NFA publishes the list of countries allowed. A country may be listed only after an NFA inspection in that country.</li><li><strong>Vet certificate</strong> in the Georgian format.</li><li><strong>Decree 10 (2016)</strong> bans hormones and beta-agonists, including ractopamine, in stockfarming.</li><li><strong>Halal not required.</strong> Label in Georgian. Beef has its own labelling rule (Resolution 118 of 2016).</li><li><strong>Duty 12%, VAT 18%.</strong></li><li>No quota.</li></ul>
+<p><strong>Risk.</strong> You are not selling to Georgia. You are selling to an importer who re-exports. Your record and your name stop at Poti. If the onward move is informal, your consignment can end up in a story you do not control. The gap between Indian export figures and Georgian import figures is itself a warning.</p>
+<p><strong>Verdict.</strong> Not an end market. Treat it as a shipping point. Do not build a sales plan on it.</p>
+<hr>
+<h2>A5. Senegal</h2>
+<p><strong>Size and trend.</strong></p>
+<ul><li>FY 2025-26: <strong>US$70.9 mn</strong>. Calendar 2025: 15,900 t / US$57.1 mn. India is the top supplier (about 79% of bovine/buffalo volume in 2017–2020).</li><li>2026 is weaker: August 2026 exports were US$4.88 mn, <strong>−48.3%</strong> year on year. Senegal's total meat imports Jan–Sep 2026 fell 8.3% by volume while the price rose from 668 to 825 FCFA/kg. In value terms Jan–Oct 2026 rose 5.8%.</li><li>Senegal imports about 60% of its meat needs. The government has a target to end meat imports by 2030.</li></ul>
+<p><strong>Who buys.</strong> Private importers. Bill-of-lading records show <strong>Sagra Sarl</strong> and <strong>Oury Diallo Sarl</strong>, both buying from Nhava Sheva / Sonepat.</p>
+<p><strong>Rules.</strong></p>
+<ul><li><strong>Prior authorisation</strong> from DIREL (Direction de l'Élevage). It checks the animal-health status of the origin country and the approval of the exporting plant.</li><li><strong>Sanitary and veterinary certificate</strong> from the Indian authority; on arrival the border vet turns it into a Senegalese zoosanitary certificate.</li><li><strong>DIPA</strong> food import declaration from DCSC (valid 2 months, about US$1.70). Plus <strong>DPI</strong> and <strong>BESC</strong> cargo note.</li><li><strong>i-CAS Halal mandatory</strong> from India since ~23 Feb 2026. Senegal's own halal standard is not an import condition.</li><li><strong>French label</strong> mandatory (NS ECOSTAND 050). Cold chain rules NS 03-005.</li><li><strong>Duty 35%</strong> (ECOWAS common tariff, band 5), plus statistical charge 1%, PCS 0.8%, ECOWAS levy 0.5%, COSEC 0.4%, and <strong>VAT 18%</strong>. No preferential agreement with India.</li></ul>
+<p><strong>Enforcement risk.</strong> In October 2026, on an Interpol alert, Senegal ordered the seizure at Dakar of a container of frozen buffalo meat that <strong>Egypt had rejected</strong> and that was redirected via Guinea-Bissau. One event, but it shows ports in the region are watching.</p>
+<p><strong>Route.</strong> Nhava Sheva or Mundra to Dakar, 25–35 days. Either direct round the Cape of Good Hope, or via Tanger Med. Tanger Med transshipment dwell is 6–12 days and Dakar congestion was rated high in December 2026. A new Maersk West Africa service (WAF1) from late December 2026 should improve the link.</p>
+<p><strong>Verdict.</strong> High duty, high VAT, falling volume, long route, and strict enforcement. <strong>Skip.</strong></p>
+<hr>
+<h2>A6. Oman</h2>
+<p><strong>Size and trend.</strong></p>
+<ul><li>FY 2025-26: <strong>19,984 t / US$82.7 mn</strong>, up 15.6% from US$71.5 mn.</li><li>India supplies <strong>more than 94%</strong> of Oman's bovine meat imports.</li><li>Monthly volumes peak in Ramadan (March 2025: 2,161 t) and Eid al-Adha (June 2025: 2,006 t). Gulf buyers contract 2 months ahead of Ramadan.</li></ul>
+<p><strong>Who buys.</strong> Private distributors only. Named examples: <strong>Assarain Food Products</strong> (Muscat, distributes Allana halal buffalo meat), Muscat Livestock (imports from India, Australia, Pakistan, Somalia), Abu Tariq Al Rawahi National Est, Lazord Investment, Al Batinah Integrated Trading. The state food-security agency does not buy meat.</p>
+<p><strong>Why it is the best of the six.</strong></p>
+<ul><li><strong>Duty 0%</strong> on Indian frozen boneless bovine meat under the <strong>India–Oman CEPA</strong> from 1 June 2026 (the GCC rate was 5%). You need a CEPA certificate of origin, issued through Trade Connect.</li><li><strong>VAT 0%</strong> on frozen meat from 1 October 2026 (Tax Authority decisions 223–225/2026).</li><li><strong>Route that avoids Hormuz.</strong> Sohar, Muscat, Salalah and Duqm are outside the Strait of Hormuz. Nhava Sheva to Sohar is 14–23 days. Sohar container volume rose 40.3% in H1 2026 as Gulf cargo rerouted there. Commerce Secretary Rajesh Agrawal credited the Sohar, Salalah and Duqm route with restoring West Asia exports in May 2026. APEDA met an Omani delegation in May 2026 about a corridor for meat.</li><li><strong>Remaining risk.</strong> UKMTO advisory of 20 December 2026 keeps the Strait of Hormuz at SEVERE and the Gulf of Oman at SUBSTANTIAL.</li></ul>
+<p><strong>Rules.</strong></p>
+<ul><li><strong>MAFWR veterinary import permit</strong> before export, valid <strong>1 month</strong>, OMR 5. Documents: vet certificate, halal certificate, certificate of origin.</li><li><strong>Plant approval by MAFWR</strong>. Oman does not publish its list. Check with the importer and the ministry.</li><li><strong>Product registration</strong> with FSQC is mandatory since 1 January 2025.</li><li><strong>Halal.</strong> i-CAS since October 2024. <strong>From 1 July 2027, Oman will reject halal certificates from bodies it has not designated.</strong> Tell buyers and plants now.</li><li>Arabic label; country of origin, production and expiry dates.</li></ul>
+<p><strong>Verdict.</strong> The one market to test first. Duty and VAT are zero, it is close, and demand is steady and seasonal. Do not think the field is empty: Allana is already there through Assarain. Enter through the <strong>plant you can get supply from</strong> (Al Kabeer in Telangana is Oman-approved), not through an idea.</p>
+<hr>
+<h1>Part B. Paperwork for all six</h1>
+<h2>B1. India-side documents (same for every destination)</h2>
+<table><thead><tr><th>#</th><th>Document</th><th>Who issues it</th><th>Note</th></tr></thead><tbody><tr><td>1</td><td>IEC and APEDA RCMC</td><td>DGFT / APEDA</td><td>RCMC about ₹5,900 with GST</td></tr><tr><td>2</td><td>Meat sourced from an APEDA-registered plant</td><td>Plant</td><td>Only these plants may export. A trader needs a written surplus-capacity agreement and a ₹5 lakh bank guarantee per agreement</td></tr><tr><td>3</td><td>Health certificate that meat is from buffaloes not used for breeding</td><td>State veterinary officer at the plant</td><td>Mandatory. Beef (cow/ox) export is prohibited</td></tr><tr><td>4</td><td>Online veterinary health certificate</td><td>State vet at the plant, through the APEDA Meat.Net system</td><td>Issued after the levy is paid</td></tr><tr><td>5</td><td>Meat Export Development Fund levy ₹250 per tonne</td><td>APEDA</td><td>Payable before the health certificate. Proof goes on the Shipping Bill (Export Policy Condition 9)</td></tr><tr><td>6</td><td><strong>i-CAS Halal certificate</strong></td><td>NABCB-accredited body under QCI</td><td><strong>Required for 35 countries</strong> since Oct 2024 and Feb 2026, including Uzbekistan, Kazakhstan, Senegal and Oman. <strong>Not</strong> required for Russia or Georgia. Malaysia and Indonesia need a second recognised body as well</td></tr><tr><td>7</td><td>Certificate of origin</td><td>Trade Connect / issuing agency</td><td>For Oman use the "India–Oman CEPA (Agency Issued)" certificate (₹600). Without confirmed origin Uzbekistan adds 5–20% duty</td></tr><tr><td>8</td><td>Commercial set</td><td>You</td><td>Invoice, packing list, bill of lading, freight insurance if CIF</td></tr><tr><td>9</td><td>Lab reports</td><td>NABL or ISO/IEC 17025 lab</td><td>Not always a border document, but Russia tests residues and many buyers test. Keep this with your record system</td></tr></tbody></table>
+<h2>B2. Destination documents</h2>
+<table><thead><tr><th>Document</th><th>Uzbekistan</th><th>Kazakhstan</th><th>Russia</th><th>Georgia</th><th>Senegal</th><th>Oman</th></tr></thead><tbody><tr><td>Veterinary import permit</td><td>Yes. Vet Committee, 5–15 working days, free</td><td>Yes. EAEU permit, 1 year</td><td>Yes. EAEU permit</td><td>Yes. NFA, e-only, 1 month, GEL 100–300</td><td>Yes. DIREL prior authorisation</td><td>Yes. MAFWR, 1 month, OMR 5, before export</td></tr><tr><td>Plant on destination list</td><td>Uzbek register of foreign plants (reestr.vetgov.uz)</td><td>EAEU register</td><td><strong>15 Indian plants. Suspension risk is real</strong></td><td>Country list after NFA inspection (Resolution 587)</td><td>Plant approval checked by DIREL</td><td>MAFWR approves plant (no public list)</td></tr><tr><td>Health certificate</td><td>Indian vet certificate; carcass stamping; tamper label</td><td>EAEU Form 22</td><td>Unified Form 22; ractopamine-free statement; advance e-notification (no visa now)</td><td>Georgian format</td><td>Indian vet certificate; WOAH report</td><td>Indian vet certificate</td></tr><tr><td>Halal</td><td>i-CAS (India) plus Uzbek halal</td><td>i-CAS (India); domestic halal voluntary</td><td>Not required</td><td>Not required</td><td>i-CAS (India)</td><td>i-CAS (India); MAFWR accepts only FSQC-designated bodies from 1 Jul 2027</td></tr><tr><td>Label</td><td>Uzbek label</td><td>Russian + Kazakh + EAC mark</td><td>Russian label (TR CU 022 and 034)</td><td>Georgian label (beef rule 118/2016)</td><td>French label</td><td>Arabic label</td></tr><tr><td>Other</td><td>Sanitary-epidemiological conclusion</td><td>—</td><td>Hormone and beta-agonist ban</td><td>Decree 10: no hormones or beta-agonists</td><td>DIPA, DPI, BESC</td><td>FSQC product registration (since 1 Jan 2025)</td></tr><tr><td>Duty / VAT</td><td>0% / 12%</td><td>15% or 50% / 16%</td><td>15% or 0% for 100 kt processors / VAT not checked</td><td>12% / 18%</td><td>35% / 18%</td><td><strong>0% CEPA / 0%</strong></td></tr></tbody></table>
+<p>Note: one buyer-country line says i-CAS but the destination also requires its own halal system. Keep the certificate copies with the shipment record. Each certificate has a scope and an expiry date.</p>
+<hr>
+<h1>Part C. Selling the adjudication architecture to exporters</h1>
+<h2>C1. Short answer</h2>
+<p><strong>Yes, you can sell it to exporters, and for buffalo meat the case is stronger than for spices.</strong> But sell a <strong>slice</strong>, not the whole architecture. And do not call it what it is called internally.</p>
+<p>The strongest proof is already in the data: Russia suspended one Indian plant and put five more under enhanced laboratory control for oxytetracycline, ivermectin and meloxicam findings. A plant that loses Russia loses that revenue the same day. The buyer of your product is the <strong>plant owner</strong>, not a trader.</p>
+<h2>C2. What the architecture actually is</h2>
+<p>From <code>docs/ADJUDICATION_THESIS_v1.0.md</code> and <code>docs/ADJUDICATION_RUNBOOK_v1.md</code>:</p>
+<ol><li>Every lot has one fixed name and one record.</li><li>A written sampling plan, signed and hashed.</li><li>A sampler on an allow-list draws the sample and seals it. Each sub-sample has its own seal number and photo.</li><li>The gate, not the device, creates one root digest from the lot's records.</li><li>Every hand-off to the lab creates a link, and each link carries the digest before it.</li><li>The lab report is locked once and read by two independent parsers. If they disagree, it stops.</li><li>A <strong>rule pack</strong> is a signed table of limits with one start date and one end date for one destination.</li><li>One rule table gives one answer: PASS, HOLD, CONFLICT or BLOCKED. Missing analyte, a method detection limit above the limit, or an expired accreditation gives HOLD. The default answer is never PASS.</li><li>Two people sign release. The bundle is a file that a stranger can recompute from the bundle and a published key.</li></ol>
+<p>What this is in plain words: <strong>a lab report is only as good as the link to the object that was tested.</strong> That link is what you sell.</p>
+<h2>C3. Why a plant would pay, in this market</h2>
+<table><thead><tr><th>Pain, with evidence</th><th>What the product gives</th></tr></thead><tbody><tr><td>Russia tests every 3rd batch for oxytetracycline, macrolides, meloxicam and ivermectin. <strong>Fair Exports plant APEDA/68 was suspended on 5 Nov 2026</strong> for repeat oxytetracycline findings. Five more plants are under enhanced control</td><td>A pre-shipment record: sample from the lot, accredited lab result, rule table for Russia's current test list, and a copy that the buyer can recompute</td></tr><tr><td>Customs and police across India caught cow meat passed off as buffalo, and forged health certificates (Kolkata, 8 Apr 2026; Cochin, 21 Jul 2025; Vizag, Dec 2025). BIS is validating a PCR DNA test (May 2026)</td><td>A species record: sealed sample, DNA result, the container and lot named once. A record that shows the chain was not broken</td></tr><tr><td>Egypt's i-CAS deadline is 9 Feb 2027. Oman will reject halal certifiers not designated by FSQC from 1 Jul 2027. Malaysia already needs two halal papers</td><td>A dated rule table per destination. A change alert sent to the plant when a rule moves</td></tr><tr><td>Uzbekistan says its specialists will check slaughter and halal in India (Sep 2026)</td><td>A supervision record the Uzbek buyer accepts, written once per lot</td></tr><tr><td>A hold costs demurrage (US$350/day at Mersin), shelf life (buyers want 12–14 months on arrival) and the buyer</td><td>A check before the container leaves the plant, while the problem is still fixable</td></tr></tbody></table>
+<h2>C4. How it differs from what the plant has today</h2>
+<table><thead><tr><th>What the plant has today</th><th>What it cannot do</th><th>What your architecture adds</th></tr></thead><tbody><tr><td>Plant quality team and an FSSAI/APEDA system</td><td>No independent check of the link from sample to lot</td><td>Named lot, sealed sample, hashed custody chain</td></tr><tr><td>A lab's PDF report</td><td>The PDF does not say which container it belongs to. A lab with a detection limit above the legal limit looks the same as a clean result</td><td>One rule table. A limit of detection above the limit gives HOLD, not PASS</td></tr><tr><td>Government vet certificate and halal certificate</td><td>Legal documents, not an evaluation against a dated rule table</td><td>Dated rule pack per destination, with a reason code for every answer</td></tr><tr><td>Trade software (ERP)</td><td>Stores documents. Does not refuse</td><td>Refuses to pass a lot when a record is missing</td></tr><tr><td>A report you buy from a lab</td><td>Stops at the test. No replay by the buyer</td><td>A bundle the buyer or an authority can recompute without you</td></tr></tbody></table>
+<p>The real moat is not the code. It is: (1) an up-to-date rule table for each destination (Russia's test list and the 15-plant register, Egypt and Oman halal dates, permitted additives and residue lists), (2) a signed lab relationship, and (3) reference customers. A plant can copy a checklist. It cannot easily copy a rule subscription and an audit trail.</p>
+<h2>C5. What you can sell now, and what you cannot</h2>
+<p><strong>Sell now:</strong></p>
+<ul><li>A <strong>pre-shipment lot record</strong> for one plant, one destination, one container. Sample, lab result, species check if needed, rule table, a one-page record for the buyer.</li><li><strong>Rule alerts</strong>: a monthly note to a plant listing what changed in the rules for its destinations, and which approvals it holds that are at risk.</li><li><strong>Free first check</strong> for one plant and one destination, so the record can be seen.</li></ul>
+<p><strong>Do not sell yet:</strong></p>
+<ul><li>"Live verification" or a claim that the output releases a container.</li><li>A multi-tenant platform. The demo uses test keys. The rule pack is not signed. <code>D-1</code>, <code>D-2</code> and <code>D-3</code> are still open for the spice corridor, and no meat rule pack exists at all.</li><li>A guarantee against a border rejection. Your record is commercial evidence. The APEDA plant certificate, the state vet certificate and the i-CAS halal certificate are the legal gate.</li></ul>
+<h2>C6. Pricing (proposal)</h2>
+<p>Anchor the price against cost, not cargo value.</p>
+<ul><li>A held container costs US$350/day demurrage, plus the shelf life and the buyer.</li><li>A container is worth about ₹1.13 crore.</li></ul>
+<table><thead><tr><th>Item</th><th>Price</th><th>Note</th></tr></thead><tbody><tr><td>First check, one plant, one destination</td><td>Free</td><td>Costs you a lab sample and a few hours</td></tr><tr><td>Per-container record</td><td>₹25,000–35,000</td><td>About 0.2–0.3% of cargo value. Compare with one day of demurrage plus a lost buyer</td></tr><tr><td>Plant annual, 12 containers + rule alerts</td><td>₹3–4 lakh</td><td>Best fit for a mid-size plant</td></tr><tr><td>Buyer or destination importer licence</td><td>US$300–1,000 a month</td><td>Later, when a buyer asks for the record</td></tr><tr><td>Rule alert, stand-alone</td><td>₹15,000 a year</td><td>Entry offer for plants not ready for the full record</td></tr></tbody></table>
+<h2>C7. How to open the first five plants</h2>
+<ol><li><strong>Pick plants with a live Russia pain</strong>: the ones under enhanced control or suspended. They are on the Rosselkhoznadzor register. Fair Exports plants are in Karnataka (Kalaburagi), Malegaon and Barabanki. Indagro is in Unnao and Kishanganj.</li><li><strong>Pick the two plants near you</strong>: Fair Exports Kalaburagi (APEDA/244) and Taj Cold Storage Kalaburagi (APEDA/243). Then Al Kabeer (Sangareddy, APEDA/16, Oman and Russia approved).</li><li><strong>Call the plant quality head, not the sales head.</strong> Ask one question: "For your Russia or Egypt shipments, who checks the sample-to-container link before the container leaves?"</li><li><strong>Offer one free lot record</strong> on the next container to one of their approved destinations.</li><li><strong>Deliver the record before the container leaves.</strong> Number it. Hand it to the plant quality head and, if they agree, to their buyer.</li><li><strong>Ask for one sentence</strong>: "If the buyer accepts this record, do you want it on every container?"</li></ol>
+<p>Stop rule: if three plants in two weeks do not name a person who checks the sample-to-container link, there is no product there yet. Keep the architecture for your own spice lot.</p>
+<h2>C8. Words for the sales page</h2>
+<p>The internal names do not work on a buyer's desk. The banned list applies. Say:</p>
+<ul><li>"Lot record" or "shipment evidence record", not adjudication.</li><li>"Check result" or "one answer: pass, hold, or stop", not verdict.</li><li>"Signed limits table for one destination and date", not rule pack.</li><li>"Sample record", not seal ID.</li><li>"Fingerprint of the file", not hash.</li><li>Never "tamper-proof", "approved", "certified", "guaranteed" or "100%".</li></ul>
+<h2>C9. Preconditions before you talk to a plant</h2>
+<ol><li>Open <code>D-1</code>, <code>D-2</code> and <code>D-3</code> for a <strong>meat</strong> pack: species, destination (Russia or Oman), and the rule source. The rule sources are Rosselkhoznadzor letters, FSSAI Contaminants Regulations 2024, DGFT halal notifications and Oman MAFWR rules.</li><li>Sign one lab letter of intent: seal number printed on the report; photo of the sealed sample on receipt. ICAR-NMRI (species testing) and a NABL lab for residue work are the two to approach.</li><li>Split the signing keys. Today all three keys resolve to one person. A plant will not accept a record signed by one man with no second key.</li><li>Move the audit record to durable storage. Node 3 runs on an ephemeral disk today.</li><li>Fix the words on the one-page record. No claim outside the approved sentence.</li><li>Write a short terms note: your record is commercial evidence; it does not release the lot; liability stays with the exporter and the plant as the law places it.</li></ol>
+<hr>
+<h1>Part D. What I could not verify</h1>
+<ul><li>Kazakhstan's 2025 and 2026 imports of Indian buffalo meat: no positive figure found. 2025 WITS data shows India not among suppliers.</li><li>The exact halal certificate form Uzbekistan or Kazakhstan customs demands. The enforceable rule found is India's i-CAS. Uzbek practice and official statements demand halal.</li><li>Whether Georgia applies the 9-month matured-meat rule or a country derogation to Indian frozen buffalo meat. No Georgian list of approved Indian plants was retrievable.</li><li>Which exact Indian plants MAFWR in Oman has approved. Oman publishes no list. Ask the importer.</li><li>Senegal's 2026 official tariff line for HS 0202.30 (the 35% rate is from the ECOWAS tariff band; one secondary source showed a 20% top band).</li><li>Payment and sanctions route for Russia. Test with your bank.</li><li>Russian VAT and excise treatment of imported buffalo meat.</li><li>The exact number of NABCB-accredited i-CAS halal bodies.</li><li>Whether the Uzbek Nipah restriction of 29 January 2026 was formally lifted. Flows continued.</li></ul>
+<h1>Sources (selected)</h1>
+<ul><li>APEDA Buffalo Meat: https://apeda.gov.in/BuffaloMeat</li><li>Hindu BusinessLine, 11 Dec 2026 (Mersin, Uzbekistan and Kazakhstan US$188.67 mn H1): https://www.thehindubusinessline.com/economy/agri-business/buffalo-meat-exports-to-central-asia-run-into-turkish-hurdles/article71800795.ece</li><li>DGFT 59/2025-26 (20 countries): https://egazette.gov.in/WriteReadData/2026/271628.pdf</li><li>DGFT 34/2024-25 (i-CAS): https://content.dgft.gov.in/Website/dgftprod/31d6dfc2-55f2-4b76-b07c-e5fc3db7efe4/Notification%20No.%2034-2024-25%20English.pdf</li><li>WITS India 020230 by partner: https://wits.worldbank.org/trade/comtrade/en/country/IND/year/2025/tradeflow/Exports/partner/ALL/product/020230</li><li>Uzbekistan stats, Jan–Sep 2026 (132 kt beef imports): https://tafs.uz/en/2026/11/24/uzbekistan-imported-132-thousand-tons-of-beef-worth-597-7-million-in-the-first-nine-months-of-2026</li><li>Gazeta.uz, 3 Sep 2026 (Uzbekistan–India JV, Allana, Mersin): https://www.gazeta.uz/ru/2026/09/03/meat-india-uzbekistan/</li><li>Uzbekistan vet register: https://reestr.vetgov.uz/exporters</li><li>Uzbekistan Nipah restriction, 29 Jan 2026: https://api-portal.gov.uz/uploads/183/2026/02/04/bbcab756-fa27-3b88-9fdd-97582d320e0d_media_.pdf</li><li>EAEU quotas 2026: https://eec.eaeunion.org/comission/department/catr/ttr/Quotas/quota%202026.pdf</li><li>Kazakhstan quota report, 18 Dec 2026: https://bizmedia.kz/2026-12-18-kazahstan-ne-vvez-tysyachi-tonn-importnogo-myasa-i-subproduktov/</li><li>ICRIER, Jan 2026: https://icrier.org/pdf/Boosting_India-s-Agri-exports-to-selected-CIS-countries.pdf</li><li>Rosselkhoznadzor: Indian plants and restrictions: https://fsvps.gov.ru/importexport/indiya/ogranicheniya-na-vvoz-53</li><li>FSVPS letter of 11 Dec 2025 (cancelled visa, enhanced lab control): https://www.alta.ru/tamdoc/25a24701</li><li>FSVPS: Fair Exports suspension, 5 Nov 2026: https://www.consultant.ru/document/cons_doc_LAW_548401/</li><li>EEC Decision 18/30 Jan 2026 (100 kt duty-free for processors): https://vedc.ru/posts/eek-ustanovila-tarif-lgotu--na-vvoz-zamorozhennogo-mjasa-krs-26</li><li>Ab-Centre, 3 Oct 2025 (Russia volume, use): https://ab-centre.ru/news/postavki-myasa-buyvola-v-rossiyu-vyrosli-v-2-raza</li><li>OEC Georgia–India monthly: https://oec.world/en/profile/bilateral-country/ind/partner/geo</li><li>Georgian NFA permissions: https://nfa.gov.ge/En/Page/Information%20About%20Permissions</li><li>Georgian Resolution 587: http://faolex.fao.org/docs/pdf/geo200934.pdf</li><li>Senegal import procedures: https://senegalcommerce.sec.gouv.sn/documents/SPS/Importation/SPS%20OTC%20Procedures%20a%20l%20import%20SEN.pdf</li><li>USDA FAIRS Senegal 2025: https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS%20Country%20Report%20Annual_Dakar_Senegal_SG2025-0005.pdf</li><li>Senegal ANSD, Oct 2026: https://www.ansd.sn/sites/default/files/2026-12/BMSCE_OCT_2026.pdf</li><li>APEDA market report Oman: https://agriexchange.apeda.gov.in/Reports/Marketreport/ExpFrmIndia?countryMenuId=NR&amp;ctryid=NNPMN&amp;menuid=Export+from+India</li><li>India–Oman CEPA (PIB): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2267513&amp;lang=1&amp;reg=1</li><li>Oman customs permit: https://www.customs.gov.om/en/business-services/permit/veterinary-to-permit-animal-products</li><li>Oman FSQC halal designation from 1 Jul 2027: https://www.omanobserver.om/article/1196717/oman/oman-to-reject-halal-certificates-from-undesignated-bodies</li><li>Hindu BusinessLine, May 2026 (Sohar corridor): https://www.thehindubusinessline.com/economy/oman-transit-corridor-rescues-indias-west-asia-exports/article71105962.ece</li><li>UKMTO advisory, 20 Dec 2026: https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf</li><li>Internal: <code>docs/ADJUDICATION_THESIS_v1.0.md</code>, <code>docs/ADJUDICATION_RUNBOOK_v1.md</code>, <code>docs/MONETISATION_MODEL_v1.md</code>, <code>docs/BUFFALO_MEAT_EXPORT_ANALYSIS_v1.md</code></li></ul>
+</div>
+</body>
+</html>

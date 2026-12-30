@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invictus-Core — Adjudication Runbook v1.0</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>INVICTUS-CORE — ADJUDICATION RUNBOOK v1.0</h1>
+<p><strong>Classification:</strong> CLOUD-SAFE · TENANT T0 · zero secrets, zero live data</p>
+<p><strong>Status:</strong> <code>PROPOSAL</code> — requires Node 0 signature</p>
+<p><strong>Prepared by:</strong> AEGIS (AI Chief of Staff &amp; Systems Architect)</p>
+<p><strong>For:</strong> Manohar MN (ELITE-MANU), Founder &amp; Node 0 Lead</p>
+<p><strong>Date:</strong> 5 December 2026</p>
+<p><strong>Serves:</strong> the v8.0 2D architecture artefact (analysed 4 Dec 2026) · <code>Adjudication/INVICTUS_LOT_BINDING_SPEC_v1.md</code> · <code>governance/OD_REGISTER.md</code> OD-01 to OD-46</p>
+<p><strong>Supersedes:</strong> nothing (first runbook)</p>
+<hr>
+<h2>0. The answer in one paragraph</h2>
+<p>Adjudication is not a pipeline that runs; it is <strong>nine signed artefacts</strong> in a fixed order, where each one is either present and hashed or the only permitted answer is <code>HOLD</code>. The v8.0 architecture draws the nine steps correctly and gets five things wrong in a way that a reviewer will find in the first hour: the root hash is minted in the wrong place, the clearance date is not authenticated, the dual-parser "byte-identical" requirement cannot be implemented as written, the rule pack's extraction record is missing from the bundle, and the release keys sit on one person. This runbook keeps the sequence, corrects those five, and states the failure condition of every step so that no step can be skipped quietly.</p>
+<hr>
+<h2>1. What adjudication means here</h2>
+<p>A verdict answers exactly one question: <em>are the analytes in this submitted evidence within the limits of the rule set in force for this destination on the date this lot is expected to clear customs?</em> Nothing else. Not the counterparty's character, not the price, not the buyer's appetite for risk.</p>
+<p>Every step below exists to make one of four things true. Remove the step and the thing is false.</p>
+<table><thead><tr><th>Gate</th><th>Question it settles</th><th>Who holds it</th><th>Fail-closed default</th></tr></thead><tbody><tr><td><strong>Evidence</strong></td><td>Is this a lab report <em>for this sealed object</em>?</td><td>Node 5 (Intake Gate)</td><td><code>HOLD</code> if any of the five attestations is absent</td></tr><tr><td><strong>Rule</strong></td><td>Which signed pack applies, effective when?</td><td>Node 0 (Zone R)</td><td><code>HOLD</code> if no pack covers the date</td></tr><tr><td><strong>Verdict</strong></td><td>Do the numbers pass under that pack?</td><td>Node 2 (<code>verdict.py</code>, one table)</td><td><code>BLOCKED</code> or <code>HOLD</code>, never <code>PASS</code> by default</td></tr><tr><td><strong>Release</strong></td><td>May the physical lot move?</td><td>Node 0 + Named Deputy</td><td>Timer armed, lot not released</td></tr></tbody></table>
+<p>Invariant 1 governs all four: <em>AI assists, rule code verifies, evidence proves, humans release.</em> No step in this runbook lets a model, a dashboard or an app produce any of these four answers.</p>
+<hr>
+<h2>2. Preconditions — no step may start before these are true</h2>
+<p>The single most common failure mode in this programme is running the sequence before the inputs exist. Check all eight before S1.</p>
+<table><thead><tr><th>#</th><th>Precondition</th><th>Where it lives</th><th>Status on 5 Dec 2026</th></tr></thead><tbody><tr><td>1</td><td>Commodity decision <code>D-1</code> minted</td><td><code>governance/OD_REGISTER.md</code></td><td><strong>Blocked</strong> — no commodity, so no pack, so no comparator</td></tr><tr><td>2</td><td>Destination decision <code>D-2</code> minted</td><td>same</td><td><strong>Blocked</strong></td></tr><tr><td>3</td><td>Rule-source decision <code>D-3</code> minted</td><td>same</td><td><strong>Blocked</strong></td></tr><tr><td>4</td><td>Canonical spec <code>INVICTUS_MASTER_CODEX_v6_2</code> present as a file</td><td><code>docs/</code></td><td><strong>Blocked</strong> — 81 citations across 11 documents defer to it; it does not exist</td></tr><tr><td>5</td><td>Sampling allow-list published (OD-42)</td><td>Node 4</td><td><strong>Proposed</strong>, not signed</td></tr><tr><td>6</td><td>Lab LOI: seal photographed on receipt, seal ID printed on the COA</td><td>Node 4</td><td><strong>Not started</strong></td></tr><tr><td>7</td><td>Durable store for <code>snapshot_verified</code> and <code>/audit/{result_id}</code></td><td>Node 3</td><td><strong>Defect</strong> — Node 3 runs on an ephemeral disk; audit durability claims do not survive redeploy</td></tr><tr><td>8</td><td>Signing keys split across vault, rule signing and release (OD-01)</td><td>Node 0</td><td><strong><code>RATIFIED-PHASE1</code> but unimplemented</strong> — all three currently resolve to one human</td></tr></tbody></table>
+<p>Items 1 to 3 are the hard gate. Nothing in this runbook can produce a verdict in the <code>PASS</code> direction while the commodity, destination and rule source are unminted, because there is no signed pack to evaluate against, and Invariant 5 forbids the limit appearing anywhere else.</p>
+<hr>
+<h2>3. The nine steps</h2>
+<p>One row per artefact. <code>Zone</code> and <code>Node</code> are the v8.0 assignments; <code>Corrected</code> marks a departure from the v8.0 document, with its reason.</p>
+<h3>S1 — Lot identity minted</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 3 (buyer order locked, Bhavana) + Node 4 (exporter registry, KYB)</td></tr><tr><td>Zone / repo</td><td>C (<code>invictus-right</code>) mints the token; L (<code>invictus-left</code>) holds the names</td></tr><tr><td>Input</td><td>Buyer order; production record; quantity; origin; production date</td></tr><tr><td>Output</td><td><code>lot_id</code> + <code>supplier_token</code> + <code>production_record_hash</code></td></tr><tr><td>Fail closed if</td><td>The production record cannot be hashed from a supplier-issued document, or <code>lot_id</code> collides with an existing one — a minted id is never reused</td></tr><tr><td>Corrected</td><td>v8.0 lists "Buyer Order (NRG 8MT)" as a stage input. Order quantity must not be used as lot quantity; they differ by wastage and the difference is exactly what a buyer disputes</td></tr></tbody></table>
+<h3>S2 — Sampling plan issued</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 4</td></tr><tr><td>Zone / repo</td><td>L</td></tr><tr><td>Input</td><td>Lot identity, commodity, destination regime</td></tr><tr><td>Output</td><td>Written plan, hashed: increments, positions, mass, composite or split</td></tr><tr><td>Fail closed if</td><td>The plan has no named author or no basis line (OD-45)</td></tr><tr><td>Tag</td><td><code>POLICY</code> — not statute. The verdict reason code must print which</td></tr></tbody></table>
+<p>A three-bag sample holding an eighteen-tonne lot is our rule, not a regulation. The plan is where that rule is written down, so the reviewer reads the policy instead of discovering it in the verdict.</p>
+<h3>S3 — Independent draw, seal, and signed capture</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Allow-listed sampler or accredited surveyor (never the exporter, never the testing lab for the same lot)</td></tr><tr><td>Zone / repo</td><td>L client; envelope schema in <code>invictus-contracts</code></td></tr><tr><td>Input</td><td><code>lot_id</code>, plan hash, printed numbered seals, sampler identity and accreditation reference</td></tr><tr><td>Output</td><td>One signed <strong>capture envelope</strong> per sub-sample (LAB / REFERENCE / BUYER), each carrying its own seal id and seal photograph digest</td></tr><tr><td>Fail closed if</td><td>The sampler is not on the allow-list; the sampler is a contact of the supplier or an operator at the testing lab; fewer sub-samples than the plan requires; the same photograph digest appears against two seals</td></tr><tr><td>Corrected</td><td>v8.0 says the sampler "mints origin root hash H0". The sampler must not. The device produces evidence; the gate mints the root. See S4</td></tr></tbody></table>
+<h3>S4 — H0 minted at the Intake Gate</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 5, Intake Gate, inside Zone R</td></tr><tr><td>Zone / repo</td><td>R (<code>invictus-node0</code>)</td></tr><tr><td>Input</td><td>Capture envelope, verified device signature, allow-list check, sampler attestation</td></tr><tr><td>Output</td><td><strong>Origin root hash H0</strong> + RFC 3161 timestamp anchor</td></tr><tr><td>Fail closed if</td><td>Device signature fails; envelope <code>received_at</code> precedes a prior envelope for the same seal; declared GPS is a mock fix; the envelope names a sampler not on the allow-list as of the capture date</td></tr><tr><td>Corrected</td><td>H0 is minted server-side. A hash produced on a field phone makes that phone the trust root, which contradicts OD-42 (Invictus and the exporter never seal their own sample) and OD-43 (the bundle is anchored to a published key and a timestamp authority)</td></tr></tbody></table>
+<p>H0 covers five attestations, not four fields. Canonical, length-prefixed, fixed-scale, both timestamps inside so neither the device clock nor the upload time can be claimed as authoritative:</p>
+<pre><code>canon = b"INVICTUS_LOT_ROOT_v1" + b"\x00" + b"".join(
+    lp(field, value) for field, value in [
+        ("supplier_token", token),                    # token, never the name
+        ("lot_id",         lot_id),
+        ("plan_hash",      sha256(sampling_plan)),
+        ("sampler_id",     sampler_id),
+        ("accred_ref",     sampler_accreditation_ref),
+        ("quantity_mt",    quantize(mt, "1.000")),    # Decimal, fixed scale
+        ("gps",            f"{lat:.5f},{lon:.5f}"),   # accuracy_m stored, not hashed
+        ("captured_at",    iso8601_utc_seconds(captured_at_device)),
+        ("received_at",    iso8601_utc_seconds(received_at_gate)),
+        ("seal_set",       sha256(canonical_sorted_seal_ids)),
+        ("photo_set",      sha256(concat(sorted(photo_sha256s)))),
+    ]
+)
+H0 = sha256(canon)</code></pre>
+<p>A bare <code>SHA-256(lot_id || GPS || UTC || seal_photo)</code> cannot be used: it is delimiter-ambiguous, unpinned on GPS rounding, and hashes a JPEG rather than a digest of one.</p>
+<h3>S5 — Custody chain to the laboratory</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 4 records; courier and lab counter-sign the handover</td></tr><tr><td>Zone / repo</td><td>L</td></tr><tr><td>Input</td><td><code>H0</code>, waybill, handover time, receiving party</td></tr><tr><td>Output</td><td><code>Hn = SHA-256(handoff_event · Hn-1)</code> for each link, ending at <code>H3</code> for a three-link route</td></tr><tr><td>Fail closed if</td><td>A link is missing; a timestamp goes backwards; the seal id at handover differs from the seal id at application</td></tr><tr><td>Note</td><td>The chain is a hash chain. It proves order and non-omission, not honesty — say so in the methodology page</td></tr></tbody></table>
+<h3>S6 — Laboratory receipt</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Accredited lab (ISO/IEC 17025 scope for the analyte class)</td></tr><tr><td>Zone / repo</td><td>L, held at Node 4</td></tr><tr><td>Input</td><td>Physical sealed sample</td></tr><tr><td>Output</td><td>Seal-intact photograph digest before opening; <strong>seal id printed on the COA</strong>; scope-statement copy</td></tr><tr><td>Fail closed if</td><td>The COA does not carry the seal id; the seal was recorded broken; the lab's scope does not cover the analytes tested</td></tr><tr><td>Corrected</td><td>v8.0's stage 02 lists "Seal ID Printed on CoA" as an <em>input</em>. It is an <strong>output condition</strong>. If it is treated as an input, its absence silently degrades the evidence from <code>LOT</code> scope to <code>SAMPLE</code> scope without changing the verdict</td></tr></tbody></table>
+<h3>S7 — WORM lock, authenticity grade, extraction record</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 5 (Rakshith Sindhe E)</td></tr><tr><td>Zone / repo</td><td>R for the raw artefact; C for the tokenised derivative</td></tr><tr><td>Input</td><td>Raw COA PDF; graded lab authenticity Method A to D</td></tr><tr><td>Output</td><td>Object-locked original; canonical analyte JSON; <strong>extraction record</strong> (parser names, versions, ordering, normalisation rules)</td></tr><tr><td>Fail closed if</td><td>The two parsers agree on any value but disagree on any <em>unit</em>, sign, or <code>&lt;</code> qualifier and the disagreement is not resolved by a third read; Method D (unsigned email attachment) is claimed at <code>LOT</code> scope</td></tr><tr><td>Corrected</td><td>v8.0 requires the two parsers to match "100%", which is unimplementable across independent extraction libraries — they differ on whitespace, ordering and NaN encoding. The enforceable rule is: <strong>agreement is required on the value set, the unit set and the comparator set, per field, and any residual difference is a <code>CONFLICT_ESCALATE</code>, not a numeric tolerance</strong>. This is the only version of the requirement that can pass its own test</td></tr></tbody></table>
+<p>The bundle must carry the extracted values, the extraction method and its version (OD-43b), or replay covers evaluation only and says nothing about extraction.</p>
+<h3>S8 — Rule pack selection and evaluation</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 2 (Trisha JM) — one implementation, <code>invictus-contracts/verdict.py</code></td></tr><tr><td>Zone / repo</td><td>C</td></tr><tr><td>Input</td><td>Canonical analyte JSON; signed importers' packs for EU, GB and XI; <strong>authenticated</strong> expected clearance date</td></tr><tr><td>Output</td><td>Verdict + reason code + the pack hash actually used</td></tr><tr><td>Fail closed if</td><td>No pack covers the clearance date; the date is not derived from a signed source; the analyte is present but the pack carries no comparator for it; the residue is at the limit of quantification and the limit exceeds the maximum residue level</td></tr><tr><td>Corrected</td><td>v8.0's invariant <code>valid_from ≤ expected_clearance_utc ≤ valid_to</code> is correct arithmetic over an unauthenticated input. See §4</td></tr></tbody></table>
+<p>Residue handling, in order: not detected → below limit of quantification → equal to the limit → present. Each maps to one comparator in the signed pack. There is no fifth case and no rounding of a reported value to make a comparison pass.</p>
+<h3>S9 — Verdict issued, bundle sealed, lot released</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Actor</td><td>Node 0 (Manohar MN) + Named Deputy co-sign; Node 6 arms the timer</td></tr><tr><td>Zone / repo</td><td>R for signing keys; C for the bundle and <code>/verify/&lt;token&gt;</code></td></tr><tr><td>Input</td><td>Verdict, evidence manifest, rule pack hash, extraction record, H0 and custody chain</td></tr><tr><td>Output</td><td>Offline proof bundle: Ed25519 signature over verdict and manifest, RFC 3161 anchor, published verification key</td></tr><tr><td>Fail closed if</td><td>Either signature is missing; the bundle omits the related-party disclosure (OD-41); the verdict is a re-issue of one already issued — <code>BLOCKED</code> is terminal and a verdict is immutable once issued (Invariant 7, OD-44)</td></tr><tr><td>Claim string</td><td><em>Submitted evidence is consistent with rule set <code>&lt;hash&gt;</code> effective <code>&lt;date&gt;</code> for destination <code>&lt;regime&gt;</code> as evaluated on <code>&lt;UTC_timestamp&gt;</code>, for the analytes tested.</em> Nothing stronger, ever</td></tr></tbody></table>
+<hr>
+<h2>4. The clearance date — the highest-value fix</h2>
+<p><code>expected_clearance_utc</code> decides which pack applies, and therefore decides the verdict. In v8.0 it arrives at the engine as an unauthenticated field. Two consequences: whoever supplies it chooses the rule set, and a date that drifts after issuance never triggers re-evaluation.</p>
+<p>Required handling:</p>
+<ol><li>The date is derived from a signed booking or declaration document, and the</li></ol>
+<p>document digest enters the bundle next to the date it produced.</p>
+<ol><li>The engine stores the date with the pack hash it selected, so the pair can be</li></ol>
+<p>replayed without recomputing the selection.</p>
+<ol><li>Re-evaluation fires on <strong>both</strong> triggers: publication of a superseding pack,</li></ol>
+<p>and drift of the clearance date across a pack boundary.</p>
+<ol><li>A re-evaluation never mutates the prior verdict. It creates a new append-only</li></ol>
+<p>record (Invariant 7).</p>
+<table><thead><tr><th>Trigger</th><th>Action</th><th>Who signs</th></tr></thead><tbody><tr><td>New pack published</td><td><code>REEVALUATION_REQUIRED</code> for open lots</td><td>Node 2, notified to Node 0</td></tr><tr><td>Clearance date moves across a boundary</td><td><code>REEVALUATION_REQUIRED</code></td><td>Node 6 timer</td></tr><tr><td>Date source unavailable or unsigned</td><td><code>HOLD</code></td><td>Node 5</td></tr><tr><td>Lot already <code>BLOCKED</code></td><td>No action — terminal</td><td>—</td></tr></tbody></table>
+<hr>
+<h2>5. Verdicts and exits</h2>
+<table><thead><tr><th>Verdict</th><th>Meaning</th><th>Exit path</th><th>May it be cleared by</th></tr></thead><tbody><tr><td><code>PASS</code></td><td>Evidence consistent with the selected pack</td><td>Release</td><td>Node 0 + Named Deputy co-sign</td></tr><tr><td><code>HOLD</code></td><td>Missing, unverified, expired or ambiguous input</td><td>Fresh evidence for the missing attestation</td><td>Node 0 + Node 5, documented root cause (OD-03)</td></tr><tr><td><code>CONFLICT_ESCALATE</code></td><td>Parsers, duplicate COA or seal collision</td><td>Joint forensic audit</td><td>Node 0 + Node 2 (OD-03)</td></tr><tr><td><code>BLOCKED</code></td><td>Analyte exceeds the limit</td><td>None — terminal</td><td>Nobody (Invariant 7)</td></tr></tbody></table>
+<p>Borderline results are never human-overridden. The only exit is a fresh accredited re-test on a newly sealed sample, which produces a new <code>lot_id</code> lineage and a new append-only record (Invariant 8).</p>
+<hr>
+<h2>6. Corrections to the v8.0 artefact</h2>
+<p>Ten deltas. Each is a one-line change to the document and a testable condition in the runbook.</p>
+<table><thead><tr><th>#</th><th>v8.0 says</th><th>Correction</th><th>Severity</th></tr></thead><tbody><tr><td>C-1</td><td>Sampler mints H0</td><td>Intake Gate mints H0; the device signs a capture envelope</td><td>P0</td></tr><tr><td>C-2</td><td><code>SHA-256(lot_id · GPS · UTC · seal_photo)</code>, a flat concatenation</td><td>Canonical struct hash over five attestations, both timestamps inside</td><td>P0</td></tr><tr><td>C-3</td><td>Clearance date is an engine input</td><td>Authenticated, digest-backed, re-evaluated on drift</td><td>P0</td></tr><tr><td>C-4</td><td>Parsers must match 100%</td><td>Per-field agreement on values, units and comparators; residual difference escalates</td><td>P0</td></tr><tr><td>C-5</td><td>Node 0 holds vault, rule-signing and release keys</td><td>Three key classes, three holders, hardware-backed (OD-01)</td><td>P0</td></tr><tr><td>C-6</td><td>Bundle carries verdict and manifest</td><td>Bundle also carries extracted values, extraction method and version (OD-43b)</td><td>P1</td></tr><tr><td>C-7</td><td>Extraction from Regulation (EU) 2019/1793</td><td>Maximum residue levels come from Regulation (EC) 396/2005; 2019/1793 is an increased-checks list</td><td>P1</td></tr><tr><td>C-8</td><td>No measurement uncertainty rule</td><td>State the treatment: reported value compared as reported, uncertainty noted not netted, per ILAC G8 framing</td><td>P1</td></tr><tr><td>C-9</td><td>"8 Nodes", seven numbered</td><td>Publish a roster with a stable number per node and no implied eighth</td><td>P1</td></tr><tr><td>C-10</td><td>Stage 01 owner list: Nodes 1, 3 and 4</td><td>Swimlane and text must agree; the stage owner is the one who can stop the lot</td><td>P2</td></tr><tr><td>C-11</td><td>Canary quarantine with no appeal</td><td>Publish scope, duration and appeal path for the quarantine state</td><td>P2</td></tr><tr><td>C-12</td><td>PDF names live counterparties</td><td>Redact before any external circulation; the names belong in Zone L only</td><td>P0</td></tr></tbody></table>
+<p>C-12 is not a missing feature. It is a partition breach in a document heading for reviewers.</p>
+<hr>
+<h2>7. What a reviewer will ask, and what answers it</h2>
+<table><thead><tr><th>Question</th><th>Answer</th><th>Artefact</th></tr></thead><tbody><tr><td>Who chose the rule set?</td><td>The signed pack effective on an authenticated clearance date</td><td>S8 + bundle pack hash</td></tr><tr><td>Who drew the sample?</td><td>An allow-listed sampler independent of exporter and testing lab</td><td>S3 + allow-list version</td></tr><tr><td>Was the seal intact at the lab?</td><td>Photograph digest plus seal id printed on the COA</td><td>S6</td></tr><tr><td>Can I check this without your servers?</td><td>Published Ed25519 key, RFC 3161 anchor, offline bundle</td><td>S9</td></tr><tr><td>Does the verdict replay?</td><td>Verdict and extraction both replay from stored inputs and stated versions</td><td>S7 + S8</td></tr><tr><td>What if the numbers are borderline?</td><td>Fresh re-test on a newly sealed sample; no human override</td><td>§5</td></tr><tr><td>Is the sample representative of the lot?</td><td>Unknown and stated as such; sampling design is <code>POLICY</code> with a named author</td><td>S2</td></tr><tr><td>Who pays, and does the fee depend on the outcome?</td><td>The judged party pays; no refund on <code>HOLD</code>; hold rates published by cohort</td><td>OD-44</td></tr><tr><td>Do you adjudicate lots you own?</td><td>Not while a paying tenant exists; related-party disclosure printed on every bundle</td><td>OD-41</td></tr><tr><td>Why should I trust the human sign-off?</td><td>You should not have to — the signature is a release control, not an evidence claim</td><td>S9</td></tr></tbody></table>
+<hr>
+<h2>8. The paper-first pilot</h2>
+<p>Two lots, one corridor, no application code. This is the fastest way to find out whether the design survives contact with a yard.</p>
+<table><thead><tr><th>Step</th><th>What is done by hand</th><th>What it proves</th></tr></thead><tbody><tr><td>1</td><td>Printed sampling plan, signed by the sampler</td><td>The plan is usable in the field and the author line is honest</td></tr><tr><td>2</td><td>Numbered seals applied, photographed, seal ids written on the waybill</td><td>The physical anchor exists and a human will transcribe it correctly</td></tr><tr><td>3</td><td>Photographs hashed at the Intake Gate, H0 computed</td><td>The canonical form is stable across two independent lots</td></tr><tr><td>4</td><td>Lab asked, in writing, to photograph the seal and print the id on the COA</td><td>Whether the binding is obtainable at all in this corridor</td></tr><tr><td>5</td><td>Verdict computed from the rule pack without any UI</td><td>The engine is the product; the interface is decoration</td></tr><tr><td>6</td><td>Bundle assembled and checked on a machine that has never seen the system</td><td>Replay works from the bundle alone</td></tr></tbody></table>
+<p>The outcome that matters is step 4. If the lab will not print the seal id, no amount of software produces <code>LOT</code> scope, and the architecture needs to say so before it is sold.</p>
+<hr>
+<h2>9. Build sequence</h2>
+<table><thead><tr><th>Phase</th><th>Deliverable</th><th>Node · Zone · Repo</th><th>Acceptance</th></tr></thead><tbody><tr><td>P0</td><td>Two paper lots, one bundle, replayed offline</td><td>Node 0 · R</td><td>A third party reaches the same verdict from the bundle alone</td></tr><tr><td>P1</td><td><code>EvidenceEnvelope</code> schema and <code>verify_envelope()</code> recomputing H0</td><td>Node 5 · C/R · <code>invictus-contracts</code></td><td>Tampering with any one field changes H0; reordering uploads does not</td></tr><tr><td>P2</td><td>Rule pack signing, selection by authenticated date, single verdict table</td><td>Node 2 · R/C</td><td>Golden suite passes; a second implementation fails CI</td></tr><tr><td>P3</td><td>Capture app, one surveyor, online only</td><td>Node 4 · L</td><td>Envelope signed on device, verified at gate, mock GPS rejected</td></tr><tr><td>P4</td><td>Durable audit store, re-evaluation timers, offline verification page</td><td>Node 3, Node 6 · C</td><td>Survives redeploy with <code>snapshot_verified</code> and audit history intact</td></tr></tbody></table>
+<p>P4 exists because Node 3 currently runs on an ephemeral disk. Any claim of audit durability made before P4 is true only until the next deploy.</p>
+<hr>
+<h2>10. Acceptance suite — before the first paying tenant</h2>
+<p>The OD-07 gate holds until these pass.</p>
+<ol><li>Signed pack selection returns the same pack for the same authenticated date, twice.</li><li>A date moving across a pack boundary raises <code>REEVALUATION_REQUIRED</code> without mutating the prior verdict.</li><li>A COA whose seal id does not match the custody chain yields <code>HOLD</code>, not <code>SAMPLE</code>.</li><li>Two parsers disagreeing on one unit yield <code>CONFLICT_ESCALATE</code>.</li><li>A missing measurement-uncertainty statement is recorded, not silently ignored.</li><li>A residue at the quantification limit with that limit above the maximum yields <code>BLOCKED</code>.</li><li><code>BLOCKED</code> cannot be re-signed, amended or exited by any code path.</li><li>A bundle verifies offline with the published key and no network access.</li><li>A bundle from a lot the trading book owns is refused while a tenant exists.</li><li>A capture envelope with a device clock ahead of the gate clock is flagged, not rejected outright, and both times appear in the bundle.</li><li>The same seal id applied to two sub-samples yields <code>HOLD</code>.</li><li>No external artefact contains a barred term or an unsourced threshold.</li></ol>
+<hr>
+<h2>11. Decisions required from Node 0</h2>
+<table><thead><tr><th>Id</th><th>Decision</th><th>Blocks</th></tr></thead><tbody><tr><td>D-1</td><td>Commodity</td><td>Every pack and every comparator</td></tr><tr><td>D-2</td><td>Destination regime for the pilot</td><td>Pack selection</td></tr><tr><td>D-3</td><td>Rule source and its citation discipline</td><td>Pack signing</td></tr><tr><td>new</td><td>H0 is minted at the Intake Gate, never on a field device</td><td>S4, P1</td></tr><tr><td>new</td><td>The sampler app is a Zone L client carrying real names and personal data</td><td>S3, P3</td></tr><tr><td>new</td><td>Clearance date must be digest-backed and re-evaluated on drift</td><td>S8</td></tr><tr><td>new</td><td>Extraction record version is a bundle field</td><td>S7</td></tr></tbody></table>
+<p>The four <code>new</code> lines should be minted as OD-47 to OD-50 at the next register revision. Until they are, this document is a proposal and the v8.0 artefact remains the operative description.</p>
+<hr>
+<h2>12. Document control</h2>
+<p>This document cites OD ids. Per OD-46, <code>governance/OD_REGISTER.md</code> must travel with it in any set sent to a reviewer, investor, buyer or counsel. A set without the register is defective and is not sent.</p>
+<table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>v1.0</td><td>2026-12-05</td><td>First runbook. Nine steps, twelve corrections to the v8.0 artefact, paper-first pilot, build sequence, acceptance suite. <code>PROPOSAL</code> throughout.</td></tr></tbody></table>
+</div>
+</body>
+</html>

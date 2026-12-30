@@ -1,0 +1,20 @@
+# Private keys and runtime data
+keys/
+__pycache__/
+*.pyc
+
+# Tool and attachment folders
+.freebuff/
+.cloud-attachments/
+
+# Large media and build folders
+video/
+tmp_avatar/
+*.mp4
+*.m4a
+
+# Separate project
+Invictus-BugBounty/
+
+# Local scratch
+out/

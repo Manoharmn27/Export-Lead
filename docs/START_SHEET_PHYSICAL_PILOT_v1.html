@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Invictus-Core — Start Sheet: the physical pilot</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 14mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #17202e; background: #fff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 9.8pt; line-height: 1.5; }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+
+  .top { border-bottom: 2.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 13px; }
+  .kicker { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  h1 { font-size: 22pt; line-height: 1.1; margin: 5px 0 5px; letter-spacing: -.02em; }
+  .sub { font-size: 10.2pt; color: #334155; max-width: 150mm; }
+  .meta { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 8px; font-size: 8pt; color: #475569; }
+  .meta b { color: #0f172a; }
+
+  h2 { font-size: 11.4pt; margin: 15px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #cbd5e1; }
+  h2 .n { color: #94a3b8; font-weight: 700; margin-right: 6px; font-family: "Cascadia Mono", Consolas, monospace; }
+  h3 { font-size: 9.9pt; margin: 10px 0 3px; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 3px 0 7px; padding-left: 15px; }
+  li { margin-bottom: 2.5px; }
+  b { color: #0f172a; }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.3pt; background: #f1f5f9; padding: 0 3px; border-radius: 2px; }
+
+  .answer { border: 1.5px solid #0f172a; border-radius: 5px; padding: 9px 12px; margin: 0 0 12px; background: #f8fafc; }
+  .answer .h { font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 3px; }
+  .answer p { margin: 0; font-size: 10.4pt; font-weight: 600; color: #0f172a; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 9px; font-size: 8.6pt; }
+  thead th { text-align: left; font-size: 7.2pt; letter-spacing: .07em; text-transform: uppercase; color: #475569;
+    font-weight: 700; border-bottom: 1.4px solid #94a3b8; padding: 4px 6px; background: #f8fafc; }
+  td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fbfcfe; }
+
+  .step { border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 11px; margin-bottom: 6px; page-break-inside: avoid; }
+  .step .sh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+  .step .sid { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9pt; font-weight: 700; color: #0369a1; }
+  .step .st { font-weight: 700; font-size: 9.6pt; }
+  .step p { margin: 0; font-size: 9.2pt; }
+
+  .warn { border-left: 3px solid #f59e0b; background: #fffbeb; border-radius: 0 4px 4px 0; padding: 8px 11px; margin: 8px 0; page-break-inside: avoid; }
+  .warn .h { font-weight: 700; font-size: 8.9pt; color: #92400e; margin-bottom: 2px; }
+  .warn p { margin: 0; font-size: 9.2pt; }
+  .note { border-left: 3px solid #38bdf8; background: #f0f9ff; border-radius: 0 4px 4px 0; padding: 8px 11px; margin: 8px 0; page-break-inside: avoid; }
+  .note .h { font-weight: 700; font-size: 8.9pt; color: #075985; margin-bottom: 2px; }
+  .note p { margin: 0; font-size: 9.2pt; }
+
+  /* printable form */
+  .form { border: 1.2px solid #94a3b8; border-radius: 4px; padding: 10px 12px; page-break-inside: avoid; }
+  .form table { margin: 0; font-size: 8.8pt; }
+  .form td { border-bottom: 1px solid #94a3b8; height: 22px; }
+  .form td.lbl { border-bottom: 1px solid #e2e8f0; width: 34%; font-size: 7.6pt; letter-spacing: .06em; text-transform: uppercase; color: #475569; font-weight: 700; }
+  .boxline { display: flex; gap: 10px; align-items: center; font-size: 8.6pt; margin-top: 7px; }
+  .tick { display: inline-block; width: 11px; height: 11px; border: 1.2px solid #475569; border-radius: 2px; vertical-align: -1px; margin-right: 3px; }
+
+  pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.2pt; line-height: 1.45;
+    background: #0f172a; color: #e2e8f0; padding: 9px 11px; border-radius: 4px; margin: 5px 0 8px; white-space: pre-wrap; }
+  pre .cm { color: #94a3b8; }
+
+  footer { margin-top: 14px; padding-top: 6px; border-top: 1px solid #cbd5e1; font-size: 7.5pt; color: #64748b;
+    display: flex; justify-content: space-between; gap: 12px; }
+  .pb { page-break-before: always; }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="kicker">Invictus-Core · start sheet · physical pilot · internal</div>
+  <h1>How to start, on the ground, this week</h1>
+  <div class="sub">The buy list, the one form, the seal log, the seven steps of one run, and the words to put in the lab order. No app needed to begin.</div>
+  <div class="meta">
+    <div>Version <b>1.0</b></div>
+    <div>Node 0 · Manohar MN</div>
+    <div>9 Dec 2026</div>
+    <div>Rule pack <b>UNSIGNED</b></div>
+  </div>
+</div>
+
+<div class="answer">
+  <div class="h">The answer</div>
+  <p>No app yet. Buy numbered seals, print one form, and run one lot by hand. Build the app when you have two lots and two people.</p>
+</div>
+
+<h2><span class="n">1</span>Why the app is not the starting point</h2>
+<p>The hash costs nothing. Any laptop computes SHA-256 in one line. An app does not create trust. Three physical things create it:</p>
+<ol>
+  <li>A numbered seal that closes the sample.</li>
+  <li>An independent person who applies it.</li>
+  <li>The same seal number printed on the lab report.</li>
+</ol>
+<p>An app makes those three checkable and fast. It cannot make them true. Build it now and you get a clean record of a weak chain.</p>
+
+<h2><span class="n">2</span>Buy and print this</h2>
+<table>
+  <thead><tr><th style="width:31%">Item</th><th style="width:11%">Qty</th><th style="width:58%">Note</th></tr></thead>
+  <tbody>
+    <tr><td><b>Single-use numbered seals</b></td><td>one lot's worth, plus spares</td><td>Serial numbers printed and readable in a photo. Keep a written record of the serials you hold and who holds them.</td></tr>
+    <tr><td><b>Sealing tool</b></td><td>one</td><td>The tool that matches the seal maker's seals.</td></tr>
+    <tr><td><b>Sample bags and labels</b></td><td>a pack</td><td>Labels must accept ink and stay readable when wet.</td></tr>
+    <tr><td><b>Marker, tape, pen</b></td><td>a set</td><td>Nothing that rubs off the bag.</td></tr>
+    <tr><td><b>The intake sheet</b></td><td>print section 3 of this sheet</td><td>One sheet per lot. Five fields, two photos.</td></tr>
+    <tr><td><b>Seal log</b></td><td>one sheet</td><td>Serial, date issued, holder, lot, return or break. Section 4.</td></tr>
+    <tr><td><b>Hash tool</b></td><td>one laptop</td><td>Free. Script in section 8.</td></tr>
+    <tr><td><b>Lab order</b></td><td>one</td><td>With the clause in section 6. Put it in writing, not on a call.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>The intake sheet</h2>
+<p>This is the whole record for one lot. Fill it at the sample point. Take the two photos <b>before</b> the bag leaves your hands. Keep the sheet with the lot folder.</p>
+
+<div class="form">
+  <div style="font-weight:700;font-size:9.4pt;margin-bottom:6px">LOT INTAKE · one per lot</div>
+  <table>
+    <tr><td class="lbl">Lot or consignment ref</td><td></td><td class="lbl">Commodity</td><td></td></tr>
+    <tr><td class="lbl">Sampling plan and version</td><td></td><td class="lbl">HS code</td><td></td></tr>
+    <tr><td class="lbl">Sampler name</td><td></td><td class="lbl">Sampler token or ID</td><td></td></tr>
+    <tr><td class="lbl">Seal serial</td><td></td><td class="lbl">Date and local time</td><td></td></tr>
+    <tr><td class="lbl">Place, with coordinates</td><td></td><td class="lbl">Server time seen</td><td></td></tr>
+    <tr><td class="lbl">Courier and waybill no.</td><td></td><td class="lbl">Seal condition at pickup</td><td></td></tr>
+    <tr><td class="lbl">Lab and sample ref</td><td></td><td class="lbl">Seal serial on report</td><td></td></tr>
+  </table>
+  <div class="boxline">
+    <span><span class="tick"></span>Photo of closed seal</span>
+    <span><span class="tick"></span>Photo of filled label</span>
+    <span><span class="tick"></span>Photo of seal at delivery</span>
+    <span><span class="tick"></span>Photo of seal before opening</span>
+  </div>
+  <div class="boxline">
+    <span><span class="tick"></span>Serial matches the report</span>
+    <span><span class="tick"></span>Hash printed and filed</span>
+    <span style="margin-left:auto">Signed by intake: ____________________</span>
+  </div>
+</div>
+
+<h2><span class="n">4</span>The seal log</h2>
+<p>One line per seal, from purchase to break. This log is how a duplicate number is caught. Without it, the seal is decoration.</p>
+<table class="keep">
+  <thead><tr><th style="width:17%">Seal serial</th><th style="width:14%">Received</th><th style="width:20%">Issued to</th><th style="width:15%">Lot</th><th style="width:17%">Applied on</th><th style="width:17%">Broken on</th></tr></thead>
+  <tbody>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb"><span class="n">5</span>One run, in order</h2>
+
+<div class="step">
+  <div class="sh"><span class="sid">01</span><span class="st">Pick one corridor, on paper</span></div>
+  <p>One commodity, one destination, one HS code. Write D-1, D-2 and D-3 on a single page. Add the date and your signature. This page acts as the pack until a signed pack exists, and it lets you start today.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">02</span><span class="st">Book an independent sampler</span></div>
+  <p>A third-party inspection body, or the sampling team of the lab. Not your staff, and not the seller's staff. The independence is the product. Book the date in writing.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">03</span><span class="st">Draw the sample and close the seal</span></div>
+  <p>The sampler draws the composite sample under the written plan, applies the seal, fills the sheet, and takes the two photos. You watch. You do not touch the seal.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">04</span><span class="st">Move it with a record at both ends</span></div>
+  <p>The courier signs the sheet at pickup and at delivery. One photo of the seal at each point. The waybill number goes on the sheet.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">05</span><span class="st">Get the serial on the lab report</span></div>
+  <p>The lab tests the sealed sample. The report must print your seal serial and the sampling date. Use the wording in section 6. Check the first report before you pay for the tests.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">06</span><span class="st">Intake: photo, then open</span></div>
+  <p>At intake, photograph the seal and read the serial <b>before</b> anything is opened. Match the serial to the report. A mismatch holds the lot. Then file the sheet, the photos and the report in one folder, named by lot.</p>
+</div>
+
+<div class="step">
+  <div class="sh"><span class="sid">07</span><span class="st">Hash the five fields</span></div>
+  <p>Run the script in section 8 over plan, sampler, seal serial, place and time. Keep the output in the lot folder. That value is the root for this lot: a real one, made by hand, on real paper.</p>
+</div>
+
+<h2><span class="n">6</span>Words for the lab order</h2>
+<p>Send this in the order text. A lab that refuses is a lab that cannot support the chain.</p>
+<pre>The report must state, in the report body and not in an annex:
+  1. the seal serial as we wrote it,
+  2. the sampling date,
+  3. the sample reference you assign,
+  4. the method and its version for each analyte,
+  5. the limit of quantification for each analyte,
+  6. the result as reported, with its unit, and the comparator used.
+
+The sample arrives sealed. Please photograph the seal before you open it.</pre>
+
+<div class="warn">
+  <div class="h">The real blocker is the lab, not the software</div>
+  <p>Many labs return a report with their own sample reference and no seal serial. If that happens, the chain breaks at the opening, and no app repairs it. Settle this with one lab before you buy anything else.</p>
+</div>
+
+<h2><span class="n">7</span>When the app earns its place</h2>
+<ul>
+  <li>A second person adds a link, and you cannot check their work by eye.</li>
+  <li>A buyer must check a lot while you are not in the room.</li>
+  <li>The volume passes what a notebook and a sheet can hold.</li>
+</ul>
+<p>Then build small: stamp time and place, hash five fields, append one link, sign the bundle. That is the whole product. The nine stages and seven nodes come after, as the shape this small tool grows into.</p>
+
+<div class="note">
+  <div class="h">Two cautions</div>
+  <p><b>Do not claim compliance.</b> Tell a buyer what is true: this sample was sealed, this number was on the report, and these are the photos. That is a strong thing to sell. It is not a statement that a regulation is met. <b>Start with a lot you can afford to test twice,</b> because the sampler and the lab cost more than the software. <span class="mono" style="font-size:7.6pt">ASSUMPTION</span></p>
+</div>
+
+<h2 class="pb"><span class="n">8</span>Appendix: the hash script</h2>
+<p>Twelve lines. No install. Put it in a file called <code>h0.py</code> next to the lot folder, and run it from Git Bash or a terminal.</p>
+<pre><span class="cm"># h0.py - one root per lot, from five fields</span>
+import hashlib, sys, unicodedata
+
+def field(v):
+    s = unicodedata.normalize("NFC", str(v).strip())
+    b = s.encode("utf-8")
+    return str(len(b)).encode() + b"|" + b   <span class="cm"># length prefix, so a shifted value cannot collide</span>
+
+vals = sys.argv[1:6]                          <span class="cm"># plan, sampler, seal, place, time</span>
+if len(vals) != 5:
+    sys.exit("usage: python h0.py plan sampler seal place time")
+
+h = hashlib.sha256(b"INVICTUS/H0/v1|" + b"".join(field(v) for v in vals))
+print(h.hexdigest())</pre>
+<p>Run it like this, with your own values in quotes:</p>
+<pre>python h0.py "PLAN-01" "SAMPLER-A" "SEAL-000123" "12.97,77.59" "2026-12-09T09:14Z"</pre>
+<p>Write the printed value on the intake sheet, and keep the five values in the folder. Anyone who has the five values can recompute the same root. That is the whole of the trust at this stage: the values are written by a person, and the root binds them.</p>
+
+<h2><span class="n">9</span>This week</h2>
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:56%">Do this</th><th style="width:38%">Done when</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Write D-1, D-2, D-3 on one page and sign it.</td><td>A single corridor and HS code are named.</td></tr>
+    <tr><td>2</td><td>Ask two labs the seal-serial question, in writing.</td><td>One lab agrees in writing.</td></tr>
+    <tr><td>3</td><td>Order seals and the tool. Start the seal log on arrival.</td><td>Serials recorded, holder named.</td></tr>
+    <tr><td>4</td><td>Print the intake sheet and the seal log.</td><td>Both in the lot kit.</td></tr>
+    <tr><td>5</td><td>Book the sampler for one lot.</td><td>A date is fixed.</td></tr>
+    <tr><td>6</td><td>Run one lot by hand, end to end, and hash it.</td><td>A root exists for a real sample.</td></tr>
+  </tbody>
+</table>
+<p>That is the start. One lot, one seal, one report, one hash. The architecture is already written. What it needs now is a lot number on paper.</p>
+
+<footer>
+  <div>INVICTUS-CORE · start sheet v1.0 · internal only · not a compliance claim</div>
+  <div>Node 0 · Manohar MN · 9 Dec 2026</div>
+</footer>
+
+</body>
+</html>

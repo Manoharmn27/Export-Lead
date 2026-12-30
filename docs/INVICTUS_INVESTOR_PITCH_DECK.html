@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invictus-Core — Investor Pitch Deck (How Physical Evidence Becomes Border Proof)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1628;
+      --surface-2: #131e36;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+      background: #04070e;
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen presentation toolbar */
+    .deck-nav {
+      position: fixed;
+      bottom: 18px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 22, 40, 0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .deck-nav button {
+      background: #131e36;
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .deck-nav button:hover { border-color: var(--sky); color: var(--sky); }
+    .deck-nav span {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+      padding: 0 6px;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: radial-gradient(circle at 14% 0%, rgba(56, 189, 248, 0.11), transparent 44%),
+                  radial-gradient(circle at 88% 92%, rgba(167, 139, 250, 0.09), transparent 40%),
+                  var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body { background: var(--bg); }
+      .deck-nav { display: none !important; }
+      .deck { gap: 0; padding: 0; }
+      .slide {
+        width: 13.333in;
+        height: 7.5in;
+        border: 0;
+        border-radius: 0;
+        padding: 0.55in 0.68in;
+      }
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+      font-family: ui-monospace, monospace;
+    }
+
+    .slide-num {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 46px;
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    h2 {
+      margin: 10px 0 6px;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin: 6px 0 0;
+      max-width: 980px;
+    }
+
+    .body-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+
+    .card-sky { border-color: rgba(56, 189, 248, 0.45); }
+    .card-emerald { border-color: rgba(52, 211, 153, 0.45); }
+    .card-amber { border-color: rgba(251, 191, 36, 0.45); }
+    .card-rose { border-color: rgba(251, 113, 133, 0.45); }
+    .card-violet { border-color: rgba(167, 139, 250, 0.45); }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-family: ui-monospace, monospace;
+    }
+    .b-sky { background: rgba(56, 189, 248, 0.14); color: var(--sky); }
+    .b-emerald { background: rgba(52, 211, 153, 0.14); color: var(--emerald); }
+    .b-amber { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+    .b-rose { background: rgba(251, 113, 133, 0.14); color: var(--rose); }
+    .b-violet { background: rgba(167, 139, 250, 0.14); color: var(--violet); }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    p { margin: 0; font-size: 15px; color: #cbd5e1; line-height: 1.52; }
+
+    ul.clean {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    ul.clean li {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.45;
+    }
+    ul.clean li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--sky);
+      font-weight: 700;
+    }
+
+    .callout {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--sky);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    .callout strong { color: #ffffff; }
+
+    table.clean-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    table.clean-tbl th, table.clean-tbl td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.clean-tbl th {
+      color: var(--sky);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(19, 30, 54, 0.7);
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+    .flow-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .flow-box .num {
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--sky);
+    }
+    .flow-box .ttl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .flow-box .sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .big-stat {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-nav">
+    <button onclick="prevSlide()">← Prev</button>
+    <span id="slideCounter">1 / 10</span>
+    <button onclick="nextSlide()">Next →</button>
+    <button onclick="window.print()" style="border-color:var(--sky);color:var(--sky);">Save as PDF</button>
+  </div>
+
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">Invictus-Core • Investor Presentation</span>
+        <span class="slide-num">01 / 10</span>
+      </div>
+      <div class="body-area" style="gap:24px;">
+        <div>
+          <span class="step-badge b-sky">The Adjudication Layer for Global Trade</span>
+          <h1>From Physical Spice Sample<br/>to Verifiable Border Proof</h1>
+          <p class="lead">
+            A plain-English walkthrough of how Invictus-Core binds a real physical sample in India to its accredited lab test and the exact import law on arrival day — producing a portable proof passport any buyer, bank, or border officer can replay offline.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card card-sky">
+            <div class="step-badge b-sky">Pilot Corridor</div>
+            <h3>India → Rotterdam (EU / UK)</h3>
+            <p>Focused launch on Turmeric (HS 0910 30 00) before expanding to Black Pepper, Chilli, and Gherkins.</p>
+          </div>
+          <div class="card card-emerald">
+            <div class="step-badge b-emerald">Operating Rule</div>
+            <h3>Zero Guesswork</h3>
+            <p>AI assists with gathering documents, deterministic code verifies every rule, physical evidence proves, humans release.</p>
+          </div>
+          <div class="card card-violet">
+            <div class="step-badge b-violet">Working Product</div>
+            <h3>Invictus Gate (Build p3.0)</h3>
+            <p>Ready-to-run local gate and mobile sampler app executing all 9 verification stages in live demonstrations.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>INVICTUS-CORE • Bengaluru, India</span>
+        <span>Pilot Working Build p3.0 • Non-Technical Investor Brief</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">01 • Why Containers Get Rejected</span>
+        <span class="slide-num">02 / 10</span>
+      </div>
+      <div>
+        <h2>A Lab Report Today Is Just an Unanchored PDF</h2>
+        <p class="lead">Global spice and agri-food trade loses billions every year because nobody can prove that a clean lab PDF actually came from the bags inside the shipping container.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-rose">
+            <span class="step-badge b-rose">What Happens Today</span>
+            <h3>The Broken Chain of Trust</h3>
+            <ul class="clean">
+              <li>An exporter sends a sample; a lab returns a clean PDF report.</li>
+              <li>The European buyer places an order based on that PDF.</li>
+              <li>Weeks later, the ship arrives at Rotterdam — and border inspectors find pesticide residue above the limit, or question whether the PDF matches those bags.</li>
+              <li><strong>Result:</strong> The container is held, returned, or destroyed at the exporter's and importer's expense.</li>
+            </ul>
+          </div>
+          <div class="card card-emerald">
+            <span class="step-badge b-emerald">The Invictus Solution</span>
+            <h3>Cryptographic Physical-to-Law Binding</h3>
+            <ul class="clean">
+              <li>We tie the <strong>physical sealed sample jar</strong> directly to the <strong>lab certificate</strong> using tamper-evident numbered seals and digital fingerprints.</li>
+              <li>We lock the original lab file and read every number twice to eliminate misreads.</li>
+              <li>We check those numbers against the <strong>exact law in force on the port arrival date</strong>.</li>
+              <li><strong>Result:</strong> A portable proof file that any party can replay offline.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Key Investor Insight:</strong> We do not ask buyers or border officers to trust our word. We hand them the physical evidence chain, the exact legal rule used, and a math check they can verify independently on their own computer.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Problem &amp; Solution</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 9 STEPS AT A GLANCE -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">02 • Complete Journey</span>
+        <span class="slide-num">03 / 10</span>
+      </div>
+      <div>
+        <h2>How a Physical Sample Moves Through All 9 Steps</h2>
+        <p class="lead">Every step checks the step before it. If anything is missing, altered, or suspicious, the lot stops immediately.</p>
+      </div>
+      <div class="body-area">
+        <div class="flow-row">
+          <div class="flow-box" style="border-color:rgba(52,211,153,0.5);">
+            <div class="num">STEP 01</div>
+            <div class="ttl">Register Lot</div>
+            <div class="sub">Record factory batch; hide real names</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(52,211,153,0.5);">
+            <div class="num">STEP 02</div>
+            <div class="ttl">Pick Sampler &amp; Plan</div>
+            <div class="sub">Vetted sampler locks 3-jar plan</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(52,211,153,0.5);">
+            <div class="num">STEP 03</div>
+            <div class="ttl">Seal &amp; Snap Jars</div>
+            <div class="sub">Phone hashes 3 closed-seal photos</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(167,139,250,0.6);">
+            <div class="num">STEP 04</div>
+            <div class="ttl">Gate Mints Birth ID</div>
+            <div class="sub">Central gate creates root fingerprint</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(52,211,153,0.5);">
+            <div class="num">STEP 05</div>
+            <div class="ttl">Track Handovers</div>
+            <div class="sub">Courier to lab desk; seal checked</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(251,191,36,0.5);">
+            <div class="num">STEP 06</div>
+            <div class="ttl">Lock &amp; Double-Read</div>
+            <div class="sub">Write-once vault + 2 PDF readers</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(251,191,36,0.5);">
+            <div class="num">STEP 07</div>
+            <div class="ttl">Match Arrival Law</div>
+            <div class="sub">Pull signed EU rule for arrival date</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(251,191,36,0.5);">
+            <div class="num">STEP 08</div>
+            <div class="ttl">Clear Verdict</div>
+            <div class="sub">PASS, HOLD, or permanent BLOCKED</div>
+          </div>
+          <div class="flow-box" style="border-color:rgba(56,189,248,0.6);">
+            <div class="num">STEP 09</div>
+            <div class="ttl">Dual Sign &amp; Passport</div>
+            <div class="sub">2 people release; offline verify code</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card card-emerald">
+            <h3>Phase 1 · Field &amp; Factory (Steps 1–4)</h3>
+            <p>Turns real spice bags in India into a tamper-evident, unforgeable sampling birth record.</p>
+          </div>
+          <div class="card card-amber">
+            <h3>Phase 2 · Transit &amp; Lab (Steps 5–6)</h3>
+            <p>Proves the jar that reached the lab is the exact jar sealed at the warehouse, and reads its numbers accurately.</p>
+          </div>
+          <div class="card card-sky">
+            <h3>Phase 3 · Law &amp; Release (Steps 7–9)</h3>
+            <p>Applies the right rule for the port arrival date, enforces two-person release, and creates an offline proof file.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>9-Step Overview</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: STEP 1 & STEP 2 -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">03 • Before Any Bag Opens</span>
+        <span class="slide-num">04 / 10</span>
+      </div>
+      <div>
+        <h2>Step 1 &amp; Step 2: Lock the Lot and Vet the Sampler</h2>
+        <p class="lead">Before anyone touches a spice bag, we establish what is being sampled and who is allowed to sample it.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-emerald">
+            <span class="step-badge b-emerald">Step 01 · Register the Physical Lot</span>
+            <h3>Verify the Real Production Batch</h3>
+            <ul class="clean">
+              <li><strong>What you enter:</strong> Lot ID (e.g., <em>LOT-TURM-01</em>), supplier name, origin, production date, bag count, and actual factory batch weight (e.g., 18 tonnes).</li>
+              <li><strong>Built-in rule:</strong> The system checks the lot weight directly against the factory production record — never just the sales order — and blocks reusing an old Lot ID.</li>
+              <li><strong>Privacy wall:</strong> The real supplier name stays inside a private identity vault. Everyone downstream sees a neutral code (like <em>SUP-9A41</em>).</li>
+            </ul>
+          </div>
+          <div class="card card-sky">
+            <span class="step-badge b-sky">Step 02 · Screen Sampler &amp; Lock the Plan</span>
+            <h3>Independence Before Sampling Starts</h3>
+            <ul class="clean">
+              <li><strong>Who samples:</strong> An accredited, independent sampler — never employed by the supplier and never employed by the testing lab.</li>
+              <li><strong>Device pairing:</strong> The sampler's phone is paired once so every message from the field carries that phone's unique signature.</li>
+              <li><strong>Frozen plan:</strong> The exact sampling plan is locked in writing — how many bags to scoop and <strong>3 equal jars</strong> (Buyer jar, Lab jar, Reference jar) — before a single bag opens.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Why this matters to investors:</strong> Most export fraud happens before testing — by cherry-picking one good bag or swapping quantities. Steps 1 and 2 freeze the batch size and sampling rules upfront.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Steps 01 &amp; 02 • Lot Identity &amp; Independence</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: STEP 3 & STEP 4 -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">04 • Taking the Physical Sample</span>
+        <span class="slide-num">05 / 10</span>
+      </div>
+      <div>
+        <h2>Step 3 &amp; Step 4: Seal the Jars on Camera &amp; Mint the Birth Record</h2>
+        <p class="lead">When you hold the turmeric sample in front of you, the phone app records physical proof in under two minutes.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-emerald">
+            <span class="step-badge b-emerald">Step 03 · Field Capture on Phone</span>
+            <h3>3 Jars, 3 Numbered Seals, 3 Fingerprints</h3>
+            <ul class="clean">
+              <li>The sampler fills the <strong>Buyer</strong>, <strong>Lab</strong>, and <strong>Reference</strong> jars and closes each with a numbered, single-use tamper-evident seal.</li>
+              <li>On the phone, they take a photo of each <strong>closed seal</strong> and type the seal number.</li>
+              <li><strong>Privacy &amp; bandwidth:</strong> The actual photos stay safely on the phone. Just a unique digital fingerprint of each photo, plus GPS location and time, is signed by the phone and sent to our gate.</li>
+              <li>Two jars cannot share a seal number or a photo, and all 3 must be sealed at the same place.</li>
+            </ul>
+          </div>
+          <div class="card card-violet">
+            <span class="step-badge b-violet">Step 04 · Central Gate Mints Birth ID (H0)</span>
+            <h3>The Gate Creates the Root Fingerprint</h3>
+            <ul class="clean">
+              <li>Our central gate verifies the phone's signature and stamps the official server receive time.</li>
+              <li>It combines 11 fixed facts — lot, plan, sampler, weight, GPS, timestamps, all 3 seal numbers, and all 3 photo fingerprints — into one master birth code (<strong>H0</strong>).</li>
+              <li><strong>Crucial security rule:</strong> A phone in the field can never invent its own birth code. If a compromised phone tries to send a pre-made birth code, the gate rejects it immediately.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Output after Step 4:</strong> The sampler receives an official digital receipt with the Master Birth Code (<strong>H0</strong>). Every future step links back to this exact code.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Steps 03 &amp; 04 • Sealed Sampling &amp; Root Birth Code</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: STEP 5 & STEP 6 -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">05 • Transit &amp; Laboratory Custody</span>
+        <span class="slide-num">06 / 10</span>
+      </div>
+      <div>
+        <h2>Step 5 &amp; Step 6: Chain Every Handover &amp; Double-Read the Lab Report</h2>
+        <p class="lead">Proving that the jar tested by the lab is the exact sealed jar from Step 3 — and reading every test result cleanly.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-emerald">
+            <span class="step-badge b-emerald">Step 05 · Hash-Chained Transit Handovers</span>
+            <h3>Every Handshake Leaves a Permanent Link</h3>
+            <ul class="clean">
+              <li>Every physical handoff — Courier pickup → Transit hub → Testing lab desk — records who held the jar, when, and the seal number.</li>
+              <li>Each link mathematically locks onto the link before it. Moving a timestamp or skipping a handoff breaks the chain instantly.</li>
+              <li>At the lab desk, staff photograph the intact seal before opening it and <strong>print that exact seal number on the lab certificate</strong>. If the seal number on the certificate is missing or different, adjudication stops immediately.</li>
+            </ul>
+          </div>
+          <div class="card card-amber">
+            <span class="step-badge b-amber">Step 06 · Write-Once Vault &amp; Dual Reading</span>
+            <h3>Lock the Original, Then Read It Twice</h3>
+            <ul class="clean">
+              <li>The raw lab PDF is locked inside write-once storage <strong>before</strong> any software reads it, so nobody can edit a value later.</li>
+              <li>The lab's authenticity is graded (A to D). Unverified attachments cannot carry a full-lot claim.</li>
+              <li><strong>Two independent software readers</strong> extract every chemical name, value, and unit. If the two readers disagree by even one digit or unit (e.g., mg/kg vs. µg/kg), the lot automatically pauses for human review. Values are never averaged.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Why this matters to investors:</strong> A lab certificate can no longer be photoshopped or detached from its physical sample jar, and human data-entry errors are caught automatically.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Steps 05 &amp; 06 • Custody Chain &amp; Write-Once Extraction</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: STEP 7 & STEP 8 -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">06 • Legal Rules &amp; Verdict</span>
+        <span class="slide-num">07 / 10</span>
+      </div>
+      <div>
+        <h2>Step 7 &amp; Step 8: Match the Arrival-Day Law &amp; Issue the Verdict</h2>
+        <p class="lead">Import limits change over time. Invictus checks the exact law in force on the day the cargo reaches customs.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-amber">
+            <span class="step-badge b-amber">Step 07 · Match Law to Clearance Date</span>
+            <h3>No Outdated or Cherry-Picked Limits</h3>
+            <ul class="clean">
+              <li>Shipping records provide an authenticated expected customs clearance date.</li>
+              <li>The system picks the signed legal rule pack (e.g., EU Regulation 396/2005 for Turmeric) that is officially in force on that exact arrival date.</li>
+              <li><strong>Shipment delay protection:</strong> If a vessel is delayed past a new regulation start date, the system flags the lot for automatic re-evaluation under the new rule — it never silently reuses an old pass.</li>
+            </ul>
+          </div>
+          <div class="card card-sky">
+            <span class="step-badge b-sky">Step 08 · Exact-Math Evaluation</span>
+            <h3>Three Clear Outcomes, Zero Guesswork</h3>
+            <ul class="clean">
+              <li>Deterministic code compares every extracted chemical against the legal limit using exact decimal arithmetic (values are never rounded down to force a pass).</li>
+              <li><strong style="color:var(--emerald);">PASS:</strong> Every required analyte is within legal limits.</li>
+              <li><strong style="color:var(--amber);">HOLD:</strong> Missing test, unverified lab, or conflicting readers — pauses for review.</li>
+              <li><strong style="color:var(--rose);">BLOCKED:</strong> Residue exceeds the legal limit. This is final and cannot be overridden — the lot must not ship.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Strict AI Boundary:</strong> Artificial intelligence never decides whether a spice lot passes or fails. Every pass, hold, or block comes from inspectable, deterministic rules.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Steps 07 &amp; 08 • Arrival-Day Law &amp; Deterministic Verdict</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: STEP 9 -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">07 • Dual Sign-Off &amp; Offline Proof</span>
+        <span class="slide-num">08 / 10</span>
+      </div>
+      <div>
+        <h2>Step 9: Two-Person Release &amp; The Portable Border Passport</h2>
+        <p class="lead">One final human check separates powers — and outputs a proof file anyone can verify anywhere in the world.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-violet">
+            <span class="step-badge b-violet">Step 09A · Separation of Powers</span>
+            <h3>No Single Person Can Release Alone</h3>
+            <ul class="clean">
+              <li>A lot with a <strong>HOLD</strong> or <strong>BLOCKED</strong> verdict can never reach Step 9.</li>
+              <li>Three key responsibilities — protecting identities, signing legal rules, and releasing shipments — are separated across different holders.</li>
+              <li>Release requires <strong>two separate authorized people</strong> (Primary Lead + Named Deputy) to co-sign.</li>
+              <li><strong>Emergency Kill Switch:</strong> Any team member can pull the stop switch at any time; two separate holders must document the root cause to clear it.</li>
+            </ul>
+          </div>
+          <div class="card card-emerald">
+            <span class="step-badge b-emerald">Step 09B · Offline Border Proof Passport</span>
+            <h3>Replayable Offline by Any Buyer or Officer</h3>
+            <ul class="clean">
+              <li>The gate outputs a single compact <strong>Proof Bundle</strong> and a 16-character verification code (<em>/verify/&lt;token&gt;</em>).</li>
+              <li>It carries the sample birth code, transit chain, lab extraction record, exact rule pack hash, and dual signatures — with real supplier PII stripped out.</li>
+              <li><strong>Zero-dependency verification:</strong> Any European buyer, trade finance bank, or customs officer can run 16+ math checks on the file <strong>offline</strong>, confirming every link matches without relying on our servers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Honest Scope Statement:</strong> Every passport explicitly states what it proves — that this tested sample met the named rule set on that date — and never overclaims what was not tested.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Step 09 • Dual Release &amp; Offline Verification</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: FRAUD & ERROR TRAPS -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">08 • Built-In Safety Nets</span>
+        <span class="slide-num">09 / 10</span>
+      </div>
+      <div>
+        <h2>How Invictus Catches Real-World Fraud &amp; Mistakes Automatically</h2>
+        <p class="lead">Every failure mode defaults closed — meaning doubt pauses or blocks a shipment instead of letting bad cargo through.</p>
+      </div>
+      <div class="body-area">
+        <div class="card" style="padding:10px 18px;">
+          <table class="clean-tbl">
+            <thead>
+              <tr>
+                <th>What Could Go Wrong in the Real World</th>
+                <th>Step Caught</th>
+                <th>What Invictus Gate Does Automatically</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fake or recycled lab PDF</strong> (from another lot or missing seal number)</td>
+                <td style="color:var(--sky);font-weight:700;">Step 5</td>
+                <td>Refuses immediately (<em>Seal missing or mismatched</em>). Stops before reading results.</td>
+              </tr>
+              <tr>
+                <td><strong>Altered photo or mismatched location</strong> (jars sealed in two places)</td>
+                <td style="color:var(--sky);font-weight:700;">Step 3–4</td>
+                <td>Fingerprint check breaks instantly; refuses mixed GPS or duplicate seal photos.</td>
+              </tr>
+              <tr>
+                <td><strong>PDF readers disagree</strong> (e.g., 0.012 mg/kg vs 0.021 mg/kg or wrong unit)</td>
+                <td style="color:var(--sky);font-weight:700;">Step 6</td>
+                <td>Triggers automatic <strong>HOLD</strong> for human review. Never averages numbers.</td>
+              </tr>
+              <tr>
+                <td><strong>Residue exceeds EU limit</strong> (e.g., Chlorpyrifos 0.045 vs 0.010 limit)</td>
+                <td style="color:var(--sky);font-weight:700;">Step 8</td>
+                <td>Issues permanent <strong>BLOCKED</strong> verdict. Cannot be overridden; requires fresh re-test.</td>
+              </tr>
+              <tr>
+                <td><strong>Commercial prices leak to discovery team</strong> (or names leak to pricing)</td>
+                <td style="color:var(--sky);font-weight:700;">Firewall</td>
+                <td>Cross-zone firewall strips forbidden data and quarantines the incident automatically.</td>
+              </tr>
+              <tr>
+                <td><strong>One person tries to sign and release a lot alone</strong></td>
+                <td style="color:var(--sky);font-weight:700;">Step 9</td>
+                <td>Refused by code. Requires two distinct human release signatures + inactive kill switch.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Fail-Closed Controls</span>
+        <span>Invictus-Core</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: BUSINESS MODEL & PILOT -->
+    <section class="slide">
+      <div class="slide-head">
+        <span class="kicker">09 • Commercial Model &amp; Readiness</span>
+        <span class="slide-num">10 / 10</span>
+      </div>
+      <div>
+        <h2>Why This Wins: Two Engines, Six Revenue Streams, Live Today</h2>
+        <p class="lead">Built first for high-value India → EU spice corridors, then generalized as the verification standard across agri-trade.</p>
+      </div>
+      <div class="body-area">
+        <div class="grid-2">
+          <div class="card card-emerald">
+            <span class="step-badge b-emerald">Six Revenue Surfaces</span>
+            <h3>How Invictus Monetizes</h3>
+            <ul class="clean">
+              <li><strong>The Wedge (Exporter Pays):</strong> Per-lot adjudication &amp; proof passport fee.</li>
+              <li><strong>The Flywheel (Importer Pays):</strong> Monthly compliance subscription for EU/UK buyers.</li>
+              <li><strong>The Channel (Forwarders/CHAs):</strong> White-label compliance portal fee.</li>
+              <li><strong>Enterprise API / ERP:</strong> Integration into large buyer procurement systems.</li>
+              <li><strong>Rule-Pack Licensing:</strong> Annual subscription for labs and cargo insurers.</li>
+              <li><strong>Trade Finance Signals:</strong> Per-query pre-shipment clearance checks for banks.</li>
+            </ul>
+          </div>
+          <div class="card card-sky">
+            <span class="step-badge b-sky">What Exists Right Now</span>
+            <h3>Ready for Live Demonstration</h3>
+            <div class="big-stat">9 Stages Working</div>
+            <p style="margin-bottom:12px;">Our local <strong>Invictus Gate (Build p3.0)</strong> runs live on a laptop and mobile phone browser:</p>
+            <ul class="clean">
+              <li>Mobile sampler screen captures sealed jars and signs field envelopes.</li>
+              <li>Write-once local vault stores certificates and enforces dual reading.</li>
+              <li>Persistent database tracks every lot, firewall incident, and kill-switch audit.</li>
+              <li>Offline verifier replays all 16+ proof checks with zero network access.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Next Milestone:</strong> Complete legal sign-off on Corridor 01 Turmeric rule packs and run live physical pilot lots from India to Rotterdam with European industrial buyers.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Business Model &amp; Pilot Readiness</span>
+        <span>Invictus-Core • Bengaluru</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    function updateCounter() {
+      document.getElementById("slideCounter").textContent = (idx + 1) + " / " + slides.length;
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+      updateCounter();
+    }
+    window.nextSlide = () => go(idx + 1);
+    window.prevSlide = () => go(idx - 1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") nextSlide();
+      if (e.key === "ArrowLeft" || e.key === "PageUp") prevSlide();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 2190" width="960" height="2190" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f0a500"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0a500"/><stop offset="1" stop-color="#c77b00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- BACKGROUND -->
+  <rect width="960" height="2190" fill="#0d1117"/>
+
+  <!-- HEADER -->
+  <rect x="40" y="30" width="880" height="6" rx="3" fill="url(#hdr)"/>
+  <text x="480" y="76" fill="#f0f3f8" font-size="30" font-weight="700" text-anchor="middle">INVICTUS-CORE · 9-STAGE ADJUDICATION PIPELINE</text>
+  <text x="480" y="104" fill="#9aa4b2" font-size="15" text-anchor="middle">How a sealed sample becomes an offline-verifiable border proof · Corridor 01: India → Rotterdam · HS 0910 30 00</text>
+
+  <!-- ZONE LEGEND -->
+  <g font-size="13">
+    <rect x="90" y="126" width="16" height="16" rx="3" fill="#2f6fdb"/><text x="114" y="139" fill="#c9d4e3">ZONE L · Identity (names, sanctions, devices)</text>
+    <rect x="410" y="126" width="16" height="16" rx="3" fill="#8b5cf6"/><text x="434" y="139" fill="#c9d4e3">ZONE R · Root (keys, H0, release)</text>
+    <rect x="670" y="126" width="16" height="16" rx="3" fill="#1f9d55"/><text x="694" y="139" fill="#c9d4e3">ZONE C · Blind (tokens, CoA, verdict)</text>
+    <rect x="90" y="152" width="16" height="16" rx="3" fill="#f0a500"/><text x="114" y="165" fill="#c9d4e3">RELEASE · Stage 09 — Zone R then Zone C, two humans sign</text>
+  </g>
+
+  <!-- ═══════════════ STAGE 1 ═══════════════ -->
+  <g>
+    <rect x="90" y="186" width="780" height="132" rx="10" fill="#161b22" stroke="#2f6fdb" stroke-width="2"/>
+    <circle cx="130" cy="228" r="22" fill="#2f6fdb"/><text x="130" y="235" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">01</text>
+    <text x="168" y="223" fill="#f0f3f8" font-size="20" font-weight="700">Lot Identity</text>
+    <rect x="696" y="202" width="156" height="20" rx="4" fill="#231f10"/>
+    <text x="707" y="216" fill="#f0a500" font-size="11" font-family="Consolas, monospace">production_record_hash</text>
+    <text x="168" y="248" fill="#9aa4b2" font-size="14">One lot · one quantity · one production basis (18.000 t from the production log, not the PO)</text>
+    <text x="168" y="269" fill="#9aa4b2" font-size="14">Real exporter name stays in Zone L — the lot carries only a token: SUP-9279CE561785F18F</text>
+    <text x="168" y="300" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: LOT_ID_REUSED · LOT_QTY_NO_BASIS · NO_PRODUCTION_BASIS</text>
+  </g>
+  <line x1="480" y1="318" x2="480" y2="348" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 2 ═══════════════ -->
+  <g>
+    <rect x="90" y="352" width="780" height="132" rx="10" fill="#161b22" stroke="#2f6fdb" stroke-width="2"/>
+    <circle cx="130" cy="394" r="22" fill="#2f6fdb"/><text x="130" y="401" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">02</text>
+    <text x="168" y="389" fill="#f0f3f8" font-size="20" font-weight="700">Screen, Enrolment &amp; Written Plan</text>
+    <rect x="775" y="368" width="77" height="20" rx="4" fill="#231f10"/>
+    <text x="785" y="382" fill="#f0a500" font-size="11" font-family="Consolas, monospace">plan_hash</text>
+    <text x="168" y="414" fill="#9aa4b2" font-size="14">Sampler independence verified BEFORE sampling · device Ed25519 key enrolled with expiry</text>
+    <text x="168" y="435" fill="#9aa4b2" font-size="14">Written plan locked first: sample_plan_v3 — 15 increments · 3 jars · named author · stated basis</text>
+    <text x="168" y="466" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: SAMPLER_NOT_INDEPENDENT · SAMPLER_AT_TESTING_LAB · DEVICE_NOT_ENROLLED · PLAN_INCOMPLETE</text>
+  </g>
+  <line x1="480" y1="484" x2="480" y2="514" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 3 ═══════════════ -->
+  <g>
+    <rect x="90" y="518" width="780" height="176" rx="10" fill="#161b22" stroke="#2f6fdb" stroke-width="2"/>
+    <circle cx="130" cy="560" r="22" fill="#2f6fdb"/><text x="130" y="567" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">03</text>
+    <text x="168" y="555" fill="#f0f3f8" font-size="20" font-weight="700">Draw, Seal &amp; Signed Capture</text>
+    <text x="168" y="580" fill="#9aa4b2" font-size="14">Live camera only (no gallery uploads) · one single-use numbered seal per jar</text>
+    <!-- jar detail -->
+    <g font-size="12" font-family="Consolas, monospace">
+      <rect x="168" y="594" width="230" height="64" rx="6" fill="#0d1117" stroke="#2f6fdb"/>
+      <text x="180" y="614" fill="#f0a500">SL-9F3C-A71D · BUYER</text>
+      <text x="180" y="632" fill="#f0a500">SL-9F3C-B208 · LAB</text>
+      <text x="180" y="650" fill="#f0a500">SL-9F3C-C55E · REFERENCE</text>
+    </g>
+    <text x="420" y="618" fill="#9aa4b2" font-size="14">The phone SIGNS the envelope —</text>
+    <text x="420" y="638" fill="#9aa4b2" font-size="14">it can never MINT the root hash.</text>
+    <text x="168" y="680" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: DUPLICATE_SEAL_ID · DUPLICATE_PHOTO_DIGEST · DEVICE_SIGNATURE_INVALID · CLOCK_OUTSIDE_WINDOW</text>
+  </g>
+  <line x1="480" y1="694" x2="480" y2="724" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 4 (ROOT GATE) ═══════════════ -->
+  <g>
+    <rect x="90" y="728" width="780" height="132" rx="10" fill="#161b22" stroke="#8b5cf6" stroke-width="3"/>
+    <circle cx="130" cy="770" r="22" fill="#8b5cf6"/><text x="130" y="777" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">04</text>
+    <text x="168" y="765" fill="#f0f3f8" font-size="20" font-weight="700">The Gate Mints the Root Hash H0</text>
+    <rect x="702" y="744" width="150" height="20" rx="4" fill="#231f10"/>
+    <text x="712" y="758" fill="#f0a500" font-size="11" font-family="Consolas, monospace">H0 + timestamp anchor</text>
+    <text x="168" y="790" fill="#9aa4b2" font-size="14">Zone R packs 11 fixed fields with length-prefixing (480 canonical bytes) and mints the ONE root</text>
+    <text x="168" y="811" fill="#9aa4b2" font-size="14">fingerprint for the lot, then anchors it with a signed timestamp. A stolen phone cannot name evidence.</text>
+    <text x="168" y="842" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: H0_NOT_MINTED_AT_INTAKE · any envelope arriving with a pre-made root hash</text>
+  </g>
+  <line x1="480" y1="860" x2="480" y2="890" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 5 ═══════════════ -->
+  <g>
+    <rect x="90" y="894" width="780" height="184" rx="10" fill="#161b22" stroke="#1f9d55" stroke-width="2"/>
+    <circle cx="130" cy="936" r="22" fill="#1f9d55"/><text x="130" y="943" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">05</text>
+    <text x="168" y="931" fill="#f0f3f8" font-size="20" font-weight="700">Custody Chain to the Lab Desk</text>
+    <text x="168" y="956" fill="#9aa4b2" font-size="14">Every handover hashed into the next — each link carries the previous digest inside it.</text>
+    <!-- chain visualization -->
+    <g font-size="12" font-family="Consolas, monospace">
+      <rect x="168" y="970" width="130" height="34" rx="6" fill="#0d1117" stroke="#1f9d55"/><text x="180" y="992" fill="#7ee2a8">H1 courier</text>
+      <text x="302" y="992" fill="#f0a500">──►</text>
+      <rect x="330" y="970" width="120" height="34" rx="6" fill="#0d1117" stroke="#1f9d55"/><text x="342" y="992" fill="#7ee2a8">H2 hub scan</text>
+      <text x="454" y="992" fill="#f0a500">──►</text>
+      <rect x="482" y="970" width="140" height="34" rx="6" fill="#0d1117" stroke="#1f9d55"/><text x="494" y="992" fill="#7ee2a8">H3 lab desk</text>
+    </g>
+    <text x="168" y="1034" fill="#9aa4b2" font-size="14">The lab photographs the INTACT seal and prints that seal number on the Certificate of Analysis.</text>
+    <text x="168" y="1062" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: SEAL_CHANGED_IN_TRANSIT · TIME_GOES_BACKWARDS · COA_SEAL_MISSING</text>
+  </g>
+  <line x1="480" y1="1078" x2="480" y2="1108" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 6 ═══════════════ -->
+  <g>
+    <rect x="90" y="1112" width="780" height="132" rx="10" fill="#161b22" stroke="#1f9d55" stroke-width="2"/>
+    <circle cx="130" cy="1154" r="22" fill="#1f9d55"/><text x="130" y="1161" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">06</text>
+    <text x="168" y="1149" fill="#f0f3f8" font-size="20" font-weight="700">Lock the Original · Read It Twice</text>
+    <rect x="738" y="1128" width="114" height="20" rx="4" fill="#231f10"/>
+    <text x="748" y="1142" fill="#f0a500" font-size="11" font-family="Consolas, monospace">extraction_hash</text>
+    <text x="168" y="1174" fill="#9aa4b2" font-size="14">CoA PDF locked in WORM storage (retention per record rule) · two parsers read every field</text>
+    <text x="168" y="1195" fill="#9aa4b2" font-size="14">pdfplumber ∥ pypdf must agree per field — value, unit and state. No averaging. No guessing.</text>
+    <text x="168" y="1226" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: WORM_NOT_LOCKED · EXTRACTION_CONFLICT → CONFLICT_ESCALATE (a human decides)</text>
+  </g>
+  <line x1="480" y1="1244" x2="480" y2="1274" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 7 ═══════════════ -->
+  <g>
+    <rect x="90" y="1278" width="780" height="132" rx="10" fill="#161b22" stroke="#1f9d55" stroke-width="2"/>
+    <circle cx="130" cy="1320" r="22" fill="#1f9d55"/><text x="130" y="1327" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">07</text>
+    <text x="168" y="1315" fill="#f0f3f8" font-size="20" font-weight="700">Resolve the Rule Pack on the Clearance Date</text>
+    <rect x="775" y="1294" width="77" height="20" rx="4" fill="#231f10"/>
+    <text x="785" y="1308" fill="#f0a500" font-size="11" font-family="Consolas, monospace">pack_hash</text>
+    <text x="168" y="1340" fill="#9aa4b2" font-size="14">The law changes. The tool picks the signed limit table in force on the ACTUAL arrival date</text>
+    <text x="168" y="1361" fill="#9aa4b2" font-size="14">(Reg. EC 396/2005 MRLs) — the date comes from a hashed booking document, never typed by a human.</text>
+    <text x="168" y="1392" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: PACK_SIGNATURE_INVALID · NO_PACK_FOR_DATE · ASSERTION_WITHOUT_DIGEST</text>
+  </g>
+  <line x1="480" y1="1410" x2="480" y2="1440" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════ STAGE 8 ═══════════════ -->
+  <g>
+    <rect x="90" y="1444" width="780" height="184" rx="10" fill="#161b22" stroke="#1f9d55" stroke-width="2"/>
+    <circle cx="130" cy="1486" r="22" fill="#1f9d55"/><text x="130" y="1493" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">08</text>
+    <text x="168" y="1481" fill="#f0f3f8" font-size="20" font-weight="700">Exact-Decimal Evaluation</text>
+    <rect x="757" y="1460" width="95" height="20" rx="4" fill="#231f10"/>
+    <text x="767" y="1474" fill="#f0a500" font-size="11" font-family="Consolas, monospace">verdict_hash</text>
+    <text x="168" y="1506" fill="#9aa4b2" font-size="14">Decimal math only (never floats) · four states: NOT_DETECTED · BELOW_LOQ · EQUAL · PRESENT</text>
+    <text x="168" y="1527" fill="#9aa4b2" font-size="14">Laboratory uncertainty recorded but never subtracted to rescue a borderline batch. No overrides.</text>
+    <!-- verdict chips -->
+    <g font-size="14" font-weight="700" font-family="Consolas, monospace">
+      <rect x="168" y="1542" width="110" height="30" rx="15" fill="#143d24" stroke="#2ecc71"/><text x="223" y="1562" fill="#2ecc71" text-anchor="middle">PASS</text>
+      <rect x="296" y="1542" width="110" height="30" rx="15" fill="#3d3414" stroke="#f0a500"/><text x="351" y="1562" fill="#f0a500" text-anchor="middle">HOLD</text>
+      <rect x="424" y="1542" width="120" height="30" rx="15" fill="#3d1418" stroke="#e06c75"/><text x="484" y="1562" fill="#e06c75" text-anchor="middle">BLOCKED</text>
+    </g>
+    <text x="168" y="1592" fill="#e06c75" font-size="13" font-style="italic">BLOCKED is terminal — no exit except a new sealed sample</text>
+    <text x="168" y="1614" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: ANALYTE_WITHOUT_COMPARATOR (absence of a rule is not a pass) · UNIT_NOT_CONVERTIBLE</text>
+  </g>
+  <line x1="480" y1="1628" x2="480" y2="1658" stroke="#f0a500" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="500" y="1649" fill="#9aa4b2" font-size="12" font-style="italic">only a PASS may proceed</text>
+
+  <!-- ═══════════════ STAGE 9 ═══════════════ -->
+  <g>
+    <rect x="90" y="1662" width="780" height="192" rx="10" fill="#161b22" stroke="#f0a500" stroke-width="3"/>
+    <circle cx="130" cy="1704" r="22" fill="#f0a500"/><text x="130" y="1711" fill="#0d1117" font-size="17" font-weight="700" text-anchor="middle">09</text>
+    <text x="168" y="1699" fill="#f0f3f8" font-size="20" font-weight="700">Dual-Human Release &amp; the Offline Bundle</text>
+    <rect x="763" y="1678" width="89" height="20" rx="4" fill="#231f10"/>
+    <text x="773" y="1692" fill="#f0a500" font-size="11" font-family="Consolas, monospace">bundle_hash</text>
+    <text x="168" y="1724" fill="#9aa4b2" font-size="14">Two signatures from two separate key classes · kill switch · RFC 3161 timestamp</text>
+    <text x="168" y="1745" fill="#9aa4b2" font-size="14">Output: ONE FILE — the buyer runs 16 checks offline in under one second. No network. No account.</text>
+    <!-- verifier panel -->
+    <rect x="168" y="1760" width="500" height="54" rx="8" fill="#0d1117" stroke="#f0a500"/>
+    <text x="184" y="1782" fill="#7ee2a8" font-size="11.5" font-family="Consolas, monospace">✓ root recomputed    ✓ chain recomputed    ✓ verdict replays</text>
+    <text x="184" y="1800" fill="#7ee2a8" font-size="11.5" font-family="Consolas, monospace">✓ two signatures  ✓ two key classes  ✓ claim fits evidence   16/16</text>
+    <text x="690" y="1792" fill="#f0a500" font-size="15" font-weight="700" font-family="Consolas, monospace">/verify/&lt;token&gt;</text>
+    <text x="168" y="1836" fill="#e06c75" font-size="11.5" font-family="Consolas, monospace">REFUSES: RELEASE_REQUIRES_PASS · TWO_SIGNATURES_REQUIRED · KILL_SWITCH_PULLED</text>
+  </g>
+
+  <!-- TAMPER CALLOUT -->
+  <rect x="90" y="1878" width="780" height="110" rx="10" fill="#1c0f11" stroke="#e06c75" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="480" y="1908" fill="#e06c75" font-size="16" font-weight="700" text-anchor="middle">THE TAMPER TEST — change ONE second in ONE courier timestamp:</text>
+  <text x="480" y="1942" fill="#e06c75" font-size="14" font-family="Consolas, monospace" text-anchor="middle">✗ chain_recomputed  ✗ bundle_hash_recomputed  ✗ signature_release  ✗ signature_deputy</text>
+  <text x="480" y="1970" fill="#c9d4e3" font-size="13" text-anchor="middle" font-style="italic">One second. One field. Four checks fail at once. That is what the design buys.</text>
+
+  <!-- DOMINO CHAIN FOOTER -->
+  <rect x="40" y="2008" width="880" height="6" rx="3" fill="url(#hdr)"/>
+  <text x="480" y="2050" fill="#f0a500" font-size="15" font-family="Consolas, monospace" text-anchor="middle" font-weight="700">H0 ▸ H1 ▸ H2 ▸ H3 ▸ extraction_hash ▸ pack_hash ▸ verdict_hash ▸ bundle_hash</text>
+  <text x="480" y="2076" fill="#9aa4b2" font-size="13" text-anchor="middle">A later record commits to every earlier one. Move a value anywhere, and the whole tail changes.</text>
+  <text x="480" y="2102" fill="#9aa4b2" font-size="13" text-anchor="middle">Governing law: AI assists · code verifies · evidence proves · humans release.</text>
+  <text x="480" y="2130" fill="#5b6470" font-size="12" text-anchor="middle">Design target. The demo runs on test keys. Rule pack signature and Deputy designation are open.</text>
+  <text x="480" y="2162" fill="#5b6470" font-size="12" text-anchor="middle">Invictus-Core · Adjudication Thesis v1.0 staging · Bundle limits printed on every artifact · Invictus-Cores v1</text>
+</svg>

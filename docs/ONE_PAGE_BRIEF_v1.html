@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invictus-Core — One-page brief</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.9pt; line-height: 1.42; color: #14181d; background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet { width: 184mm; margin: 0 auto; }
+  header { border-bottom: 1.6pt solid #14181d; padding-bottom: 5pt; margin-bottom: 7pt;
+           display: flex; align-items: flex-end; justify-content: space-between; }
+  .brand { font-size: 15pt; font-weight: 700; letter-spacing: .06em; }
+  .brand span { color: #8a6d1f; }
+  .meta { text-align: right; font-size: 7.2pt; line-height: 1.5; color: #5b6570; letter-spacing: .04em; text-transform: uppercase; }
+  .thesis { font-size: 10pt; line-height: 1.4; margin: 0 0 8pt; padding-left: 7pt; border-left: 2.2pt solid #8a6d1f; }
+  h2 { font-size: 7.4pt; letter-spacing: .11em; text-transform: uppercase; color: #6b2f1c;
+       margin: 9pt 0 3pt; padding-bottom: 1.5pt; border-bottom: .5pt solid #d8d2c4; font-weight: 700; }
+  p { margin: 0 0 3.5pt; }
+  ul { margin: 0 0 3pt; padding-left: 12pt; }
+  li { margin-bottom: 1.6pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  code { font-family: "SF Mono", Consolas, monospace; font-size: 7.9pt; background: #f3f0e8; padding: 0 2pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+  td { padding: 2.2pt 4pt 2.2pt 0; vertical-align: top; border-bottom: .4pt solid #e6e1d6; }
+  td:first-child { width: 31%; font-weight: 600; color: #14181d; }
+  td:last-child { color: #333b44; }
+  .state { font-weight: 700; }
+  .open { color: #6b2f1c; }
+  .closed { color: #2c5c37; }
+  .claim { background: #f7f5ee; border: .5pt solid #ddd6c4; padding: 5pt 7pt; font-size: 8.3pt;
+           font-style: italic; line-height: 1.4; margin-top: 3pt; }
+  .claim b { font-style: normal; font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase;
+             color: #6b2f1c; display: block; margin-bottom: 2pt; }
+  footer { margin-top: 8pt; padding-top: 4pt; border-top: .5pt solid #d8d2c4;
+           font-size: 7.3pt; color: #5b6570; display: flex; justify-content: space-between; }
+  .avoid-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div>
+    <div class="brand">INVICTUS<span>·</span>CORE</div>
+    <div style="font-size:7.4pt;letter-spacing:.09em;text-transform:uppercase;color:#5b6570;margin-top:2pt;">
+      Adjudication layer for physical consignments
+    </div>
+  </div>
+  <div class="meta">
+    One-page brief<br>
+    5 December 2026<br>
+    India → Rotterdam corridor
+  </div>
+</header>
+
+<p class="thesis">
+  A consignment clears or is held on a certificate that a border officer can neither check nor tie to the
+  container in front of him. Invictus-Core binds the physical sample to a verdict, and lets a stranger
+  re-derive that verdict later, against the rule version in force on the day — without calling our servers.
+</p>
+
+<div class="two">
+  <div>
+    <h2>The failure</h2>
+    <p>A lab certificate is a claim about a sample. Nothing in the file binds it to the carton on the dock,
+       and nothing lets the importer re-run the decision once the shipment has moved. The officer therefore
+       trusts a signature, or a portal that says "valid". Both are promises, not evidence.</p>
+
+    <h2>What is bound</h2>
+    <ul>
+      <li><b>Independent draw.</b> An allow-listed sampler, never the exporter and never the testing lab
+          for the same lot, draws under a written plan and applies numbered seals.</li>
+      <li><b>Signed capture.</b> The field device signs one envelope per sub-sample: seal id, seal photograph
+          digest, sampler identity, both timestamps. The device is not the trust root — it produces evidence.</li>
+      <li><b>Root minted at the gate.</b> The Intake Gate mints one origin root <code>H0</code> over five
+          attestations, canonically serialised and length-prefixed, and anchors it to an RFC 3161
+          timestamp authority.</li>
+      <li><b>Chain, not a claim.</b> Every later custody event extends the same chain to the lot.</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>The verdict</h2>
+    <p>One implementation, rule-based, Python <code>Decimal</code>, no model in the path. It evaluates the
+       extracted analytes against the pack in force on an <em>authenticated</em> clearance date, and emits a
+       verdict with a reason code and the pack hash actually used. The bundle carries the extracted values,
+       the extraction method and its version, so a replay covers extraction as well as evaluation.</p>
+
+    <h2>What a third party checks offline</h2>
+    <ul>
+      <li>Recompute <code>H0</code> from the envelope set — change one field, get a different root.</li>
+      <li>Walk the custody chain from seal to lot, and confirm no photograph digest appears against two seals.</li>
+      <li>Confirm the pack hash and its effective dates bracket the clearance date.</li>
+      <li>Verify the Ed25519 signature against the published key, and the RFC 3161 anchor against the
+          timestamp authority.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What is open, stated before it is asked</h2>
+<table>
+  <tr>
+    <td>Rule pack, turmeric → EU</td>
+    <td><span class="state open">Unsigned.</span> Commodity, destination and rule source are not yet minted,
+        so no pack can be signed. Nothing emitted before that is a regulatory finding.</td>
+  </tr>
+  <tr>
+    <td>Key separation</td>
+    <td><span class="state open">Ratified for the pilot, not implemented.</span> One person can currently
+        sign a rule pack and release a lot. This closes before a second lot moves.</td>
+  </tr>
+  <tr>
+    <td>Seal id printed on the lab certificate</td>
+    <td><span class="state open">Unknown — the pilot's deciding question.</span> If an accredited lab will not
+        print our seal id, the evidence stays at sample scope and the claim shrinks accordingly.</td>
+  </tr>
+  <tr>
+    <td>Audit store durability</td>
+    <td><span class="state open">Ephemeral disk today.</span> A durable store is a scheduled build item; until
+        then no durability claim is made.</td>
+  </tr>
+  <tr>
+    <td>Root transparency</td>
+    <td><span class="state open">Bundles are anchored; roots are not published.</span> Two bundles for one seal
+        would contradict each other and both carry a timestamp, but a public write-once log of roots is the
+        complete answer and is not in v1.</td>
+  </tr>
+</table>
+
+<h2>The pilot</h2>
+<p>Two lots, run on paper, no application code in the loop: printed plan signed by the sampler, numbered seals
+   photographed and recorded on the waybill, photographs hashed at the gate, verdict computed from the pack with
+   no interface, and the bundle replayed on a machine that has never seen the system. Pre-revenue. The outcome
+   that matters is whether the lab prints the seal id.</p>
+
+<div class="claim avoid-break">
+  <b>The claim we make, in full</b>
+  Submitted evidence is consistent with rule set &lt;hash&gt; effective &lt;date&gt; for destination &lt;regime&gt;
+  as evaluated on &lt;UTC_timestamp&gt;, for the analytes tested.
+</div>
+
+<footer>
+  <span>Manohar MN · Founder · Bengaluru</span>
+  <span>Nothing here asserts accreditation, approval by a regulator, or endorsement by a port.</span>
+</footer>
+
+</div>
+</body>
+</html>

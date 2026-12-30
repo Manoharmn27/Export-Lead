@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Invictus-Core — from the sealed jar to a check at the border</title>
+<style>
+  @page { size: A4 landscape; margin: 9mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: #172033;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { width: 279mm; height: 190mm; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid #172033; padding-bottom: 2mm; }
+  .tag { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #55607a; font-weight: 700; }
+  h1 { font-size: 21pt; margin: 4mm 0 1mm; letter-spacing: -.01em; }
+  .sub { font-size: 11.5pt; color: #33405c; margin: 0 0 1.2mm; }
+  .note { font-size: 8.5pt; color: #6a7590; margin: 0; }
+
+  .flow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm 9mm; margin-top: 6mm; flex: 1; align-content: center; }
+  .step { position: relative; border: 1.2px solid #b9c3d6; border-radius: 3mm; padding: 3.5mm 4mm 3.5mm 4mm; background: #f7f9fc; min-height: 38mm; }
+  .step .num { display: inline-flex; align-items: center; justify-content: center; width: 7mm; height: 7mm; border-radius: 50%; background: #1d4ed8; color: #fff; font-weight: 700; font-size: 10pt; margin-right: 2mm; }
+  .step .head { display: flex; align-items: center; font-size: 12pt; font-weight: 700; margin-bottom: 1.6mm; }
+  .step p { margin: 0; font-size: 9.8pt; line-height: 1.38; color: #26324a; }
+  .step .small { display: block; margin-top: 1.4mm; font-size: 8pt; color: #6a7590; }
+  .step.blue { border-color: #8fb0f5; background: #eef4ff; }
+  .step.gold { border-color: #e2b55a; background: #fff8e8; }
+  .arrow { position: absolute; right: -7.2mm; top: 50%; transform: translateY(-50%); font-size: 16pt; color: #7d8aa6; font-weight: 700; }
+  .row2 { margin-top: 4mm; }
+
+  .bottom { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+  .card { border-top: 2.5px solid #172033; padding: 2.4mm 1mm 0; }
+  .card h3 { margin: 0 0 1.2mm; font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; color: #55607a; }
+  .card p { margin: 0; font-size: 9pt; line-height: 1.38; color: #26324a; }
+  .foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 2.5mm; border-top: 1px solid #c9d2e2; font-size: 7.8pt; color: #6a7590; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <span class="tag">Invictus-Core · Brief for the Indo-German Gateway Programme</span>
+    <span class="tag">Proposal · working copy · 15 Dec 2026</span>
+  </div>
+
+  <h1>From the sealed jar to a check at the border</h1>
+  <p class="sub">One record per spice sample. The record ties the lab certificate to the bags that were sampled.</p>
+  <p class="note">Six steps. A business reader can follow each step without technical terms.</p>
+
+  <div class="flow">
+    <div class="step">
+      <div class="head"><span class="num">1</span>Seal the jar</div>
+      <p>A sampler closes each jar of the lot and puts a numbered seal on it.</p>
+      <span class="small">Who: a sampler on the list, not the seller.</span>
+      <span class="arrow">&#8594;</span>
+    </div>
+    <div class="step">
+      <div class="head"><span class="num">2</span>Record at the bag</div>
+      <p>The sampler photographs the seal on a phone. The phone signs the record: seal number, photo, sampler, time.</p>
+      <span class="arrow">&#8594;</span>
+    </div>
+    <div class="step">
+      <div class="head"><span class="num">3</span>Gate check</div>
+      <p>A gate on a laptop checks the record. It writes one hash for the sample. A hash is a short fingerprint of the file.</p>
+      
+    </div>
+    <div class="step gold row2">
+      <div class="head"><span class="num">4</span>Lab certificate</div>
+      <p>The lab tests the sample. The certificate carries the same seal number.</p>
+      <span class="small">The seal number is the link between the paper and the bags.</span>
+      <span class="arrow">&#8594;</span>
+    </div>
+    <div class="step blue row2">
+      <div class="head"><span class="num">5</span>One file</div>
+      <p>The gate joins the certificate to the same seals and writes one file.</p>
+      <span class="arrow">&#8594;</span>
+    </div>
+    <div class="step blue row2">
+      <div class="head"><span class="num">6</span>Check without us</div>
+      <p>An importer or a border officer re-checks the file with no network. The file lists each check and its result.</p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="card">
+      <h3>Why it matters</h3>
+      <p>A hold starts when the certificate does not describe the bags in front of the officer. This record starts at the jar, not at the desk.</p>
+    </div>
+    <div class="card">
+      <h3>How it pays</h3>
+      <p>The exporter pays for the checked record before the container sails. The importer re-checks it on arrival and can ask other suppliers for the same proof.</p>
+    </div>
+    <div class="card">
+      <h3>Where it stands today</h3>
+      <p>One laptop and one phone, with our own turmeric sample. It is not in a supply chain yet. Next step: one pilot lot with an importer.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Invictus-Core · Manohar MN · Bengaluru, India</span>
+    <span>This copy clears no hold, signs no rule pack and releases no funds.</span>
+  </div>
+
+</div>
+</body>
+</html>

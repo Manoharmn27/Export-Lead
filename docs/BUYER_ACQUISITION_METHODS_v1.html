@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buyer Acquisition Methods</title>
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5b6270;
+    --rule: #d8dbe2;
+    --band: #f5f6f8;
+    --accent: #1f3d2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    /* Keep text searchable and copyable: no fi/fl ligature glyphs in the PDF. */
+    font-variant-ligatures: no-common-ligatures;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 18mm 6mm 0; }
+  h1 {
+    font-size: 26px; line-height: 1.2; margin: 0 0 .6rem;
+    letter-spacing: .01em; border-bottom: 3px solid var(--accent); padding-bottom: .6rem;
+  }
+  h2 {
+    font-size: 18px; margin: 2.4rem 0 .7rem; padding-top: .5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 15.5px; margin: 1.6rem 0 .5rem; color: var(--accent); }
+  p { margin: .65rem 0; }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; background: var(--band); padding: .08em .32em;
+    border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap;
+  }
+  pre {
+    background: var(--band); border: 1px solid var(--rule); border-radius: 4px;
+    padding: .9rem 1rem; overflow-x: auto;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.8rem 0; }
+  blockquote {
+    margin: 1rem 0; padding: .2rem 0 .2rem 1rem;
+    border-left: 3px solid var(--accent); color: #26303a; font-style: italic;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem;
+    font-size: 12.6px; line-height: 1.45;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  th, td {
+    border: 1px solid var(--rule); padding: .42rem .55rem;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--band); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  td code { white-space: normal; }
+  /* Decision and change ids are quoted in tickets and signatures; a line break
+     inside "C-23" or "D-1" makes the id unusable. First columns hold only
+     short labels, so they never need to wrap. */
+  td:first-child, th:first-child { white-space: nowrap; }
+  ul, ol { margin: .6rem 0 .6rem 1.15rem; padding: 0; }
+  li { margin: .3rem 0; }
+  @page { size: A4; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 10.5pt; }
+    .sheet { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    table, pre, blockquote { break-inside: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<style>
+  td:first-child, th:first-child { white-space: normal; }
+  table { table-layout: auto; }
+  table code, td code { white-space: normal; overflow-wrap: anywhere; }
+  td, th { overflow-wrap: break-word; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  pre { overflow-x: hidden; }
+  h2, h3 { break-after: avoid; }
+  table { break-inside: auto; }
+  thead { display: table-header-group; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Other ways to get buyers and importers (Invictus-Core)</h1>
+<p>Date: 22 December 2026</p>
+<p>This paper lists methods that are not cold email, LinkedIn, social media, trade fairs or travel. The goal is simple. Make the buyer come to you, or meet a buyer who is already buying.</p>
+<h2>1. Let buyers find you (free or low cost)</h2>
+<table><thead><tr><th>Method</th><th>What it is</th><th>Why it works</th></tr></thead><tbody><tr><td>Spices Board trade enquiry</td><td>Buyers fill an enquiry form at Spices Board. The Board passes the enquiry to exporters. You can also get listed in the exporter directory.</td><td>Buyers come to you. No cost.</td></tr><tr><td>India Trade Connect - Buyer Connect</td><td>Government platform. Foreign buyers raise trade enquiries. Indian exporters express interest.</td><td>Buyer-side demand, not your guess.</td></tr><tr><td>Enterprise Europe Network database</td><td>Free EU database of Business Requests. EU firms post that they want to buy, import or distribute.</td><td>You see who is looking for a supplier. Free to search.</td></tr><tr><td>APEDA AgriExchange / FIEO India Business Portal</td><td>Online listings that foreign buyers search.</td><td>Passive, but cheap. You must keep the listing current.</td></tr></tbody></table>
+<p>Links:</p>
+<ul><li>Spices Board trade enquiry: https://indianspices.com/trade/trade-enquiry.html</li><li>Spices Board exporter directory: http://spicesboard.in:8004/traderdirectory</li><li>India Trade Connect Buyer Connect: https://www.trade.gov.in/pages/buyer-connect</li><li>Enterprise Europe Network partnering opportunities: https://een.ec.europa.eu/partnering-opportunities</li></ul>
+<h2>2. Tenders and requests for quotation</h2>
+<p>A request for quotation (RFQ) means the buyer is asking for a price and has money ready. Fewer sellers bid. Your chances are better.</p>
+<ul><li>UNGM (United Nations Global Marketplace): the UN buying portal. Open tenders are free to see. Free to register as a supplier. UN agencies buy food and spices for peacekeeping and relief. Registration does not promise an invitation. You must still search and bid.</li><li>Gulf food tenders: hotel chains, airline and hospital catering, hypermarket private labels. They publish supplier requirements and buying contacts.</li><li>Big importers' own supplier pages: many EU spice houses and blenders have a "become a supplier" form. Send your spec sheet there.</li></ul>
+<p>Links:</p>
+<ul><li>UNGM open notices: https://ungm.org/Public/Notice</li><li>UNGM how to start: https://help.ungm.org/hc/en-us/articles/27246759702428-How-to-get-started-on-UNGM</li></ul>
+<h2>3. People who already sit with buyers (strongest low-cost route)</h2>
+<p>These people see active buyers every week. One introduction can be worth more than a list of emails.</p>
+<ul><li>Freight forwarders and customs brokers at both ends. They see who ships spices into Rotterdam, Jebel Ali and Jeddah. Ask for an introduction. Pay a referral fee.</li><li>Testing labs and food safety consultants in the target market. They know which importer is failing a spec and needs a new supplier.</li><li>Packaging and machinery sellers. Jar, grinder and packing machine dealers know every spice packer in the region.</li><li>EU-based commission agents and brokers for spices. They work for a fee per shipment and carry your samples.</li><li>India-based sourcing agents of EU importers. Offer your plant as an audited source they can use.</li><li>Non-competing Indian exporters who already sell to EU importers (for example a coir or cashew exporter). Their buyer may want pepper or turmeric too.</li><li>Banks: your bank's trade desk and ECGC officers see importers opening letters of credit.</li></ul>
+<h2>4. Find buyers from data (no guessing)</h2>
+<ul><li>Shipment records: customs bill-of-lading data for your exact HS code at a target port shows each importer, its supplier, volumes and frequency. This gives a short list of real buyers. These are paid data services. Check 10 names for free before you pay.</li><li>Buying signals: a new retail brand, a new private-label spice range, a hiring ad for a sourcing manager, or a plant expansion. These tell you a buyer is active now. Job ads and company websites are free to read.</li></ul>
+<h2>5. Make the buyer's call easy (inbound pull)</h2>
+<ul><li>Small trial order plus stock in an EU warehouse (3PL). The buyer tests you without a container risk.</li><li>Free pre-shipment sample with a third-party lab report you pay for.</li><li>Private label ready: your pack under the buyer's brand.</li><li>Indirect export: sell to a bigger Indian spice exporter or blender that already ships to the EU. You skip buyer search for now.</li><li>One plain English product page (not social media) that answers buyer searches, plus narrow search ads on buyer terms. Buyers do search the web for suppliers.</li></ul>
+<h2>Top three for a small exporter, in this order</h2>
+<ol><li>Spices Board enquiry + Buyer Connect + EEN listings. Free. Buyers come to you.</li><li>Channel partners: two freight forwarders, one lab, one EU broker. Each can send a live buyer.</li><li>Shipment-data list for one HS code in one market (for example pepper into the Netherlands), then a specific offer per buyer.</li></ol>
+<h2>One caution</h2>
+<p>Indian sellers of "buyer databases" often sell old, public emails. Many government bodies also do not hand out a current buyer list. They list you, or bring buyers to an event. Test any paid list on 10 names first.</p>
+<p>Sources checked on 22 December 2026:</p>
+<ul><li>Spices Board: https://indianspices.com/trade/trade-enquiry.html</li><li>India Trade Connect: https://www.trade.gov.in/pages/buyer-connect</li><li>Enterprise Europe Network: https://een.ec.europa.eu/partnering-opportunities</li><li>UNGM: https://ungm.org/Public/Notice</li><li>CBI guide to finding buyers: https://www.cbi.eu/market-information/spices-herbs/tips-do-business/7-organisations-support</li><li>Reevi review of trade bodies: https://reevi.ai/guides/trade-promotion-buyer-sources</li></ul>
+<p>Note: the same directories also help the second business line. Spices Board, APEDA and FIEO member lists are exporters who may need your lot-record and check system.</p>
+</div>
+</body>
+</html>
